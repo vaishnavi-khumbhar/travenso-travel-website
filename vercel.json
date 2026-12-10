@@ -1,0 +1,483 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/product/best-of-varanasi/",
+      "destination": "/tours/best-of-varanasi/",
+      "permanent": true
+    },
+    {
+      "source": "/product/classic-varanasi-spiritual-experience/",
+      "destination": "/tours/classic-varanasi-spiritual-experience/",
+      "permanent": true
+    },
+    {
+      "source": "/product/budget-day-trip-varanasi-experience/",
+      "destination": "/tours/budget-day-trip-varanasi-experience/",
+      "permanent": true
+    },
+    {
+      "source": "/product/luxury-varanasi-retreat/",
+      "destination": "/tours/luxury-varanasi-retreat/",
+      "permanent": true
+    },
+    {
+      "source": "/product/varanasi-ayodhya-prayagraj-cultural-yatra/",
+      "destination": "/tours/varanasi-ayodhya-prayagraj-cultural-yatra/",
+      "permanent": true
+    },
+    {
+      "source": "/product/mahabaleshwar-classic-tour/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/mahabaleshwar-classic-tour/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/mahabaleshwar-weekend-recharge-package/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/mahabaleshwar-weekend-recharge-package/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/mahabaleshwar-panchgani-pratapgarh-tour/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/mahabaleshwar-panchgani-pratapgarh-tour/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/mahabaleshwar-lonavala-adventure-combo/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/mahabaleshwar-lonavala-adventure-combo/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/mahabaleshwar-lonavala-family-tour/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/mahabaleshwar-lonavala-family-tour/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/lonavala-family-adventure-tour/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/lonavala-family-adventure-tour/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/lonavala-khandala-explorer/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/lonavala-khandala-explorer/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/weekend-escape-to-lonavala/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/weekend-escape-to-lonavala/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/angola-visa-online/",
+      "destination": "/visa/angola-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/antigua-and-barbuda-visa-online/",
+      "destination": "/visa/antigua-and-barbuda-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/armenia-visa-online/",
+      "destination": "/visa/armenia-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/bahrain-visa-online/",
+      "destination": "/visa/bahrain-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/benin-visa-online/",
+      "destination": "/visa/benin-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/botswana-visa-online/",
+      "destination": "/visa/botswana-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/burkina-faso-visa-online/",
+      "destination": "/visa/burkina-faso-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/burundi-visa-online/",
+      "destination": "/visa/burundi-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/cambodia-visa-online/",
+      "destination": "/visa/cambodia-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/cameroon-visa-online/",
+      "destination": "/visa/cameroon-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/cote-divoire-ivory-coast-visa-online/",
+      "destination": "/visa/cote-divoire-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/democratic-republic-of-the-congo-visa-online/",
+      "destination": "/visa/dr-congo-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/djibouti-visa-online/",
+      "destination": "/visa/djibouti-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/egypt-visa-online/",
+      "destination": "/visa/egypt-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/equatorial-guinea-visa-online/",
+      "destination": "/visa/equatorial-guinea-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/ethiopia-visa-online/",
+      "destination": "/visa/ethiopia-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/gabon-visa-online/",
+      "destination": "/visa/gabon-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/georgia-visa-online/",
+      "destination": "/visa/georgia-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/guinea-visa-online/",
+      "destination": "/visa/guinea-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/hong-kong-visa-online/",
+      "destination": "/visa/hong-kong-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/india-visa-online/",
+      "destination": "/visa/india-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/indonesia-visa-online/",
+      "destination": "/visa/indonesia-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/israel-visa-online/",
+      "destination": "/visa/israel-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/kazakhstan-visa-online/",
+      "destination": "/visa/kazakhstan-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/kenya-visa-online/",
+      "destination": "/visa/kenya-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/kyrgyzstan-visa-online/",
+      "destination": "/visa/kyrgyzstan-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/laos-visa-online/",
+      "destination": "/visa/laos-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/madagascar-visa-online/",
+      "destination": "/visa/madagascar-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/malawi-visa-online/",
+      "destination": "/visa/malawi-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/moldova-visa-online/",
+      "destination": "/visa/moldova-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/morocco-visa-online/",
+      "destination": "/visa/morocco-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/mozambique-visa-online/",
+      "destination": "/visa/mozambique-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/myanmar-visa-online/",
+      "destination": "/visa/myanmar-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/namibia-visa-online/",
+      "destination": "/visa/namibia-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/nigeria-visa-online/",
+      "destination": "/visa/nigeria-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/oman-visa-online/",
+      "destination": "/visa/oman-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/papua-new-guinea-visa-online/",
+      "destination": "/visa/papua-new-guinea-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/qatar-visa-online/",
+      "destination": "/visa/qatar-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/russia-visa-online/",
+      "destination": "/visa/russia-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/saint-kitts-and-nevis-visa-online/",
+      "destination": "/visa/saint-kitts-and-nevis-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/sao-tome-and-principe-visa-online/",
+      "destination": "/visa/sao-tome-and-principe-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/saudi-arabia-visa-online/",
+      "destination": "/visa/saudi-arabia-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/seychelles-visa-online/",
+      "destination": "/visa/seychelles-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/sierra-leone-visa-online/",
+      "destination": "/visa/sierra-leone-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/south-sudan-visa-online/",
+      "destination": "/visa/south-sudan-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/sri-lanka-visa-online/",
+      "destination": "/visa/sri-lanka-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/suriname-visa-online/",
+      "destination": "/visa/suriname-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/taiwan-visa-online/",
+      "destination": "/visa/taiwan-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/tajikistan-visa-online/",
+      "destination": "/visa/tajikistan-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/tanzania-visa-online/",
+      "destination": "/visa/tanzania-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/thailand-visa-online/",
+      "destination": "/visa/thailand-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/togo-visa-online/",
+      "destination": "/visa/togo-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/turkey-visa-online/",
+      "destination": "/visa/turkey-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/uganda-visa-online/",
+      "destination": "/visa/uganda-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/united-arab-emirates-visa-online/",
+      "destination": "/visa/uae-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/uzbekistan-visa-online/",
+      "destination": "/visa/uzbekistan-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/vietnam-visa-online/",
+      "destination": "/visa/vietnam-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/zambia-visa-online/",
+      "destination": "/visa/zambia-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/zimbabwe-visa-online/",
+      "destination": "/visa/zimbabwe-visa/",
+      "permanent": true
+    },
+    {
+      "source": "/schengen-visa/",
+      "destination": "/blog/schengen-visa-guide-for-indian-travelers/",
+      "permanent": true
+    },
+    {
+      "source": "/dubai-visa-for-indians-on-arrival/",
+      "destination": "/blog/dubai-visa-for-indians-on-arrival/",
+      "permanent": true
+    },
+    {
+      "source": "/soto-travel-the-hidden-gem-of-corporate-travel-management/",
+      "destination": "/blog/soto-travel-corporate-travel-management/",
+      "permanent": true
+    },
+    {
+      "source": "/luxury-car-rental/",
+      "destination": "/blog/luxury-car-rental-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/visa-on-arrival-countries-for-indians-in-2025/",
+      "destination": "/blog/visa-on-arrival-countries-for-indians/",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-travel-management-strategies-for-cost-effective-seamless-business-travel/",
+      "destination": "/blog/corporate-travel-management-strategies/",
+      "permanent": true
+    },
+    {
+      "source": "/top-10-must-visit-travel-destinations-for-2025-handpicked-by-travenso-experts/",
+      "destination": "/blog/top-10-must-visit-destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/discover-the-world-with-travenso-your-trusted-travel-companion/",
+      "destination": "/blog/discover-the-world-with-travenso/",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/:path*",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/our-services/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ]
+}

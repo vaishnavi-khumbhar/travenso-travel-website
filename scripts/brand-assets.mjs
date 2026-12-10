@@ -1,0 +1,12 @@
+import sharp from 'sharp';
+const src = '/mnt/user-data/uploads/386b9c47-image.png';
+await sharp(src).extract({left:70,top:200,width:505,height:195}).resize({width:404}).webp({quality:90}).toFile('public/images/travenso-logo.webp');
+await sharp(src).extract({left:70,top:200,width:505,height:195}).resize({width:404}).png({compressionLevel:9}).toFile('public/images/travenso-logo.png');
+await sharp(src).resize(512).png().toFile('public/icon-512.png');
+await sharp(src).resize(192).png().toFile('public/icon-192.png');
+await sharp(src).resize(180).png().toFile('public/apple-touch-icon.png');
+await sharp(src).resize(48).png().toFile('public/favicon.png');
+const logo = await sharp(src).resize(420).png().toBuffer();
+const svg = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="630" fill="#F5F7FA"/><rect x="0" y="560" width="1200" height="70" fill="#142B50"/><rect x="0" y="552" width="1200" height="8" fill="#FBB72D"/></svg>`);
+await sharp(svg).composite([{input:logo, left:390, top:70}]).jpeg({quality:85}).toFile('public/images/og-default.jpg');
+console.log('ok');

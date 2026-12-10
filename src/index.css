@@ -1,0 +1,103 @@
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Travenso visual identity: WHITE + DEEP NAVY (#102343) only.
+ * The official logo keeps its own yellow and navy — it is the only exception.
+ */
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; font-feature-settings: 'cv11', 'ss01'; }
+  h1, h2, h3, h4 { color: theme('colors.navy.DEFAULT'); }
+  ::selection { background: #102343; color: #fff; }
+  :focus-visible { outline: 3px solid theme('colors.navy.500'); outline-offset: 2px; border-radius: 6px; }
+  img { max-width: 100%; height: auto; }
+  video { max-width: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-6 lg:px-8; }
+  .section { @apply py-20 sm:py-24 lg:py-32; }
+  .section-tight { @apply py-14 sm:py-16 lg:py-20; }
+
+  /* Editorial type: small tracked label + serif display headings */
+  .eyebrow { @apply inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.32em] text-navy/70; }
+  .eyebrow::before { content: ''; @apply block h-px w-8 bg-current; }
+  .eyebrow-dark { @apply text-white/80; }
+  .display { @apply font-display font-medium tracking-[-0.01em]; }
+  .heading-xl { @apply font-display text-[2.7rem] font-medium leading-[1.02] tracking-[-0.015em] sm:text-[3.6rem] lg:text-[4.6rem]; }
+  .heading-lg { @apply font-display text-[2.35rem] font-medium leading-[1.06] tracking-[-0.01em] sm:text-[2.9rem] lg:text-[3.5rem]; }
+  .heading-md { @apply font-display text-[1.75rem] font-medium leading-tight sm:text-[2rem]; }
+  .lead { @apply text-base leading-relaxed text-charcoal/70 sm:text-[1.1rem] sm:leading-8; }
+  .italic-accent { @apply font-display italic text-navy-500; }
+
+  /* Buttons — navy & white only */
+  .btn { @apply relative inline-flex min-h-[50px] items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3 text-sm font-medium tracking-wide transition-all duration-500 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary, .btn-gold, .btn-teal, .btn-navy { @apply btn bg-navy text-white shadow-gold hover:-translate-y-0.5 hover:bg-navy-700 hover:shadow-lift; }
+  .btn-outline { @apply btn border border-navy/20 bg-white text-navy hover:border-navy hover:bg-navy hover:text-white; }
+  .btn-ghost-light { @apply btn border border-white/45 bg-white/10 text-white backdrop-blur-md hover:bg-white hover:text-navy; }
+  .btn-white { @apply btn bg-white text-navy shadow-lg hover:-translate-y-0.5 hover:bg-navy-50; }
+  .btn-whatsapp { @apply btn bg-navy text-white hover:-translate-y-0.5 hover:bg-navy-900; }
+  /* sliding fill for premium buttons */
+  .btn-fill::after { content: ''; @apply absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-navy-700 transition-transform duration-500; }
+  .btn-fill:hover::after { @apply scale-x-100; }
+
+  .card { @apply rounded-[1.75rem] bg-white shadow-soft ring-1 ring-navy/5; }
+  .card-accent { @apply rounded-[1.75rem] border border-navy/10 bg-white shadow-soft transition duration-500 hover:border-navy/30 hover:shadow-card; }
+  .blob-tl { border-radius: 9rem 2rem 2rem 2rem; }
+  .blob-br { border-radius: 2rem 2rem 9rem 2rem; }
+  .blob-pill { border-radius: 999px 999px 2rem 2rem; }
+  .glass { @apply bg-white/80 backdrop-blur-xl ring-1 ring-white/60; }
+  .glass-dark { @apply bg-navy-900/30 backdrop-blur-xl ring-1 ring-white/20; }
+
+  .field-label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-navy/70; }
+  .field { @apply w-full rounded-xl border border-navy/10 bg-white px-4 py-3 text-[15px] text-charcoal placeholder:text-charcoal/40 transition focus:border-navy focus:outline-none focus:ring-4 focus:ring-navy/10; }
+  .field-error { @apply border-red-400 bg-red-50/60 focus:border-red-400 focus:ring-red-200; }
+
+  .prose-travel h2 { @apply mt-12 font-display text-[2rem] font-medium leading-tight text-navy sm:text-[2.3rem]; }
+  .prose-travel p { @apply mt-4 text-[16.5px] leading-8 text-charcoal/80; }
+  .prose-travel ul { @apply mt-4 space-y-2.5; }
+  .prose-travel li { @apply relative pl-7 text-[16.5px] leading-7 text-charcoal/80; }
+  .prose-travel li::before { content: ''; @apply absolute left-1 top-[0.7em] h-2 w-2 rounded-full bg-navy; }
+
+  /* Image reveal mask (used with framer-motion clip-path) */
+  .mask-frame { @apply relative overflow-hidden; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  /* Hover zoom for every photo. Uses the independent `scale` property, so it never fights
+     framer-motion transforms; the reveal's clip-path keeps the zoom inside the frame. */
+  .img-zoom, .img-anim { transition: scale 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .group:hover .img-zoom { scale: 1.07; }
+  :hover > .img-anim, .group:hover .img-anim { scale: 1.06; }
+  @media (hover: none) { :hover > .img-anim, .group:hover .img-anim, .group:hover .img-zoom { scale: 1; } }
+  .text-gradient { background: linear-gradient(90deg, #102343, #3B5482); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .text-outline { -webkit-text-stroke: 1px currentColor; color: transparent; }
+  .noise::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.06; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+}
+
+/* ---------- Preloader (pure CSS so it also works in the prerendered HTML) ---------- */
+.preloader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #fff; animation: preloader-out 0.7s cubic-bezier(0.76, 0, 0.24, 1) 1.5s forwards; }
+.preloader__logo { width: min(220px, 56vw); opacity: 0; transform: translateY(14px); animation: preloader-logo 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
+.preloader__bar { margin: 22px auto 0; height: 2px; width: 140px; overflow: hidden; border-radius: 2px; background: rgba(16, 35, 67, 0.1); }
+.preloader__bar span { display: block; height: 100%; width: 100%; background: #102343; transform: translateX(-100%); animation: preloader-bar 1.3s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards; }
+@keyframes preloader-logo { to { opacity: 1; transform: none; } }
+@keyframes preloader-bar { to { transform: translateX(0); } }
+@keyframes preloader-out { to { transform: translateY(-100%); visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .preloader { display: none; } }

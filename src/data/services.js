@@ -1,0 +1,177 @@
+import { PHOTOS } from '../utils/images';
+
+/**
+ * Services — combined from travensotravel.com home, /our-services/ and /about-us/.
+ * Descriptions are rewritten for clarity without adding new claims.
+ * `extraFields` adds service-specific inputs to that service's enquiry form.
+ */
+export const services = [
+  {
+    slug: 'holiday-tour-packages',
+    title: 'International & Domestic Tours',
+    short: 'Handcrafted holidays across India and around the world, planned around you.',
+    icon: 'Compass',
+    image: PHOTOS.mountainLake,
+    imageAlt: 'Lake and mountains at sunrise',
+    intro:
+      'From honeymoons and family holidays to group tours and short getaways, our team designs itineraries around your budget, interests and pace — across India and abroad.',
+    helpWith: ['Custom itineraries', 'Honeymoon and family holidays', 'Group and educational tours', 'Short getaways and weekend breaks'],
+    extraFields: [{ name: 'destination', label: 'Destination(s)', placeholder: 'e.g. Bhutan, Greece' }],
+    related: ['visa-assistance', 'flight-booking', 'hotel-reservations'],
+  },
+  {
+    slug: 'visa-assistance',
+    title: 'Visa Assistance',
+    short: 'Clear checklists, careful documentation and guided applications.',
+    icon: 'Stamp',
+    image: PHOTOS.passportHands,
+    imageAlt: 'Traveller holding a passport and boarding passes',
+    intro:
+      'We help you understand the requirements, prepare your documents and complete your application correctly — for tourism, business, study and family visits.',
+    helpWith: ['Document checklists', 'Application form support', 'Appointment and submission guidance', 'Status updates'],
+    extraFields: [{ name: 'destination', label: 'Country you are applying for', placeholder: 'e.g. Thailand' }],
+    related: ['travel-insurance', 'foreign-exchange', 'holiday-tour-packages'],
+  },
+  {
+    slug: 'flight-booking',
+    title: 'Flight Booking',
+    short: 'Domestic and international flights, booked with care.',
+    icon: 'Plane',
+    image: PHOTOS.planeSky,
+    imageAlt: 'Passenger aircraft flying in a clear sky',
+    intro:
+      'Tell us where and when you want to fly and we will find suitable options for individuals, families, groups and business travellers — and help when plans change.',
+    helpWith: ['Domestic and international routes', 'Group and corporate bookings', 'Date changes and rebooking support', 'Multi-city itineraries'],
+    extraFields: [{ name: 'route', label: 'From → To', placeholder: 'e.g. Pune → Singapore' }],
+    related: ['hotel-reservations', 'travel-insurance', 'car-rentals-transfers'],
+  },
+  {
+    slug: 'hotel-reservations',
+    title: 'Hotel Reservations',
+    short: 'Stays that match your trip — from boutique to bulk bookings.',
+    icon: 'Hotel',
+    image: PHOTOS.luxuryResort,
+    imageAlt: 'Resort swimming pool surrounded by palm trees',
+    intro:
+      'Whether it is a resort for your holiday, a business hotel for a conference or rooms for wedding guests, we handle the search, booking and coordination.',
+    helpWith: ['Leisure and resort stays', 'Business hotels', 'Bulk bookings for weddings and events', 'Room coordination for groups'],
+    extraFields: [{ name: 'destination', label: 'City / destination', placeholder: 'e.g. Dubai' }],
+    related: ['flight-booking', 'corporate-travel-mice', 'car-rentals-transfers'],
+  },
+  {
+    slug: 'cruise-booking',
+    title: 'Cruise Booking',
+    short: 'Ocean and river cruise holidays, planned end to end.',
+    icon: 'Ship',
+    image: PHOTOS.cruise,
+    imageAlt: 'Cruise ship at sea with its pool deck and the open ocean',
+    intro:
+      'Explore several destinations in one relaxed journey. We help you choose a cruise and arrange the flights, visas and transfers around it.',
+    helpWith: ['Cruise selection', 'Cabin preferences', 'Connecting flights and transfers', 'Visa guidance for ports of call'],
+    extraFields: [{ name: 'destination', label: 'Preferred region', placeholder: 'e.g. Southeast Asia' }],
+    related: ['flight-booking', 'visa-assistance', 'travel-insurance'],
+  },
+  {
+    slug: 'corporate-travel-mice',
+    title: 'Corporate Travel & MICE',
+    short: 'Business travel, meetings, incentives, conferences and events.',
+    icon: 'Briefcase',
+    image: PHOTOS.airportTraveller,
+    imageAlt: 'Business traveller with luggage at an airport',
+    intro:
+      'From individual business trips to conferences and incentive tours, we plan and manage corporate travel so your teams can focus on work.',
+    helpWith: [
+      'Real-time booking of flights, hotels, trains and cabs',
+      'Policy-based approval workflows',
+      'Travel policy rules by department, region or role',
+      'Employee self-booking within spending limits',
+      'Expense sync with ERP or accounting software',
+      'GST-compliant B2B invoicing',
+      'Centralised billing and credit management',
+      'Travel emissions reporting',
+      'Priority support with a dedicated account manager',
+    ],
+    extraFields: [
+      { name: 'company', label: 'Company name', placeholder: 'Your organisation' },
+      { name: 'teamSize', label: 'Approx. number of travellers', placeholder: 'e.g. 25' },
+    ],
+    related: ['flight-booking', 'hotel-reservations', 'visa-assistance'],
+  },
+  {
+    slug: 'travel-insurance',
+    title: 'Travel Insurance',
+    short: 'Travel with peace of mind, at home and abroad.',
+    icon: 'ShieldCheck',
+    image: PHOTOS.travellerLuggage,
+    imageAlt: 'Traveller resting with feet on luggage while watching an aircraft',
+    intro:
+      'We help you choose suitable travel insurance for your trip, including cover that some visa applications ask for.',
+    helpWith: ['International travel insurance', 'Student and family cover', 'Insurance for visa applications'],
+    extraFields: [{ name: 'destination', label: 'Destination', placeholder: 'e.g. United Kingdom' }],
+    related: ['visa-assistance', 'foreign-exchange', 'international-sim-cards'],
+  },
+  {
+    slug: 'foreign-exchange',
+    title: 'Foreign Exchange',
+    short: 'Currency for your trip, arranged before you fly.',
+    icon: 'Banknote',
+    image: PHOTOS.mapPlanning,
+    imageAlt: 'Trip planning with a globe, a tablet and passports',
+    intro: 'Get your travel currency sorted ahead of departure so you land ready to explore.',
+    helpWith: ['Foreign currency for travel', 'Currency for students going abroad', 'Forex for business trips'],
+    extraFields: [{ name: 'currency', label: 'Currency needed', placeholder: 'e.g. EUR, USD' }],
+    related: ['travel-insurance', 'international-sim-cards', 'visa-assistance'],
+  },
+  {
+    slug: 'car-rentals-transfers',
+    title: 'Car Rentals & Transfers',
+    short: 'Airport transfers, cabs and luxury transport.',
+    icon: 'Car',
+    image: PHOTOS.carRoad,
+    imageAlt: 'Car on an open asphalt road',
+    intro:
+      'Comfortable ground transport for leisure and business — airport pickups, intercity cabs and luxury transport for inbound and outbound travellers.',
+    helpWith: ['Airport transfers', 'Intercity cabs', 'Luxury transport', 'Vehicles for groups and events'],
+    extraFields: [{ name: 'route', label: 'Pickup → Drop', placeholder: 'e.g. Pune Airport → Lonavala' }],
+    related: ['hotel-reservations', 'flight-booking', 'corporate-travel-mice'],
+  },
+  {
+    slug: 'international-sim-cards',
+    title: 'International SIM Cards',
+    short: 'Stay connected from the moment you land.',
+    icon: 'Smartphone',
+    image: PHOTOS.airplaneWindow,
+    imageAlt: 'Airplane wing above the clouds seen through the window',
+    intro: 'Arrange an international SIM before you travel so you can call, message and navigate abroad.',
+    helpWith: ['SIMs for international trips', 'Options for families and groups', 'Advice for multi-country trips'],
+    extraFields: [{ name: 'destination', label: 'Countries you will visit', placeholder: 'e.g. Thailand, Vietnam' }],
+    related: ['foreign-exchange', 'travel-insurance', 'flight-booking'],
+  },
+  {
+    slug: 'train-bus-reservations',
+    title: 'Train & Bus Reservations',
+    short: 'Rail and road journeys, booked without the hassle.',
+    icon: 'Train',
+    image: PHOTOS.trainJourney,
+    imageAlt: 'Train on a scenic railway line',
+    intro: 'We book train and bus journeys for holidays, group trips and business travel.',
+    helpWith: ['Train reservations', 'Bus reservations', 'Group journeys'],
+    extraFields: [{ name: 'route', label: 'From → To', placeholder: 'e.g. Mumbai → Goa' }],
+    related: ['holiday-tour-packages', 'hotel-reservations', 'car-rentals-transfers'],
+  },
+  {
+    slug: 'student-educational-travel',
+    title: 'Student & Educational Travel',
+    short: 'Study tours and student travel, planned with safety in mind.',
+    icon: 'GraduationCap',
+    image: PHOTOS.studentGroup,
+    imageAlt: 'Students with backpacks on an educational trip',
+    intro:
+      'For schools, colleges and students heading abroad — study tours, educational trips and student travel support including visas, forex and insurance.',
+    helpWith: ['School and college study tours', 'Student visa support', 'Forex and insurance for students', 'Group logistics and documentation'],
+    extraFields: [{ name: 'company', label: 'School / college (if applicable)', placeholder: 'Institution name' }],
+    related: ['visa-assistance', 'foreign-exchange', 'travel-insurance'],
+  },
+];
+
+export const getService = (slug) => services.find((s) => s.slug === slug);
