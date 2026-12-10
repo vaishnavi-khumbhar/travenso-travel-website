@@ -108,16 +108,7 @@ export default function Footer() {
           <div className="relative border-t border-white/10">
             <div className="container-site flex flex-col items-center justify-between gap-3 pb-28 pt-6 text-center text-sm text-white/60 md:flex-row md:pb-7 md:text-left">
               <p>© {new Date().getFullYear()} {BUSINESS_LEGAL_NAME}. All rights reserved.</p>
-              <button
-                type="button"
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="group hidden items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-white/70 transition hover:text-white lg:inline-flex"
-              >
-                Back to top
-                <span className="flex h-8 w-8 items-center justify-center rounded-full ring-1 ring-white/25 transition group-hover:-translate-y-1 group-hover:bg-white group-hover:text-navy">
-                  <Plane className="h-3.5 w-3.5 -rotate-45" aria-hidden="true" />
-                </span>
-              </button>
+              
               <p>
                 Designed &amp; Developed by{' '}
                 <a
