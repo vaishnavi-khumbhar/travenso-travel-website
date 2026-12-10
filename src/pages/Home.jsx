@@ -112,12 +112,7 @@ function CinematicHero() {
 
       <m.div style={{ opacity: fade }} className="container-site relative pb-40 pt-40 sm:pb-44">
         <div className="max-w-3xl">
-          <m.p initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1.6, ease }} className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.32em] text-white backdrop-blur-md">
-            <span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping rounded-full bg-white/70" /><span className="relative h-2 w-2 rounded-full bg-white" /></span>
-            {BUSINESS_TAGLINE}
-          </m.p>
-
-          <div className="relative mt-7 min-h-[8.5rem] sm:min-h-[11rem] lg:min-h-[13rem]" aria-live="polite">
+          <div className="relative min-h-[8.5rem] sm:min-h-[11rem] lg:min-h-[13rem]" aria-live="polite">
             <AnimatePresence mode="wait">
               <m.p key={i} exit={{ opacity: 0, y: -24, transition: { duration: 0.4 } }} className="font-display text-[3rem] font-medium leading-[0.98] tracking-[-0.02em] text-white sm:text-[4.4rem] lg:text-[5.6rem]">
                 <WordReveal text={s.title} delay={i === 0 ? 1.7 : 0.1} stagger={0.08} />
