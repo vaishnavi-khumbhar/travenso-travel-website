@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { m } from 'framer-motion';
-import { MapPin, Mail, ArrowUpRight, ArrowRight, Phone, Plane } from 'lucide-react';
+import { MapPin, Mail, ArrowUpRight, ArrowRight, Plane } from 'lucide-react';
 import { Logo, SocialIcon, Reveal } from './ui';
 import { FlightPath, WordReveal, Magnetic } from './motion';
 import SocialLinks from './SocialLinks';
 import { useEnquiry } from './EnquiryModal';
 import { NAV_LINKS, paths } from '../config/site';
 import { services } from '../data/services';
-import { DESTINATIONS, COMPANY } from '../data/company';
+import { COMPANY } from '../data/company';
+import { tours } from '../data/tours';
 import { featuredVisas } from '../data/visas';
 import {
   BUSINESS_LEGAL_NAME, BUSINESS_TAGLINE, displayAddress, displayEmail, displayPhone, emailHref, whatsappHref, phoneHref,
@@ -39,7 +40,7 @@ export default function Footer() {
               <Link to="/" className="inline-block rounded-2xl bg-white px-4 py-3 shadow-lg transition duration-500 hover:-rotate-2 hover:scale-105" aria-label="Travenso Travel — Home">
                 <Logo className="h-11 w-auto" eager={false} />
               </Link>
-              <p className="font-display text-[1.7rem] italic leading-tight text-white/85">{BUSINESS_TAGLINE}</p>
+              <p className="font-display text-[1.39rem] italic leading-tight text-white/85">{BUSINESS_TAGLINE}</p>
             </div>
             <SocialLinks
               size="icon"
@@ -51,7 +52,7 @@ export default function Footer() {
           {/* columns */}
           <div className="container-site grid gap-12 py-14 text-center md:grid-cols-2 md:text-left lg:grid-cols-12 lg:py-16">
             <Reveal className="flex flex-col items-center md:items-start lg:col-span-4">
-              <h3 className="font-display text-[1.6rem] font-medium !text-white">About Travenso</h3>
+              <h3 className="font-display text-[1.31rem] font-medium !text-white">About Travenso</h3>
               <p className="mx-auto mt-4 max-w-sm leading-7 md:mx-0">{COMPANY.intro}</p>
               <ul className="mx-auto mt-7 flex w-full max-w-xs flex-col items-start gap-4 md:mx-0 md:max-w-none">
                 <ContactRow icon={<MapPin className="h-[18px] w-[18px]" aria-hidden="true" />} label="Office">
@@ -70,6 +71,7 @@ export default function Footer() {
               {NAV_LINKS.map((l) => (
                 <FooterLink key={l.to} to={l.to}>{l.label}</FooterLink>
               ))}
+              <FooterLink to={paths.careers}>Careers</FooterLink>
               <FooterLink to={paths.privacy}>Privacy Policy</FooterLink>
               <FooterLink to={paths.terms}>Terms &amp; Conditions</FooterLink>
             </FooterCol>
@@ -81,8 +83,8 @@ export default function Footer() {
             </FooterCol>
 
             <FooterCol title="Destinations & visas" className="lg:col-span-3" delay={0.24}>
-              {DESTINATIONS.map((d) => (
-                <FooterLink key={d.name} to={paths.contactFor(d.name)}>{d.name}</FooterLink>
+              {tours.slice(0, 6).map((t) => (
+                <FooterLink key={t.slug} to={paths.tour(t.slug)}>{t.destination}</FooterLink>
               ))}
               {featuredVisas.slice(0, 4).map((v) => (
                 <FooterLink key={v.slug} to={paths.visaCountry(v.slug)}>{v.country} visa</FooterLink>
@@ -98,7 +100,7 @@ export default function Footer() {
               viewport={{ once: true }}
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
               style={{ color: 'transparent', WebkitTextStroke: '1.5px rgba(255,255,255,0.28)' }}
-              className="-mb-[0.18em] text-center font-display text-[24vw] font-medium leading-none lg:text-[17rem]"
+              className="-mb-[0.18em] text-center font-display text-[24vw] font-medium leading-none lg:text-[13.94rem]"
             >
               Travenso
             </m.p>
@@ -129,55 +131,75 @@ export default function Footer() {
   );
 }
 
-/** Short white "Smart travel, made simple." band with the main actions. */
+/**
+ * "Smart travel, made simple." — a floating card above the footer: animated route + plane,
+ * one primary action (Plan Your Trip), WhatsApp in WhatsApp green, and email. No call button.
+ */
 function FooterCta({ wa, mail }) {
   const { openEnquiry } = useEnquiry();
-  const tel = phoneHref();
   return (
-    <section className="relative overflow-hidden border-t border-navy/10 bg-white" aria-labelledby="footer-cta-heading">
-      <div className="pointer-events-none absolute -left-16 top-1/2 h-56 w-56 -translate-y-1/2 animate-spinslow rounded-full border border-dashed border-navy/15" aria-hidden="true" />
-      <FlightPath className="pointer-events-none absolute right-6 top-4 hidden h-14 w-64 opacity-70 xl:block" />
-      <div className="container-site relative flex flex-col items-center gap-8 py-12 text-center sm:py-14 lg:flex-row lg:justify-between lg:text-left">
-        <div>
-          <Reveal>
-            <span className="eyebrow justify-center lg:justify-start">Start planning</span>
-          </Reveal>
-          <h2 id="footer-cta-heading" className="mt-3 font-display text-[2.4rem] font-medium leading-[1.02] tracking-[-0.01em] text-navy sm:text-[3.2rem] lg:text-[3.6rem]">
-            <WordReveal text="Smart travel," inView />{' '}
-            <WordReveal text="made simple." inView delay={0.2} wordClass="italic text-navy-500" />
-          </h2>
-          <Reveal delay={0.2}>
-            <p className="mt-3 text-[15px] text-charcoal/65">Holidays, visas, flights, hotels and business travel — one team, 25+ years of experience.</p>
-          </Reveal>
-        </div>
+    <section className="relative bg-white pb-10 pt-4" aria-labelledby="footer-cta-heading">
+      <div className="container-site">
+        <Reveal from="zoom" className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#EEF3FA] via-white to-[#E4ECF8] px-6 py-9 ring-1 ring-navy/10 sm:px-10 sm:py-10">
+          {/* animated dotted route with a plane */}
+          <svg className="pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1200 260" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path id="cta-route" d="M-20 220 C 260 40, 520 260, 760 110 S 1100 40, 1240 90" stroke="rgba(20,43,80,0.18)" strokeWidth="2" strokeDasharray="6 10" />
+          </svg>
+          <m.span
+            className="pointer-events-none absolute -z-10 hidden text-navy/40 md:block"
+            style={{ offsetPath: "path('M-20 220 C 260 40, 520 260, 760 110 S 1100 40, 1240 90')", offsetRotate: 'auto' }}
+            initial={{ offsetDistance: '0%' }}
+            animate={{ offsetDistance: '100%' }}
+            transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
+            aria-hidden="true"
+          >
+            <Plane className="h-5 w-5 rotate-45" />
+          </m.span>
+          <div className="pointer-events-none absolute -right-16 -top-16 -z-10 h-56 w-56 animate-spinslow rounded-full border-2 border-dashed border-navy/10" aria-hidden="true" />
 
-        <Reveal delay={0.25} className="flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:flex-nowrap">
-          <Magnetic strength={0.2}>
-            <button
-              type="button"
-              onClick={() => openEnquiry({ productName: 'Trip planning enquiry', category: 'Plan your trip', title: 'Plan your trip' })}
-              className="btn-primary group !min-h-[54px] !px-7"
-              aria-haspopup="dialog"
-            >
-              <Plane className="h-4 w-4" /> Plan Your Trip <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-            </button>
-          </Magnetic>
-          {wa && (
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-outline group !min-h-[54px] !px-6">
-              <SocialIcon name="whatsapp" className="h-4 w-4" /> WhatsApp Us
-            </a>
-          )}
-          <div className="flex gap-3">
-            {tel && (
-              <a href={tel} className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-navy-50 text-navy transition duration-500 hover:-translate-y-1 hover:bg-navy hover:text-white" aria-label="Call Travenso Travel">
-                <Phone className="h-5 w-5" aria-hidden="true" />
-              </a>
-            )}
-            {mail && (
-              <a href={mail} className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-navy-50 text-navy transition duration-500 hover:-translate-y-1 hover:bg-navy hover:text-white" aria-label="Email Travenso Travel">
-                <Mail className="h-5 w-5" aria-hidden="true" />
-              </a>
-            )}
+          <div className="flex flex-col items-center gap-7 text-center lg:flex-row lg:justify-between lg:text-left">
+            <div className="max-w-xl">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-navy shadow-sm ring-1 ring-navy/10">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#25D366]" aria-hidden="true" /> Start planning
+              </span>
+              <h2 id="footer-cta-heading" className="mt-4 font-display text-[1.8rem] font-semibold leading-[1.1] tracking-[-0.02em] text-navy sm:text-[2.3rem]">
+                <WordReveal text="Smart travel," inView />{' '}
+                <WordReveal text="made simple." inView delay={0.2} wordClass="text-navy-500" />
+              </h2>
+              <p className="mt-2 text-[15px] text-charcoal/65">Holidays, visas, flights, hotels and business travel — one team, 25+ years of experience.</p>
+            </div>
+
+            <div className="grid w-full max-w-sm grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:max-w-none sm:items-center sm:gap-3">
+              <div className="col-span-2 sm:col-span-1"><Magnetic strength={0.2} className="!block w-full sm:!inline-block sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => openEnquiry({ productName: 'Trip planning enquiry', category: 'Plan your trip', title: 'Plan your trip' })}
+                  className="group btn relative h-12 w-full justify-center gap-3 whitespace-nowrap bg-navy py-1.5 pl-6 pr-14 font-semibold sm:h-auto sm:justify-between sm:pr-1.5 text-white shadow-[0_18px_35px_-15px_rgba(20,43,80,0.7)] hover:bg-navy-700 sm:w-auto"
+                  aria-haspopup="dialog"
+                >
+                  Plan Your Trip
+                  <span className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white text-navy transition-transform duration-500 group-hover:rotate-45 sm:static sm:h-10 sm:w-10 sm:translate-y-0"><Plane className="h-4 w-4" /></span>
+                </button>
+              </Magnetic></div>
+              {wa && (
+                <a
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group btn h-12 w-full justify-center gap-1.5 whitespace-nowrap bg-[#25D366] !pl-1.5 pr-2.5 text-[13.5px] font-semibold sm:h-auto sm:gap-3 sm:py-1.5 sm:!pl-1.5 sm:pr-6 sm:text-base text-white shadow-[0_18px_35px_-15px_rgba(37,211,102,0.9)] hover:bg-[#1EBE5A] sm:w-auto"
+                >
+                  <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#25D366] sm:h-10 sm:w-10 max-sm:!h-7 max-sm:!w-7">
+                    <SocialIcon name="whatsapp" className="h-5 w-5 animate-[wiggle_2.4s_ease-in-out_infinite]" />
+                  </span>
+                  WhatsApp Us
+                </a>
+              )}
+              {mail && (
+                <a href={mail} className="group btn h-12 w-full justify-center gap-2 whitespace-nowrap border border-navy/15 bg-white px-3 text-[14px] font-semibold text-navy hover:border-navy sm:h-auto sm:w-auto sm:px-5 sm:text-base" aria-label="Email Travenso Travel">
+                  <Mail className="h-4 w-4 transition group-hover:-rotate-12" aria-hidden="true" /> <span className="sm:hidden xl:inline">Email</span>
+                </a>
+              )}
+            </div>
           </div>
         </Reveal>
       </div>
@@ -200,7 +222,7 @@ function ContactRow({ icon, label, children }) {
 function FooterCol({ title, children, className = '', delay = 0 }) {
   return (
     <Reveal className={className} delay={delay}>
-      <h3 className="font-display text-[1.6rem] font-medium !text-white">{title}</h3>
+      <h3 className="font-display text-[1.31rem] font-medium !text-white">{title}</h3>
       <span className="mx-auto mt-3 block h-px w-10 bg-white/30 md:mx-0" aria-hidden="true" />
       <ul className="mt-5 space-y-2.5">{children}</ul>
     </Reveal>

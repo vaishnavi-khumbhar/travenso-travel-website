@@ -13,7 +13,7 @@ import { displayPhone, displayEmail, whatsappHref, emailHref, BUSINESS_TAGLINE }
 /** Slow ticker in the top bar — what we do, not offers or claims. */
 const TICKER = ['International holidays', 'Visa assistance', 'Flights', 'Hotels', 'Cruises', 'Corporate travel & MICE', 'Travel insurance', 'Forex'];
 
-const GLASS_ROUTES = /^\/($|tours\/?$|visa\/?$|about-us\/?$|our-services\/?$|blog\/?$|contact\/?$|tours\/[^/]+\/?$|visa\/[^/]+\/?$|our-services\/[^/]+\/?$|blog\/[^/]+\/?$|privacy-policy|terms-and-conditions)/;
+const GLASS_ROUTES = /^\/($|tours\/?$|about-us\/?$|our-services\/?$|blog\/?$|contact\/?$|tours\/[^/]+\/?$|visa\/[^/]+\/?$|our-services\/[^/]+\/?$|blog\/[^/]+\/?$|privacy-policy|terms-and-conditions)/;
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);

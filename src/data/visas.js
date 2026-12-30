@@ -91,7 +91,8 @@ const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
 
-const FEATURED = ['AE', 'TH', 'VN', 'TR', 'BH', 'AM', 'AO', 'BJ'];
+// Most-requested visas for Indian travellers first (shown on Home and the Visa page).
+const FEATURED = ['AE', 'TH', 'VN', 'TR', 'ID', 'LK', 'GE', 'HK'];
 
 export const visas = raw.map(([name, iso, region, legacyBase, shortSlug]) => {
   const base = shortSlug || slugify(name);

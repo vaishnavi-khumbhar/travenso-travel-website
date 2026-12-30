@@ -6,12 +6,17 @@ import { SocialIcon } from './ui';
 import { validate, openChannel, channelAvailable, postToEndpoint, buildMessage } from '../utils/enquiry';
 import { absoluteUrl } from '../config/site';
 import { TRAVEL_TYPES } from '../data/company';
-import { whatsappHref, emailHref } from '../config/business';
+import { whatsappHref, emailHref, displayEmail } from '../config/business';
 
 /** Generic topics for the Contact page form. */
 const CONTACT_TOPICS = ['Holiday / tour package', 'Visa assistance', 'Flights & hotels', 'Corporate travel', 'Travel insurance / forex', 'Something else'];
 
 const PURPOSES = ['Tourism', 'Business', 'Study', 'Visiting family / friends', 'Transit', 'Other'];
+/** Generic trip questions taken from the client's Dubai and Vietnam questionnaires (shared by every destination). */
+const HOTEL_CATEGORIES = ['3 Star', '4 Star', '5 Star', 'Luxury', 'Not sure yet'];
+const BUDGETS = ['Below ₹30,000', '₹30,000 – ₹50,000', '₹50,000 – ₹80,000', '₹80,000 – ₹1,00,000', 'Above ₹1,00,000', 'Not sure yet'];
+const YES_NO = ['Yes', 'No', 'Not sure'];
+const TRIP_VARIANTS = ['general', 'tour'];
 
 /**
  * Reusable enquiry form used for every tour, visa product, service and general enquiry.
@@ -27,6 +32,7 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
     name: '', phone: '', email: '', date: variant === 'contact' ? undefined : '', travellers: variant === 'visa' || variant === 'contact' ? undefined : '', message: '',
     ...(variant === 'contact' ? { subject: '' } : {}),
     ...(variant === 'general' ? { travelType: '', destination: '' } : {}),
+    ...(TRIP_VARIANTS.includes(variant) ? { departureCity: '', duration: '', children: '', hotel: '', budget: '', visaHelp: '' } : {}),
     ...(variant === 'visa' ? { nationality: 'Indian', purpose: 'Tourism' } : {}),
     ...Object.fromEntries(extraFields.map((f) => [f.name, ''])),
     ...defaults,
@@ -168,7 +174,7 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
             </div>
           </m.div>
         ) : (
-          <m.form key="form" initial={{ opacity: 1 }} exit={{ opacity: 0 }} noValidate onSubmit={submit('whatsapp')} className="mt-6" aria-label={`Enquiry form for ${context.productName}`}>
+          <m.form key="form" initial={{ opacity: 1 }} exit={{ opacity: 0 }} noValidate onSubmit={submit(variant === 'visa' ? 'email' : 'whatsapp')} className="mt-6" aria-label={`Enquiry form for ${context.productName}`}>
             {/* Hidden enquiry context (also embedded in the message text) */}
             <input type="hidden" name="product_name" value={context.productName} />
             <input type="hidden" name="product_category" value={context.category} />
@@ -251,19 +257,42 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
                 )}
 
               {variant !== 'contact' && field('date', variant === 'visa' ? 'Intended travel date' : variant === 'service' ? 'Date required' : 'Travel date', { type: 'date', min: minDate })}
-              {variant !== 'visa' && variant !== 'contact' && field('travellers', variant === 'service' ? 'No. of people' : 'Travellers', { type: 'number', inputMode: 'numeric', min: 1, max: 500, placeholder: '2' })}
+              {variant !== 'visa' && variant !== 'contact' && field('travellers', variant === 'service' ? 'No. of people' : TRIP_VARIANTS.includes(variant) ? 'Adults' : 'Travellers', { type: 'number', inputMode: 'numeric', min: 1, max: 500, placeholder: '2' })}
+
+              {TRIP_VARIANTS.includes(variant) && (
+                <>
+                  {field('children', 'Children (below 12 yrs)', { type: 'number', inputMode: 'numeric', min: 0, max: 50, placeholder: '0' })}
+                  {field('departureCity', 'Departure city', { placeholder: 'e.g. Pune, Mumbai' })}
+                  {field('duration', 'Trip duration (days)', { type: 'number', inputMode: 'numeric', min: 1, max: 60, placeholder: 'e.g. 5' })}
+                  {field('hotel', 'Hotel category', { children: [<option key="none" value="">Select hotel category</option>, ...HOTEL_CATEGORIES.map((h) => <option key={h} value={h}>{h}</option>)] }, 'select')}
+                  {field('budget', 'Budget per person', { children: [<option key="none" value="">Select budget</option>, ...BUDGETS.map((b) => <option key={b} value={b}>{b}</option>)] }, 'select')}
+                  {field('visaHelp', 'Need visa assistance?', { children: [<option key="none" value="">Select</option>, ...YES_NO.map((y) => <option key={y} value={y}>{y}</option>)] }, 'select')}
+                </>
+              )}
 
               {field('message', variant === 'contact' ? 'Your message' : 'Message', { placeholder: variant === 'contact' ? 'Write your question or requirement here…' : 'Tell us anything that will help us plan — budget, preferences, questions…', wrapperClass: compact ? '' : 'sm:col-span-2' }, 'textarea')}
             </div>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <button type="submit" className="btn-whatsapp w-full">
-                <SocialIcon name="whatsapp" className="h-5 w-5" /> WhatsApp
-              </button>
-              <button type="button" onClick={submit('email')} className="btn-navy w-full">
-                <Mail className="h-5 w-5" /> Email
-              </button>
-            </div>
+            {/* Visa enquiries are routed to email first (client decision); trips go to WhatsApp first. */}
+            {variant === 'visa' ? (
+              <div className="mt-6">
+                <button type="submit" className="btn-navy w-full gap-3 !min-h-[54px] text-[15px] font-semibold">
+                  <Mail className="h-5 w-5" /> Send
+                </button>
+                <p className="mt-2 flex items-center justify-center gap-1.5 text-[12px] text-charcoal/55">
+                  <Mail className="h-3.5 w-3.5" aria-hidden="true" /> Goes to our visa desk · {displayEmail()}
+                </p>
+              </div>
+            ) : (
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <button type="submit" className="btn-whatsapp w-full">
+                  <SocialIcon name="whatsapp" className="h-5 w-5" /> WhatsApp
+                </button>
+                <button type="button" onClick={submit('email')} className="btn-navy w-full">
+                  <Mail className="h-5 w-5" /> Email
+                </button>
+              </div>
+            )}
             {!waReady && !mailReady && (
               <p className="mt-3 flex items-start gap-1.5 text-xs text-charcoal/55">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Contact channels are being configured.

@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { CircleCheck, Info, ArrowRight, Globe, Stamp, Clock, BadgeIndianRupee } from 'lucide-react';
+import { CircleCheck, Info, ArrowRight, Globe, Stamp, Clock, BadgeIndianRupee, Mail } from 'lucide-react';
 import Seo from '../components/Seo';
 import { VIDEOS } from '../config/media';
 import { PageHero, CtaBand } from '../components/PageParts';
@@ -68,29 +68,41 @@ export default function VisaDetail() {
       >
         <div className="mt-7 flex flex-wrap items-center gap-4">
           <span className="rounded-xl bg-white/90 p-1.5"><Flag iso={visa.iso} country={visa.country} className="h-8 w-12" /></span>
-          <EnquiryButton className="btn-white" enquiry={{ productName: name, category: 'Visa assistance', variant: 'visa', title: `${visa.country} visa enquiry` }}>Apply / Enquire <ArrowRight className="h-4 w-4" /></EnquiryButton>
+          <EnquiryButton className="btn-cta group" enquiry={{ productName: name, category: 'Visa assistance', variant: 'visa', title: `${visa.country} visa enquiry` }}>
+            Send Visa Enquiry <span className="btn-cta-dot"><Mail className="h-4 w-4" /></span>
+          </EnquiryButton>
         </div>
       </PageHero>
 
       <section className="section">
         <div className="container-site grid gap-12 lg:grid-cols-[1fr_420px] lg:gap-14">
           <div>
-            <Reveal className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {facts.map((f) => (
-                <div key={f.label} className="rounded-2xl bg-soft p-4">
-                  <f.icon className="h-5 w-5 text-gold-dark" aria-hidden="true" />
-                  <p className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-charcoal/50">{f.label}</p>
-                  <p className="mt-0.5 text-sm font-semibold text-navy">{f.value}</p>
+            {/* quick facts as a passport data page */}
+            <Reveal className="relative overflow-hidden rounded-3xl bg-navy p-6 text-white sm:p-7">
+              <span className="absolute -right-6 -top-6 h-32 w-32 rounded-full border-2 border-dashed border-white/15" aria-hidden="true" />
+              <div className="flex items-center gap-4">
+                <span className="overflow-hidden rounded-lg ring-2 ring-white/80"><Flag iso={visa.iso} country={visa.country} className="h-9 w-14 !rounded-none" /></span>
+                <div>
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.3em] text-white/55">Visa assistance</p>
+                  <p className="text-xl font-semibold tracking-tight">{visa.country}</p>
                 </div>
-              ))}
+              </div>
+              <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-5 sm:grid-cols-4">
+                {facts.map((f) => (
+                  <div key={f.label}>
+                    <dt className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white/55"><f.icon className="h-3.5 w-3.5" aria-hidden="true" />{f.label}</dt>
+                    <dd className="mt-1 text-sm font-semibold">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </Reveal>
 
             <Reveal className="mt-12">
               <h2 className="heading-md">How we help with your {visa.country} visa</h2>
               <ol className="mt-6 space-y-4">
                 {VISA_SUPPORT_STEPS.map((s, i) => (
-                  <li key={s.title} className="flex gap-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy font-semibold text-gold-soft">{i + 1}</span>
+                  <li key={s.title} className="relative flex gap-4 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-navy/[0.07]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy font-semibold text-white">{i + 1}</span>
                     <div>
                       <h3 className="font-semibold">{s.title}</h3>
                       <p className="mt-1 text-[15px] leading-7 text-charcoal/75">{s.text}</p>
@@ -178,7 +190,7 @@ export default function VisaDetail() {
           </div>
         </section>
       )}
-      <CtaBand video={VIDEOS.desertDunes} title="Travelling soon?" text="Start your visa enquiry today so there is time to prepare every document properly." cta="Start Visa Enquiry" enquiry={{ productName: name, category: 'Visa assistance', variant: 'visa', title: `${visa.country} visa enquiry`, image: VISA_HERO_IMAGE }} />
+      <CtaBand video={VIDEOS.desertDunes} title="Travelling soon?" text="Start your visa enquiry today so there is time to prepare every document properly." cta="Email Our Visa Desk" enquiry={{ productName: name, category: 'Visa assistance', variant: 'visa', title: `${visa.country} visa enquiry`, image: VISA_HERO_IMAGE }} />
     </>
   );
 }
