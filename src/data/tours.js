@@ -69,6 +69,8 @@ export const tours = [
   {
     slug: 'vietnam-holiday', title: 'Vietnam: Hanoi, Ha Long & Da Nang', destination: 'Vietnam', region: 'Vietnam',
     categories: ['nature', 'honeymoon'], duration: '5 Nights / 6 Days', image: 'px:6877795',
+    // From the client's Vietnam questionnaire — shown as "places to explore" in the enquiry form and assistant.
+    places: ['Hanoi', 'Ha Long Bay', 'Da Nang', 'Hoi An', 'Ho Chi Minh City', 'Phu Quoc', 'Ninh Binh', 'Sapa'],
     imageAlt: 'Aerial view of limestone islands and floating villages in Ha Long Bay, Vietnam',
     summary: 'Ha Long Bay cruise, the Golden Bridge at Ba Na Hills and the lantern-lit old town of Hoi An.',
     perfectFor: 'Couples and nature lovers looking for something new.',

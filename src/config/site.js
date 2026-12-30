@@ -29,6 +29,7 @@ export const paths = {
   blog: '/blog/',
   post: (slug) => `/blog/${slug}/`,
   contact: '/contact/',
+  careers: '/careers/',
   privacy: '/privacy-policy/',
   terms: '/terms-and-conditions/',
   contactFor: (topic) => `/contact/?enquiry=${encodeURIComponent(topic)}`,
@@ -43,5 +44,6 @@ export const NAV_LINKS = [
   { label: 'About Us', to: paths.about },
   { label: 'Services', to: paths.services },
   { label: 'Blog', to: paths.blog },
+  { label: 'Careers', to: paths.careers },
   { label: 'Contact Us', to: paths.contact },
 ];

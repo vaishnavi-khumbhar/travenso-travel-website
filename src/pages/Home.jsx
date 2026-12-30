@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, m, useScroll, useTransform } from 'framer-motion';
-import { MapPin, Calendar, Users, Compass, Search, ArrowRight, ArrowUpRight, Award, Plane, Heart, Briefcase, GraduationCap, Mountain, Globe, Play, Baby, User, Palmtree, Landmark, ChevronLeft, ChevronRight, Mail } from 'lucide-react';
+import { MapPin, Calendar, Users, Compass, Search, ArrowRight, ArrowUpRight, Award, Plane, Heart, Briefcase, GraduationCap, Mountain, Globe, Play, Baby, User, Palmtree, Landmark, ChevronLeft, ChevronRight, Mail, Clock, PlaneTakeoff, BedDouble, Wallet, Star, CalendarRange } from 'lucide-react';
 import Seo from '../components/Seo';
 import Testimonials from '../components/Testimonials';
 import { Img, Icon, Reveal, SectionHeading, SocialIcon } from '../components/ui';
@@ -169,7 +169,7 @@ function CinematicHero() {
               {/* Destination chip: photo in a spinning logo-gold ring, name in gold italic, timer line for the next destination */}
               <span className="relative inline-flex shrink-0 items-center gap-2.5 overflow-hidden rounded-2xl border border-white/25 bg-white/10 py-1 pl-1 pr-4 text-[0.82em] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.8)] backdrop-blur-md" aria-live="polite">
                 <span className="relative flex h-[1.05em] w-[1.05em] shrink-0 items-center justify-center overflow-hidden rounded-xl">
-                  <span className="absolute -inset-1/2 animate-[spin_3.5s_linear_infinite] bg-[conic-gradient(from_0deg,#FBB72D,transparent_35%,#FBB72D_60%,transparent_85%)]" aria-hidden="true" />
+                  <span className="absolute -inset-1/2 animate-[spin_3.5s_linear_infinite] bg-[conic-gradient(from_0deg,#FFFFFF,transparent_35%,#FFFFFF_60%,transparent_85%)]" aria-hidden="true" />
                   <span className="relative h-[calc(100%-4px)] w-[calc(100%-4px)] overflow-hidden rounded-[10px] bg-navy">
                     <AnimatePresence mode="wait">
                       <m.span key={trip.slug} initial={{ scale: 1.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease }} className="block h-full w-full">
@@ -180,12 +180,12 @@ function CinematicHero() {
                 </span>
                 <span className="relative inline-flex h-[1.1em] items-center overflow-hidden">
                   <AnimatePresence mode="wait">
-                    <m.span key={trip.slug} initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }} transition={{ duration: 0.5, ease }} className="whitespace-nowrap italic text-[#FBB72D]">
+                    <m.span key={trip.slug} initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }} transition={{ duration: 0.5, ease }} className="whitespace-nowrap italic text-white">
                       {trip.destination}
                     </m.span>
                   </AnimatePresence>
                 </span>
-                <span key={`t-${trip.slug}`} className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[#FBB72D]/80 animate-[hero-timer_4.5s_linear_forwards]" aria-hidden="true" />
+                <span key={`t-${trip.slug}`} className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-white/80 animate-[hero-timer_4.5s_linear_forwards]" aria-hidden="true" />
               </span>
             </span>
           </h2>
@@ -249,102 +249,284 @@ const QUICK_TYPES = [
   { label: 'Visa', value: 'Visa only', icon: Award },
 ];
 
+const HOTEL_TIERS = ['3 Star', '4 Star', '5 Star', 'Luxury'];
+const DEPARTURE_CITIES = ['Pune', 'Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Ahmedabad', 'Nagpur', 'Goa'];
+const BUDGET_SUGGESTIONS = ['₹25,000', '₹40,000', '₹50,000', '₹75,000', '₹1,00,000', '₹1,50,000', '₹2,00,000+'];
+
+/** Small − / + stepper used for days, adults and children. */
+function Stepper({ id, value, onChange, min = 0, max = 99, label }) {
+  const n = Number(value) || 0;
+  const btn = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy-50 text-[15px] font-semibold text-navy transition hover:bg-navy hover:text-white active:scale-90 disabled:opacity-30';
+  return (
+    <div className="mt-1 flex items-center gap-2">
+      <button type="button" onClick={() => onChange(String(Math.max(min, n - 1)))} disabled={n <= min} className={btn} aria-label={`Fewer ${label}`}>−</button>
+      <input id={id} type="number" min={min} max={max} inputMode="numeric" value={value} onChange={(e) => onChange(e.target.value)} className="w-10 bg-transparent text-center text-[16px] font-semibold text-navy outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
+      <button type="button" onClick={() => onChange(String(Math.min(max, n + 1)))} disabled={n >= max} className={btn} aria-label={`More ${label}`}>+</button>
+    </div>
+  );
+}
+
+const PLAN_STEPS = [
+  { id: 'where', label: 'Where & when', icon: MapPin, hint: 'Where would you like to go, and when?' },
+  { id: 'who', label: 'Travellers', icon: Users, hint: 'Who is travelling with you?' },
+  { id: 'stay', label: 'Stay & budget', icon: BedDouble, hint: 'Last step — your stay and budget, then get your quote.' },
+];
+
+/**
+ * Plan-your-journey — a slim 3-step trip planner (one row per step) instead of a tall form.
+ * Collects the client's questionnaire fields and opens the enquiry pre-filled.
+ */
 function EnquiryBar() {
   const { openEnquiry } = useEnquiry();
-  const [v, setV] = useState({ destination: '', travelType: 'Holiday / Leisure', date: '', travellers: '2' });
+  const [stepIx, setStepIx] = useState(0);
+  const [dir, setDir] = useState(1);
+  const [v, setV] = useState({ destination: '', travelType: 'Holiday / Leisure', date: '', duration: '5', departureCity: '', departureOther: '', travellers: '2', children: '0', childrenAges: '', hotel: '', budget: '' });
   const [error, setError] = useState('');
-  const set = (k) => (e) => {
-    setV((s) => ({ ...s, [k]: e.target.value }));
-    setError('');
+  const put = (k, val) => {
+    setV((s) => ({ ...s, [k]: val }));
+    if (k === 'destination') setError('');
   };
-  const step = (d) => setV((s) => ({ ...s, travellers: String(Math.min(500, Math.max(1, (Number(s.travellers) || 1) + d))) }));
-  const onSubmit = (e) => {
-    e.preventDefault();
-    const d = v.destination.trim();
-    if (!d) {
+  const set = (k) => (e) => put(k, e.target.value);
+  const hasKids = Number(v.children) > 0;
+  const last = stepIx === PLAN_STEPS.length - 1;
+
+  const go = (to) => {
+    if (to > stepIx && stepIx === 0 && !v.destination.trim()) {
       setError('Tell us where you would like to go.');
       document.getElementById('hw-destination')?.focus();
       return;
     }
+    setDir(to > stepIx ? 1 : -1);
+    setStepIx(to);
+  };
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    if (!last) return go(stepIx + 1);
+    const d = v.destination.trim();
+    if (!d) return go(0);
     openEnquiry({
       productName: `${d} trip`,
       category: 'Destination enquiry',
       title: `Plan your ${d} trip`,
-      defaults: { destination: d, travelType: v.travelType, date: v.date, travellers: v.travellers },
+      defaults: {
+        destination: d, travelType: v.travelType, date: v.date, duration: v.duration, departureCity: v.departureCity === 'Other' ? (v.departureOther.trim() || 'Other') : v.departureCity,
+        travellers: v.travellers, children: v.children, childrenAges: hasKids ? v.childrenAges : '', hotel: v.hotel, budget: v.budget,
+      },
     });
+    return undefined;
   };
 
-  const cell = 'group relative flex items-center gap-3 px-5 py-4 transition duration-300 hover:bg-navy-50/70 focus-within:bg-navy-50';
-  const iconWrap = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-navy/15 text-navy transition duration-500 group-focus-within:border-navy group-focus-within:bg-navy group-focus-within:text-white';
-  const lbl = 'block text-[10.5px] font-semibold uppercase tracking-[0.22em] text-navy/50';
+  const cell = 'group relative flex min-h-[62px] items-center gap-3 bg-white px-3.5 py-2.5 transition duration-300 hover:bg-navy-50/60 focus-within:bg-navy-50 sm:min-h-[76px] sm:px-5 sm:py-3';
+  const ic = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy transition duration-500 group-focus-within:bg-navy group-focus-within:text-white sm:h-10 sm:w-10';
+  const icHalf = `${ic} max-sm:hidden`;
+  const lbl = 'block whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.12em] text-navy/55';
   const inp = 'mt-0.5 w-full bg-transparent text-[15px] font-medium text-navy outline-none placeholder:font-normal placeholder:text-charcoal/40';
+  const chip = (on) => `inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-[12px] font-semibold transition ${on ? 'bg-navy text-white' : 'bg-navy-50 text-navy/75 hover:bg-navy-100'}`;
+  const grid = 'grid grid-cols-2 gap-px bg-navy/10';
   const popular = ['Dubai', 'Thailand', 'Singapore', 'Vietnam', 'Bali', 'Malaysia'];
+
+  const steps = {
+    where: (
+      <div className={`${grid} md:grid-cols-[1.5fr_1fr_1fr_1fr]`}>
+        <div className={`${cell} col-span-2 md:col-span-1`}>
+          <span className={ic}><MapPin className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1">
+            <label htmlFor="hw-destination" className={lbl}>Destination</label>
+            <input id="hw-destination" list="hw-destinations" value={v.destination} onChange={set('destination')} placeholder="Where would you like to go?" className={inp} aria-invalid={error ? 'true' : undefined} aria-describedby={error ? 'hw-error' : undefined} />
+            <datalist id="hw-destinations">
+              {[...new Set([...tours.map((t) => t.destination), ...DESTINATIONS.map((d) => d.name)])].map((d) => <option key={d} value={d} />)}
+            </datalist>
+          </div>
+        </div>
+        <div className={cell}>
+          <span className={icHalf}><Calendar className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1">
+            <label htmlFor="hw-date" className={lbl}>Preferred date</label>
+            <input id="hw-date" type="date" value={v.date} onChange={set('date')} className={inp} />
+          </div>
+        </div>
+        <div className={cell}>
+          <span className={icHalf}><Clock className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1">
+            <label htmlFor="hw-duration" className={lbl}>Duration (days)</label>
+            <Stepper id="hw-duration" value={v.duration} onChange={(x) => put('duration', x)} min={1} max={60} label="days" />
+          </div>
+        </div>
+        <div className={`${cell} col-span-2 md:col-span-1`}>
+          <span className={ic}><PlaneTakeoff className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1">
+            <label htmlFor="hw-departure" className={lbl}>Departure city</label>
+            {v.departureCity === 'Other' ? (
+              <div className="flex items-center gap-2">
+                <input id="hw-departure" autoFocus value={v.departureOther} onChange={set('departureOther')} placeholder="Type your city" className={inp} />
+                <button type="button" onClick={() => setV((x) => ({ ...x, departureCity: '', departureOther: '' }))} className="mt-0.5 shrink-0 rounded-md bg-navy-50 px-2 py-1 text-[11px] font-semibold text-navy hover:bg-navy-100" aria-label="Back to city list">List</button>
+              </div>
+            ) : (
+              <select id="hw-departure" value={v.departureCity} onChange={set('departureCity')} className={`${inp} cursor-pointer appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23102343' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")] bg-[length:12px] bg-[right_center] bg-no-repeat pr-5 ${v.departureCity ? '' : '!font-normal !text-charcoal/40'}`}>
+                <option value="">Select city</option>
+                {DEPARTURE_CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                <option value="Other">Other</option>
+              </select>
+            )}
+          </div>
+        </div>
+      </div>
+    ),
+    who: (
+      <div className={`${grid} md:grid-cols-[1fr_1fr_1.4fr]`}>
+        <div className={cell}>
+          <span className={icHalf}><Users className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1">
+            <label htmlFor="hw-adults" className={lbl}>Adults</label>
+            <Stepper id="hw-adults" value={v.travellers} onChange={(x) => put('travellers', x)} min={1} max={500} label="adults" />
+          </div>
+        </div>
+        <div className={cell}>
+          <span className={icHalf}><Baby className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1">
+            <label htmlFor="hw-children" className={lbl}>Children (below 12)</label>
+            <Stepper id="hw-children" value={v.children} onChange={(x) => put('children', x)} min={0} max={20} label="children" />
+          </div>
+        </div>
+        <div className={`${cell} col-span-2 md:col-span-1 ${hasKids ? '' : '[&>*]:opacity-50'}`}>
+          <span className={ic}><CalendarRange className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1">
+            <label htmlFor="hw-ages" className={lbl}>Children’s ages</label>
+            <input id="hw-ages" value={hasKids ? v.childrenAges : ''} onChange={set('childrenAges')} disabled={!hasKids} placeholder={hasKids ? 'e.g. 4, 9' : 'Only if travelling with children'} className={`${inp} disabled:cursor-not-allowed`} />
+          </div>
+        </div>
+      </div>
+    ),
+    stay: (
+      <div className={`${grid} md:grid-cols-[1.25fr_1.25fr_1fr]`}>
+        <div className={`${cell} col-span-2 md:col-span-1`}>
+          <span className={ic}><Compass className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1">
+            <span className={lbl}>Trip type</span>
+            <div className="mt-1.5 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Trip type">
+              {QUICK_TYPES.filter((t) => t.label !== 'Visa').map((t) => (
+                <button key={t.value} type="button" role="radio" aria-checked={v.travelType === t.value} onClick={() => put('travelType', t.value)} className={chip(v.travelType === t.value)}>
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className={`${cell} col-span-2 md:col-span-1`}>
+          <span className={ic}><BedDouble className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1">
+            <span className={lbl}>Preferred hotel category</span>
+            <div className="mt-1.5 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Preferred hotel category">
+              {HOTEL_TIERS.map((h) => (
+                <button key={h} type="button" role="radio" aria-checked={v.hotel === h} onClick={() => put('hotel', v.hotel === h ? '' : h)} className={chip(v.hotel === h)}>
+                  {h !== 'Luxury' && <Star className={`h-3 w-3 ${v.hotel === h ? 'fill-white' : 'fill-navy/40'}`} aria-hidden="true" />}
+                  {h}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className={`${cell} col-span-2 md:col-span-1`}>
+          <span className={ic}><Wallet className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1">
+            <label htmlFor="hw-budget" className={lbl}>Budget per person</label>
+            <input id="hw-budget" list="hw-budgets" value={v.budget} onChange={set('budget')} placeholder="Approx. amount" className={inp} />
+            <datalist id="hw-budgets">
+              {BUDGET_SUGGESTIONS.map((b) => <option key={b} value={b} />)}
+            </datalist>
+          </div>
+        </div>
+      </div>
+    ),
+  };
+
+  const current = PLAN_STEPS[stepIx];
 
   return (
     <section aria-labelledby="quick-enquiry" className="relative z-10 -mt-16 pb-0 sm:-mt-20">
       <div className="container-site">
-        <m.div initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }} className="rounded-[2rem] bg-white p-5 shadow-lift ring-1 ring-navy/[0.06] sm:p-7">
-          <form onSubmit={onSubmit} noValidate>
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <h2 id="quick-enquiry" className="font-display text-[1.55rem] font-medium leading-none text-navy sm:text-[1.8rem]">
-                Plan your <span className="italic text-navy-500">journey</span>
-              </h2>
-              <div className="scrollbar-none -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" role="radiogroup" aria-label="Type of trip">
-                {QUICK_TYPES.map((t) => {
-                  const active = v.travelType === t.value;
+        <m.div initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }} className="relative overflow-hidden rounded-[1.75rem] border-2 border-[#102343] bg-white p-3.5 shadow-[0_30px_60px_-30px_rgba(16,35,67,0.55)] sm:p-5">
+          <span className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full border-[18px] border-navy/[0.04]" aria-hidden="true" />
+          <form onSubmit={onSubmit} noValidate className="relative">
+            {/* header: title + step tabs */}
+            <div className="flex flex-col gap-3 px-1 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h2 id="quick-enquiry" className="font-display text-[1.45rem] leading-none text-navy sm:text-[1.65rem]">
+                  Plan your <span className="italic text-navy-500">journey</span>
+                </h2>
+                <AnimatePresence mode="wait" initial={false}>
+                  <m.p key={current.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="mt-1.5 text-[12.5px] text-charcoal/60">
+                    {current.hint}
+                  </m.p>
+                </AnimatePresence>
+              </div>
+              <div className="flex gap-1 rounded-xl bg-navy-50 p-1" role="tablist" aria-label="Trip planner steps">
+                {PLAN_STEPS.map((st, k) => {
+                  const on = k === stepIx;
+                  const done = k < stepIx;
                   return (
                     <button
-                      key={t.value}
+                      key={st.id}
                       type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => setV((s) => ({ ...s, travelType: t.value }))}
-                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-[13px] font-medium transition duration-300 ${
-                        active ? 'bg-navy text-white shadow-gold' : 'text-navy/65 ring-1 ring-navy/10 hover:text-navy hover:ring-navy/40'
-                      }`}
+                      role="tab"
+                      aria-selected={on}
+                      onClick={() => go(k)}
+                      className={`relative inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-[12.5px] font-semibold transition lg:flex-none ${on ? 'text-white' : done ? 'text-navy' : 'text-navy/55 hover:text-navy'}`}
                     >
-                      <t.icon className="h-3.5 w-3.5" aria-hidden="true" /> {t.label}
+                      {on && <m.span layoutId="hw-step" className="absolute inset-0 rounded-lg bg-navy" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                      <st.icon className="relative h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="relative whitespace-nowrap max-sm:hidden">{st.label}</span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            <div className="mt-5 grid overflow-hidden rounded-2xl ring-1 ring-navy/10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_auto]">
-              <div className={`${cell} border-b border-navy/10 md:border-r lg:border-b-0`}>
-                <span className={iconWrap}><MapPin className="h-[18px] w-[18px]" aria-hidden="true" /></span>
-                <div className="min-w-0 flex-1">
-                  <label htmlFor="hw-destination" className={lbl}>Destination</label>
-                  <input id="hw-destination" list="hw-destinations" value={v.destination} onChange={set('destination')} placeholder="Where would you like to go?" className={inp} aria-invalid={error ? 'true' : undefined} aria-describedby={error ? 'hw-error' : undefined} />
-                  <datalist id="hw-destinations">
-                    {[...new Set([...DESTINATIONS.map((d) => d.name), 'Thailand', 'Vietnam', 'Bali', 'Sri Lanka', 'Mauritius', 'Europe', 'Switzerland', 'Japan'])].map((d) => <option key={d} value={d} />)}
-                  </datalist>
-                </div>
+            {/* progress */}
+            <div className="mt-3 h-[3px] overflow-hidden rounded bg-navy/10 sm:mt-4" aria-hidden="true">
+              <m.div className="h-full rounded bg-navy" animate={{ width: `${((stepIx + 1) / PLAN_STEPS.length) * 100}%` }} transition={{ duration: 0.5, ease }} />
+            </div>
+
+            {/* step body + action */}
+            <div className="mt-3 grid overflow-hidden rounded-2xl border border-navy/15 bg-white sm:mt-4 lg:grid-cols-[1fr_auto]">
+              <div className="relative min-w-0 overflow-hidden">
+                <AnimatePresence mode="wait" initial={false} custom={dir}>
+                  <m.div
+                    key={current.id}
+                    custom={dir}
+                    initial={{ opacity: 0, x: dir * 40 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: dir * -40 }}
+                    transition={{ duration: 0.35, ease }}
+                    role="tabpanel"
+                    aria-label={current.label}
+                  >
+                    {steps[current.id]}
+                  </m.div>
+                </AnimatePresence>
               </div>
-              <div className={`${cell} border-b border-navy/10 lg:border-b-0 lg:border-r`}>
-                <span className={iconWrap}><Calendar className="h-[18px] w-[18px]" aria-hidden="true" /></span>
-                <div className="min-w-0 flex-1">
-                  <label htmlFor="hw-date" className={lbl}>Travel date</label>
-                  <input id="hw-date" type="date" value={v.date} onChange={set('date')} className={inp} />
-                </div>
+              <div className="flex items-center gap-2 border-t border-navy/10 bg-navy-50/60 p-2 lg:border-l lg:border-t-0">
+                {stepIx > 0 && (
+                  <button type="button" onClick={() => go(stepIx - 1)} className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-navy/15 bg-white text-navy sm:h-14 sm:w-14 transition hover:border-navy hover:bg-navy hover:text-white" aria-label="Previous step">
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  className="group relative flex h-12 flex-1 items-center justify-between sm:h-14 gap-4 overflow-hidden rounded-xl bg-gradient-to-r from-[#102343] to-[#27406B] pl-6 pr-1.5 text-[15px] font-semibold text-white shadow-[0_16px_32px_-16px_rgba(16,35,67,0.9)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_36px_-14px_rgba(16,35,67,0.95)] lg:min-w-[14rem]"
+                  aria-haspopup={last ? 'dialog' : undefined}
+                >
+                  <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sweep bg-gradient-to-r from-transparent via-white/20 to-transparent" aria-hidden="true" />
+                  <span className="relative text-left leading-tight">
+                    {last ? 'Get My Quote' : 'Next step'}
+                    <span className="block text-[10px] font-medium uppercase tracking-[0.16em] text-white/60">{last ? 'Customised for you' : PLAN_STEPS[stepIx + 1]?.label}</span>
+                  </span>
+                  <span className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-white text-navy transition duration-500 group-hover:translate-x-0.5 sm:h-11 sm:w-11">
+                    <ArrowRight className="h-4 w-4 transition duration-500 group-hover:-rotate-45" />
+                  </span>
+                </button>
               </div>
-              <div className={`${cell} border-b border-navy/10 md:border-b-0 md:border-r`}>
-                <span className={iconWrap}><Users className="h-[18px] w-[18px]" aria-hidden="true" /></span>
-                <div className="min-w-0 flex-1">
-                  <label htmlFor="hw-travellers" className={lbl}>Travellers</label>
-                  <div className="mt-0.5 flex items-center gap-2">
-                    <button type="button" onClick={() => step(-1)} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full ring-1 ring-navy/15 font-semibold text-navy transition hover:bg-navy hover:text-white active:scale-90" aria-label="Fewer travellers">−</button>
-                    <input id="hw-travellers" type="number" min="1" max="500" inputMode="numeric" value={v.travellers} onChange={set('travellers')} className={`${inp} !mt-0 w-10 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none`} />
-                    <button type="button" onClick={() => step(1)} className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full ring-1 ring-navy/15 font-semibold text-navy transition hover:bg-navy hover:text-white active:scale-90" aria-label="More travellers">+</button>
-                  </div>
-                </div>
-              </div>
-              <button type="submit" className="group relative flex min-h-[76px] items-center justify-center gap-2.5 overflow-hidden bg-navy px-9 text-[15px] font-medium text-white transition hover:bg-navy-700" aria-haspopup="dialog">
-                <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sweep bg-gradient-to-r from-transparent via-white/25 to-transparent" aria-hidden="true" />
-                <Search className="relative h-5 w-5" />
-                <span className="relative">Enquire Now</span>
-                <ArrowRight className="relative h-4 w-4 transition group-hover:translate-x-1" />
-              </button>
             </div>
 
             {error && (
@@ -353,20 +535,20 @@ function EnquiryBar() {
               </m.p>
             )}
 
-            <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+            <div className="mt-4 flex flex-wrap items-center gap-2 px-1 text-sm">
               <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-navy/50">Popular</span>
               {popular.map((p) => (
                 <button
                   key={p}
                   type="button"
-                  onClick={() => { setV((s) => ({ ...s, destination: p })); setError(''); }}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition duration-300 ${v.destination === p ? 'bg-navy text-white' : 'bg-navy-50 text-navy/75 hover:bg-navy-100'}`}
+                  onClick={() => { put('destination', p); if (stepIx !== 0) go(0); }}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition duration-300 ${v.destination === p ? 'bg-navy text-white' : 'bg-navy-50 text-navy/75 hover:bg-navy-100'}`}
                 >
                   {p}
                 </button>
               ))}
               <span className="ml-auto hidden items-center gap-1.5 text-xs text-charcoal/55 md:inline-flex">
-                <SocialIcon name="whatsapp" className="h-3.5 w-3.5 text-navy" /> Quick enquiry, not a live booking — we reply on WhatsApp or email.
+                <SocialIcon name="whatsapp" className="h-3.5 w-3.5 text-navy" /> A quote request, not a booking.
               </span>
             </div>
           </form>
@@ -729,7 +911,7 @@ function TripTypes() {
             </div>
             {/* Content below the photo */}
             <div className="relative flex flex-1 flex-col p-5 sm:p-6">
-              <span className="absolute left-5 top-0 h-[3px] w-10 rounded-b bg-[#FBB72D] transition-all duration-500 group-hover:w-20 sm:left-6" aria-hidden="true" />
+              <span className="absolute left-5 top-0 h-[3px] w-10 rounded-b bg-navy transition-all duration-500 group-hover:w-20 sm:left-6" aria-hidden="true" />
               <h3 className="font-display text-[1.35rem] leading-tight text-navy">{t.title}</h3>
               <p className="mt-1.5 text-[13.5px] leading-5 text-charcoal/65">{t.text}</p>
               <div className="mt-auto flex items-center gap-2 pt-5">
@@ -781,7 +963,7 @@ function WhyChoose() {
                 {/* navy fill rises from the bottom on hover */}
                 <span className="absolute inset-0 origin-bottom scale-y-0 bg-navy transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" aria-hidden="true" />
                 {/* logo-gold accent */}
-                <span className="absolute left-7 top-0 h-1 w-10 rounded-b bg-[#FBB72D] transition-all duration-500 group-hover:w-20 sm:left-8" aria-hidden="true" />
+                <span className="absolute left-7 top-0 h-1 w-10 rounded-b bg-navy transition-all duration-500 group-hover:w-20 sm:left-8" aria-hidden="true" />
                 <div className="relative">
                   <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-50 text-navy ring-1 ring-navy/10 transition duration-500 group-hover:rotate-[-8deg] group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/25">
                     <Icon name={w.icon} className="h-6 w-6" />
@@ -969,7 +1151,7 @@ function Marquee() {
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap [animation-direction:reverse] [animation-duration:55s]">
           {[...names, ...names].map((w, k) => (
             <span key={k} className="flex items-center gap-10 text-[13px] font-semibold uppercase leading-none tracking-[0.3em] text-navy/70 sm:text-[15px]">
-              {w}<span className="h-1.5 w-1.5 rotate-45 bg-[#FBB72D]" />
+              {w}<span className="h-1.5 w-1.5 rotate-45 bg-navy/40" />
             </span>
           ))}
         </div>
@@ -985,7 +1167,7 @@ function Marquee() {
                 </span>
                 <span className="font-display text-[1.6rem] leading-none text-white sm:text-[2rem]">{t.destination}</span>
               </span>
-              <Plane className="h-5 w-5 rotate-45 text-[#FBB72D]" />
+              <Plane className="h-5 w-5 rotate-45 text-white/70" />
             </span>
           ))}
         </div>

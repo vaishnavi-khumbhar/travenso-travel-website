@@ -8,7 +8,7 @@ import { srcSetFor, unsplash } from '../utils/images';
 
 /** Render a Lucide icon by name (data files store icon names as strings). */
 export function Icon({ name, ...props }) {
-  const Cmp = ICONS[name] || ICONS.Sparkles;
+  const Cmp = ICONS[name] || ICONS.Compass;
   return <Cmp aria-hidden="true" {...props} />;
 }
 

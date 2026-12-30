@@ -43,10 +43,10 @@ export function validate(values, { requireEmail = false } = {}) {
 }
 
 const LABELS = {
-  name: 'Name', phone: 'Phone', email: 'Email', subject: 'I need help with', date: 'Travel date', travellers: 'Travellers',
-  travelType: 'Travel type', destination: 'Destination', route: 'Route', company: 'Company / institution',
+  name: 'Name', phone: 'Phone', email: 'Email', city: 'City of residence', subject: 'I need help with', date: 'Preferred travel date', travellers: 'Number of adults',
+  travelType: 'Travel type', destination: 'Destination', departureCity: 'Departure city', duration: 'Trip duration (no. of days)', children: 'Children (below 12 years)', childrenAges: "Children's ages", hotel: 'Preferred hotel category', visaHelp: 'Visa assistance', visasRequired: 'Number of visas', route: 'Route', company: 'Company / institution',
   teamSize: 'Team size', currency: 'Currency', nationality: 'Nationality', purpose: 'Purpose of travel',
-  budget: 'Budget', preferences: 'Preferences', message: 'Message',
+  places: 'Places to explore', budget: 'Approximate budget per person', preferences: 'Holiday preferences', message: 'Additional requirements',
 };
 
 export function buildMessage(values, context) {
@@ -56,8 +56,9 @@ export function buildMessage(values, context) {
     '',
   ];
   Object.keys(LABELS).forEach((k) => {
-    const v = values[k];
-    if (v !== undefined && String(v).trim() !== '') lines.push(`${LABELS[k]}: ${String(v).trim()}`);
+    const raw = values[k];
+    const v = Array.isArray(raw) ? raw.join(', ') : raw;
+    if (v !== undefined && v !== null && String(v).trim() !== '') lines.push(`${LABELS[k]}: ${String(v).trim()}`);
   });
   lines.push('', `Page: ${context.pageUrl}`);
   return lines.join('\n');

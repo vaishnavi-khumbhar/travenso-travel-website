@@ -3,7 +3,7 @@ import { CircleCheck, CircleAlert, FileUp, Send, X } from 'lucide-react';
 import { CAREERS_EMAIL } from '../config/business';
 import useClientSearchParams from '../hooks/useClientSearchParams';
 
-const POSITIONS = ['Travel Consultant', 'Visa Executive', 'Ticketing Executive', 'Sales & Business Development', 'Operations', 'Marketing', 'Internship', 'Other'];
+export const POSITIONS = ['Travel Consultant', 'Visa Executive', 'Ticketing Executive', 'Sales & Business Development', 'Operations', 'Marketing', 'Internship', 'Other'];
 const EXPERIENCE = ['Fresher', '0–1 year', '1–3 years', '3–5 years', '5–10 years', '10+ years'];
 const MAX_MB = 5;
 const ACCEPT = '.pdf,.doc,.docx';
@@ -16,12 +16,12 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
  * The very first submission sends an activation email to CAREERS_EMAIL; click the
  * link in it once, and every application after that is delivered.
  */
-export default function CareerForm() {
+export default function CareerForm({ bare = false, defaultPosition = '' }) {
   const uid = useId();
   const fileRef = useRef(null);
   const [params] = useClientSearchParams();
   const sent = params.get('application') === 'sent';
-  const [values, setValues] = useState({ name: '', phone: '', email: '', position: '', experience: '', city: '', message: '' });
+  const [values, setValues] = useState({ name: '', phone: '', email: '', position: POSITIONS.includes(defaultPosition) ? defaultPosition : '', experience: '', city: '', message: '' });
   const [file, setFile] = useState(null);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
@@ -76,7 +76,7 @@ export default function CareerForm() {
 
   if (sent) {
     return (
-      <div className="card p-8 text-center sm:p-10" role="status">
+      <div className={bare ? 'py-8 text-center' : 'card p-8 text-center sm:p-10'} role="status">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gold-light text-navy">
           <CircleCheck className="h-8 w-8" aria-hidden="true" />
         </span>
@@ -119,9 +119,9 @@ export default function CareerForm() {
       encType="multipart/form-data"
       onSubmit={onSubmit}
       noValidate
-      className="card relative overflow-hidden p-6 sm:p-8"
+      className={bare ? 'relative' : 'card relative overflow-hidden p-6 sm:p-8'}
     >
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-gold-dark to-navy" aria-hidden="true" />
+      {!bare && <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-gold-dark to-navy" aria-hidden="true" />}
       <input type="hidden" name="_subject" value={`Job application: ${values.position || 'General'} — ${values.name || 'Website'}`} />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_captcha" value="false" />

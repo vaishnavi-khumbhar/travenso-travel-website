@@ -13,6 +13,7 @@ export const tourEnquiry = (tour) => ({
   variant: 'tour',
   title: 'Enquire about this tour',
   image: tour.image,
+  places: tour.places || [],
 });
 
 /** Tour package card — tall photo with editorial caption, highlights and two actions. */

@@ -33,7 +33,7 @@ export default function TourDetail() {
   const facts = [
     { icon: MapPin, label: 'Destination', value: tour.destination },
     { icon: Compass, label: 'Region', value: tour.region },
-    { icon: CalendarDays, label: 'Duration', value: tour.duration },
+    { icon: CalendarDays, label: 'Itinerary', value: 'Sample · customisable' },
     { icon: Tag, label: 'Pricing', value: 'Customised for you' },
   ];
 
@@ -41,15 +41,15 @@ export default function TourDetail() {
     <>
       <Seo
         title={`${tour.title} Package`}
-        description={clip(`${tour.duration} ${tour.title}: ${tour.summary}`)}
+        description={clip(`${tour.title}: ${tour.summary}`)}
         path={path}
         image={unsplash(tour.image, 1200, 70, 630)}
         imageAlt={tour.imageAlt}
         jsonLd={[breadcrumbSchema(crumbs), tourSchema(tour, path)]}
       />
-      <PageHero crumbs={crumbs} eyebrow={`${tour.duration} · ${tour.region}`} title={tour.title} subtitle={tour.summary} image={tour.image} imageAlt={tour.imageAlt}>
+      <PageHero crumbs={crumbs} title={tour.title} subtitle={tour.summary} image={tour.image} imageAlt={tour.imageAlt}>
         <EnquiryButton className="btn-white" enquiry={tourEnquiry(tour)}>
-          Enquire Now <ArrowRight className="h-4 w-4" />
+          Customise This Trip <ArrowRight className="h-4 w-4" />
         </EnquiryButton>
         {showPrice && (
           <span className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white/15 px-5 text-sm font-semibold text-white backdrop-blur">
@@ -84,8 +84,9 @@ export default function TourDetail() {
 
             {/* Day-wise itinerary timeline */}
             <Reveal className="mt-12">
-              <h2 className="heading-md">Day-wise itinerary</h2>
+              <h2 className="heading-md">Sample day-wise itinerary</h2>
               <Brush className="mt-1 h-2.5 w-28" />
+              <p className="mt-3 text-[15px] text-charcoal/70">This is our standard plan. Want more days, a different hotel or other activities? Use the form to customise it.</p>
               <ol className="relative mt-7 space-y-6 border-l-2 border-dashed border-gold/60 pl-8">
                 {tour.itinerary.map((d, i) => (
                   <li key={d.day + i} className="relative">
@@ -105,7 +106,7 @@ export default function TourDetail() {
             {/* Inclusions / exclusions */}
             <Reveal className="mt-12 grid gap-5 sm:grid-cols-2">
               <div className="rounded-3xl bg-gold-light p-6 ring-1 ring-navy/10">
-                <h2 className="text-lg font-semibold">Package includes</h2>
+                <h2 className="text-lg font-semibold">Usually included</h2>
                 <ul className="mt-4 space-y-3">
                   {tour.inclusions.map((x) => (
                     <li key={x} className="flex items-start gap-2.5 text-[15px] text-charcoal/85">
@@ -115,7 +116,7 @@ export default function TourDetail() {
                 </ul>
               </div>
               <div className="rounded-3xl bg-soft p-6 ring-1 ring-navy/10">
-                <h2 className="text-lg font-semibold">Package excludes</h2>
+                <h2 className="text-lg font-semibold">Not included</h2>
                 <ul className="mt-4 space-y-3">
                   {tour.exclusions.map((x) => (
                     <li key={x} className="flex items-start gap-2.5 text-[15px] text-charcoal/85">
@@ -145,7 +146,7 @@ export default function TourDetail() {
           </div>
 
           <aside id="enquire" className="scroll-mt-28 lg:sticky lg:top-28 lg:self-start" aria-label="Enquire about this tour">
-            <EnquiryForm variant="tour" title="Enquire about this tour" subtitle="Package:" context={{ productName: tour.title, category: 'Tour package' }} compact />
+            <EnquiryForm variant="tour" title="Customise this itinerary" subtitle="Package:" context={{ productName: tour.title, category: 'Tour package' }} places={tour.places || []} compact />
           </aside>
         </div>
       </section>

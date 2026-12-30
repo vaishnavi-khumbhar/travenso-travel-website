@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, m } from 'framer-motion';
-import { Bot, X, Send, RotateCcw, Mail, ArrowRight } from 'lucide-react';
+import { Bot, X, Send, RotateCcw, ArrowRight } from 'lucide-react';
 import { getEngine } from './engine';
 import { SocialIcon } from '../components/ui';
-import { whatsappHref, emailHref, BUSINESS_NAME } from '../config/business';
+import { whatsappHref, BUSINESS_NAME } from '../config/business';
 
 /** Floating AI Travel Assistant — available on every page via <Layout>. */
 export default function AssistantWidget() {
@@ -77,21 +77,25 @@ export default function AssistantWidget() {
           `Hello ${BUSINESS_NAME}, I'd like help planning a trip. Here is my trip brief:`,
           '',
           `*Name:* ${p.name || '-'}`,
+          `*City of residence:* ${p.city || '-'}`,
           `*Destination:* ${p.destination || '-'}`,
+          ...((p.places || []).length ? [`*Places to explore:* ${p.places.join(', ')}`] : []),
           `*Travelling from:* ${p.departure || '-'}`,
-          `*Travel dates:* ${p.dates || '-'}`,
+          `*Preferred travel date:* ${p.dates || '-'}`,
           `*Trip duration:* ${p.duration || '-'}`,
-          `*Travellers:* ${p.travellers || '-'}`,
-          `*Hotel category:* ${p.hotel || '-'}`,
-          `*Budget (per person):* ${p.budget || '-'}`,
+          `*Adults:* ${p.adults || '-'}`,
+          `*Children (below 12):* ${p.children || '0'}`,
+          ...(p.childrenAges ? [`*Children's ages:* ${p.childrenAges}`] : []),
+          `*Preferred hotel category:* ${p.hotel || '-'}`,
+          `*Approx. budget per person:* ${p.budget || '-'}`,
           `*Visa assistance:* ${p.visa || '-'}`,
-          `*Holiday style:* ${(p.preferences || []).join(', ') || '-'}`,
+          ...(p.visaCount ? [`*Number of visas:* ${p.visaCount}`] : []),
+          `*Holiday preferences:* ${(p.preferences || []).join(', ') || '-'}`,
           '',
           `Sent from the Travel Assistant on ${typeof window !== 'undefined' ? window.location.href : 'travensotravel.com'}`,
         ].join('\n')
       : '';
   const wa = brief && whatsappHref(brief);
-  const mail = brief && emailHref('Trip brief from the Travenso website assistant', brief.replace(/\*/g, ''));
 
   return (
     <>
@@ -159,7 +163,7 @@ export default function AssistantWidget() {
               </button>
             </header>
 
-            <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto bg-soft px-4 py-5" aria-live="polite">
+            <div ref={listRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-soft px-4 py-5" aria-live="polite">
               {history.map((msg, i) => (
                 <m.div
                   key={i}
@@ -205,32 +209,26 @@ export default function AssistantWidget() {
                       href={wa}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-whatsapp w-full !min-h-[52px] animate-pulsering text-[15px]"
+                      className="btn w-full !min-h-[52px] gap-2 bg-[#25D366] text-[15px] font-semibold text-white shadow-[0_14px_30px_-14px_rgba(37,211,102,0.9)] hover:bg-[#1EBE5A]"
                     >
                       <SocialIcon name="whatsapp" className="h-5 w-5" /> Send trip brief on WhatsApp
                     </a>
                   ) : (
                     <p className="rounded-xl bg-white p-3 text-center text-xs text-charcoal/60">WhatsApp enquiries are being set up.</p>
                   )}
-                  {mail && (
-                    <a href={mail} className="btn-outline w-full !min-h-[44px] !text-xs">
-                      <Mail className="h-4 w-4" /> Or send it by email
-                    </a>
-                  )}
-                  <p className="text-center text-[11px] leading-relaxed text-charcoal/50">WhatsApp opens with your brief already written — just press send.</p>
                 </div>
               )}
             </div>
 
             {state?.chips?.length > 0 && !typing && (
-              <div className="scrollbar-none flex gap-2 overflow-x-auto border-t border-navy/5 bg-white px-4 py-3">
+              <div className="flex max-h-[11rem] min-h-[3.75rem] shrink-0 flex-wrap content-start gap-2 overflow-y-auto border-t border-navy/10 bg-white px-4 py-3">
                 {state.chips.map((c) => (
                   <button
                     key={c}
                     type="button"
                     onClick={() => send(c)}
-                    className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-medium transition ${
-                      c === 'Done' ? 'bg-gold text-white hover:bg-gold-dark' : 'bg-gold-light text-navy hover:bg-gold hover:text-white'
+                    className={`shrink-0 rounded-lg px-3 py-1.5 text-[12.5px] font-semibold leading-5 transition ${
+                      c === 'Done' ? 'bg-navy text-white hover:bg-navy-700' : 'bg-white text-navy ring-1 ring-navy/15 hover:bg-navy hover:text-white hover:ring-navy'
                     }`}
                   >
                     {c}
@@ -240,7 +238,7 @@ export default function AssistantWidget() {
             )}
 
             <form
-              className="flex items-center gap-2 border-t border-navy/5 bg-white p-3"
+              className="flex shrink-0 items-center gap-2 border-t border-navy/5 bg-white p-3"
               onSubmit={(e) => {
                 e.preventDefault();
                 send(input);

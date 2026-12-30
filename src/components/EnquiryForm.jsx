@@ -14,7 +14,9 @@ const CONTACT_TOPICS = ['Holiday / tour package', 'Visa assistance', 'Flights & 
 const PURPOSES = ['Tourism', 'Business', 'Study', 'Visiting family / friends', 'Transit', 'Other'];
 /** Generic trip questions taken from the client's Dubai and Vietnam questionnaires (shared by every destination). */
 const HOTEL_CATEGORIES = ['3 Star', '4 Star', '5 Star', 'Luxury', 'Not sure yet'];
-const BUDGETS = ['Below ₹30,000', '₹30,000 – ₹50,000', '₹50,000 – ₹80,000', '₹80,000 – ₹1,00,000', 'Above ₹1,00,000', 'Not sure yet'];
+/** Budget per person: free amount; these figures are only dropdown suggestions (client: no fixed ranges, no prices on site). */
+export const BUDGET_FIGURES = ['₹25,000', '₹40,000', '₹50,000', '₹75,000', '₹1,00,000', '₹1,50,000', '₹2,00,000+', 'Not sure yet'];
+export const HOLIDAY_PREFS = ['Sightseeing', 'Adventure', 'Shopping', 'Beaches', 'Cruise', 'Nightlife', 'Family Activities', 'Honeymoon', 'Other'];
 const YES_NO = ['Yes', 'No', 'Not sure'];
 const TRIP_VARIANTS = ['general', 'tour'];
 
@@ -25,14 +27,14 @@ const TRIP_VARIANTS = ['general', 'tour'];
  * props.variant = 'tour' | 'visa' | 'service' | 'general' | 'contact' (simple, generic contact form)
  * props.extraFields = [{ name, label, placeholder }]  (service-specific inputs)
  */
-export default function EnquiryForm({ context, variant = 'general', extraFields = [], defaults = {}, title, subtitle, compact = false, autoFocus = false }) {
+export default function EnquiryForm({ context, variant = 'general', extraFields = [], defaults = {}, places = [], title, subtitle, compact = false, autoFocus = false, bare = false }) {
   const uid = useId();
   const location = useLocation();
   const [values, setValues] = useState(() => ({
     name: '', phone: '', email: '', date: variant === 'contact' ? undefined : '', travellers: variant === 'visa' || variant === 'contact' ? undefined : '', message: '',
     ...(variant === 'contact' ? { subject: '' } : {}),
     ...(variant === 'general' ? { travelType: '', destination: '' } : {}),
-    ...(TRIP_VARIANTS.includes(variant) ? { departureCity: '', duration: '', children: '', hotel: '', budget: '', visaHelp: '' } : {}),
+    ...(TRIP_VARIANTS.includes(variant) ? { city: '', departureCity: '', duration: '', children: '', childrenAges: '', hotel: '', budget: '', visaHelp: '', visasRequired: '', preferences: [], places: [] } : {}),
     ...(variant === 'visa' ? { nationality: 'Indian', purpose: 'Tourism' } : {}),
     ...Object.fromEntries(extraFields.map((f) => [f.name, ''])),
     ...defaults,
@@ -66,6 +68,33 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
     setValues((v) => ({ ...v, [k]: e.target.value }));
     if (errors[k]) setErrors((er) => ({ ...er, [k]: undefined }));
   };
+
+  const toggle = (k, item) => setValues((v) => {
+    const cur = Array.isArray(v[k]) ? v[k] : [];
+    return { ...v, [k]: cur.includes(item) ? cur.filter((x) => x !== item) : [...cur, item] };
+  });
+
+  const chips = (k, label, items) => (
+    <fieldset className={compact ? '' : 'sm:col-span-2'}>
+      <legend className="field-label">{label}</legend>
+      <div className="flex flex-wrap gap-2">
+        {items.map((item) => {
+          const on = (values[k] || []).includes(item);
+          return (
+            <button
+              key={item}
+              type="button"
+              onClick={() => toggle(k, item)}
+              aria-pressed={on}
+              className={`rounded-lg px-3 py-1.5 text-[12.5px] font-medium ring-1 transition ${on ? 'bg-navy text-white ring-navy' : 'bg-white text-navy/75 ring-navy/15 hover:ring-navy/40'}`}
+            >
+              {item}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
 
   const submit = (channel) => (e) => {
     e.preventDefault();
@@ -129,12 +158,14 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
   const message = buildMessage(values, ctx);
 
   return (
-    <div className={`card relative overflow-hidden ${compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'}`}>
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-gold-dark to-navy" aria-hidden="true" />
-      {title && <h3 className="font-semibold tracking-tight text-[1.75rem] leading-tight">{title}</h3>}
-      <p className="mt-1 text-sm text-charcoal/65">
-        {subtitle || 'Enquiring about'} <strong className="text-navy">{context.productName}</strong>
-      </p>
+    <div className={bare ? 'relative' : `card relative overflow-hidden ${compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'}`}>
+      {!bare && <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-gold-dark to-navy" aria-hidden="true" />}
+      {!bare && title && <h3 className="font-semibold tracking-tight text-[1.75rem] leading-tight">{title}</h3>}
+      {!bare && (
+        <p className="mt-1 text-sm text-charcoal/65">
+          {subtitle || 'Enquiring about'} <strong className="text-navy">{context.productName}</strong>
+        </p>
+      )}
 
       <AnimatePresence mode="wait">
         {status.state === 'success' || status.state === 'sending' ? (
@@ -197,6 +228,7 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
               {field('name', 'Full name', { required: true, autoComplete: 'name', placeholder: 'Your name', wrapperClass: compact ? '' : 'sm:col-span-2' })}
               {field('phone', 'Mobile / WhatsApp', { required: true, type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '+91 98XXX XXXXX' })}
               {field('email', 'Email', { type: 'email', autoComplete: 'email', placeholder: 'you@example.com' })}
+              {TRIP_VARIANTS.includes(variant) && field('city', 'City of residence', { autoComplete: 'address-level2', placeholder: 'e.g. Pune' })}
 
               {variant === 'contact' &&
                 field(
@@ -256,21 +288,30 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
                   'select',
                 )}
 
-              {variant !== 'contact' && field('date', variant === 'visa' ? 'Intended travel date' : variant === 'service' ? 'Date required' : 'Travel date', { type: 'date', min: minDate })}
-              {variant !== 'visa' && variant !== 'contact' && field('travellers', variant === 'service' ? 'No. of people' : TRIP_VARIANTS.includes(variant) ? 'Adults' : 'Travellers', { type: 'number', inputMode: 'numeric', min: 1, max: 500, placeholder: '2' })}
+              {variant !== 'contact' && field('date', variant === 'visa' ? 'Intended travel date' : variant === 'service' ? 'Date required' : TRIP_VARIANTS.includes(variant) ? 'Preferred travel date' : 'Travel date', { type: 'date', min: minDate })}
+              {variant !== 'visa' && variant !== 'contact' && field('travellers', variant === 'service' ? 'No. of people' : TRIP_VARIANTS.includes(variant) ? 'Number of adults' : 'Travellers', { type: 'number', inputMode: 'numeric', min: 1, max: 500, placeholder: '2' })}
 
               {TRIP_VARIANTS.includes(variant) && (
                 <>
-                  {field('children', 'Children (below 12 yrs)', { type: 'number', inputMode: 'numeric', min: 0, max: 50, placeholder: '0' })}
+                  {field('children', 'Children (below 12 years)', { type: 'number', inputMode: 'numeric', min: 0, max: 50, placeholder: '0' })}
+                  {Number(values.children) > 0 && field('childrenAges', "Children's ages", { placeholder: 'e.g. 4, 9' })}
                   {field('departureCity', 'Departure city', { placeholder: 'e.g. Pune, Mumbai' })}
-                  {field('duration', 'Trip duration (days)', { type: 'number', inputMode: 'numeric', min: 1, max: 60, placeholder: 'e.g. 5' })}
-                  {field('hotel', 'Hotel category', { children: [<option key="none" value="">Select hotel category</option>, ...HOTEL_CATEGORIES.map((h) => <option key={h} value={h}>{h}</option>)] }, 'select')}
-                  {field('budget', 'Budget per person', { children: [<option key="none" value="">Select budget</option>, ...BUDGETS.map((b) => <option key={b} value={b}>{b}</option>)] }, 'select')}
+                  {field('duration', 'Trip duration (no. of days)', { type: 'number', inputMode: 'numeric', min: 1, max: 60, placeholder: 'e.g. 5' })}
+                  {field('hotel', 'Preferred hotel category', { children: [<option key="none" value="">Select hotel category</option>, ...HOTEL_CATEGORIES.map((h) => <option key={h} value={h}>{h}</option>)] }, 'select')}
+                  <div>
+                    {field('budget', 'Approximate budget per person', { list: `${uid}-budgets`, inputMode: 'text', placeholder: 'Type an amount or pick one' })}
+                    <datalist id={`${uid}-budgets`}>
+                      {BUDGET_FIGURES.map((b) => <option key={b} value={b} />)}
+                    </datalist>
+                  </div>
                   {field('visaHelp', 'Need visa assistance?', { children: [<option key="none" value="">Select</option>, ...YES_NO.map((y) => <option key={y} value={y}>{y}</option>)] }, 'select')}
+                  {values.visaHelp === 'Yes' && field('visasRequired', 'Number of visas required', { type: 'number', inputMode: 'numeric', min: 1, max: 100, placeholder: 'e.g. 2' })}
+                  {places.length > 0 && chips('places', 'Places you would like to explore', [...places, 'Open to suggestions'])}
+                  {chips('preferences', 'Holiday preferences (choose any)', HOLIDAY_PREFS)}
                 </>
               )}
 
-              {field('message', variant === 'contact' ? 'Your message' : 'Message', { placeholder: variant === 'contact' ? 'Write your question or requirement here…' : 'Tell us anything that will help us plan — budget, preferences, questions…', wrapperClass: compact ? '' : 'sm:col-span-2' }, 'textarea')}
+              {field('message', variant === 'contact' ? 'Your message' : TRIP_VARIANTS.includes(variant) ? 'Additional requirements' : 'Message', { placeholder: variant === 'contact' ? 'Write your question or requirement here…' : 'Any special requests — activities, hotel choices or anything else we should know…', wrapperClass: compact ? '' : 'sm:col-span-2' }, 'textarea')}
             </div>
 
             {/* Visa enquiries are routed to email first (client decision); trips go to WhatsApp first. */}
@@ -299,7 +340,7 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
               </p>
             )}
             <p className="mt-3 text-center text-[11px] leading-relaxed text-charcoal/50">
-              This is an enquiry, not a booking. We will confirm availability, pricing and details with you.
+              This is a request for a customised itinerary and quote — not a booking.
             </p>
           </m.form>
         )}

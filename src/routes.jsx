@@ -10,6 +10,7 @@ import ServiceDetail from './pages/ServiceDetail';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import Contact from './pages/Contact';
+import Careers from './pages/Careers';
 import NotFound from './pages/NotFound';
 import Legal from './pages/Legal';
 
@@ -33,6 +34,7 @@ export const routes = [
       { path: 'blog', element: <Blog /> },
       { path: 'blog/:slug', element: <BlogPost /> },
       { path: 'contact', element: <Contact /> },
+      { path: 'careers', element: <Careers /> },
       { path: 'privacy-policy', element: <Legal type="privacy" /> },
       { path: 'terms-and-conditions', element: <Legal type="terms" /> },
       { path: '*', element: <NotFound /> },

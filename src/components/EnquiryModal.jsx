@@ -1,10 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, m } from 'framer-motion';
-import { X, ShieldCheck, Headphones, BadgeIndianRupee, Clock } from 'lucide-react';
+import { X, Plane, Route, Stamp, MessageCircle } from 'lucide-react';
 import EnquiryForm from './EnquiryForm';
 import { Img, Logo } from './ui';
-import { BUSINESS_TAGLINE } from '../config/business';
 import { PHOTOS } from '../utils/images';
 
 /**
@@ -83,79 +82,120 @@ export function EnquiryProvider({ children }) {
               role="dialog"
               aria-modal="true"
               aria-labelledby="enquiry-modal-title"
-              initial={{ opacity: 0, y: 60, scale: 0.94 }}
+              initial={{ opacity: 0, y: 80, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 40, scale: 0.96 }}
-              transition={{ type: 'spring', damping: 26, stiffness: 260 }}
-              className="relative grid max-h-[94dvh] w-full max-w-4xl grid-rows-1 overflow-hidden rounded-t-[2rem] bg-white shadow-2xl sm:rounded-[2rem] md:h-[min(760px,92dvh)] md:grid-cols-[0.9fr_1.1fr] ring-1 ring-white/20"
+              exit={{ opacity: 0, y: 60, scale: 0.96 }}
+              transition={{ type: 'spring', damping: 26, stiffness: 240 }}
+              className="relative grid max-h-[94dvh] w-full max-w-[68rem] grid-rows-[auto_1fr] overflow-hidden rounded-t-[2rem] bg-white shadow-[0_50px_100px_-30px_rgba(0,0,0,0.7)] ring-1 ring-white/20 sm:rounded-[2.25rem] md:h-[min(780px,92dvh)] md:grid-cols-[1fr_1.05fr] md:grid-rows-1"
             >
               <button
                 type="button"
                 onClick={close}
-                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-card ring-1 ring-navy/10 transition duration-500 hover:rotate-90 hover:bg-navy hover:text-white"
+                className="absolute right-4 top-4 z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-card ring-1 ring-navy/10 transition duration-500 hover:rotate-90 hover:bg-navy hover:text-white"
                 aria-label="Close enquiry form"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              {/* Visual side — clear, full-colour photo with a soft gradient only at the bottom */}
-              <div className="relative hidden overflow-hidden bg-navy md:block">
-                <Img id={cfg.image || PHOTOS.heroMaldives} alt="" animate={false} priority sizes="420px" maxW={1280} width={700} height={1000} ratio={1.4} className="absolute inset-0 h-full w-full animate-kenburns object-cover" />
-                <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-navy-950/95 via-navy-950/45 to-transparent" />
-                <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-navy-950/40 to-transparent" />
-                <div className="relative flex h-full flex-col justify-between p-7">
-                  <span className="inline-flex w-fit items-center rounded-2xl bg-white px-3 py-2 shadow-lg">
-                    <Logo className="h-9 w-auto" eager={false} />
-                  </span>
-                  <div className="text-white">
-                    <p className="font-display text-[1.95rem] font-medium leading-[1.02]">Your journey,<br /><span className="italic text-white/75">thoughtfully planned.</span></p>
-                    <p className="mt-3 text-[11px] uppercase tracking-[0.3em] text-white/70">{BUSINESS_TAGLINE}</p>
-                    <ul className="mt-7 space-y-2.5 text-sm">
+              {/* ===== Desktop: large photo box filling the navy panel ===== */}
+              <div className="relative hidden bg-navy p-3 md:block">
+                <m.div
+                  initial={{ clipPath: 'inset(8% 8% 8% 8% round 28px)', opacity: 0 }}
+                  animate={{ clipPath: 'inset(0% 0% 0% 0% round 28px)', opacity: 1 }}
+                  transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative h-full w-full overflow-hidden rounded-[1.75rem]"
+                >
+                  <Img id={cfg.image || PHOTOS.heroMaldives} alt="" animate={false} priority sizes="(min-width: 768px) 560px, 100vw" maxW={1600} q={90} width={1000} height={1250} ratio={1.25} className="absolute inset-0 h-full w-full animate-kenburns object-cover" />
+                  <span className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0B1A33]/50 to-transparent" aria-hidden="true" />
+                  <span className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#0B1A33]/95 via-[#0B1A33]/55 to-transparent" aria-hidden="true" />
+
+                  <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5">
+                    <span className="inline-flex items-center rounded-2xl bg-white px-3 py-2 shadow-lg">
+                      <Logo className="h-8 w-auto" eager={false} />
+                    </span>
+                    <m.span
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: 0.7 }}
+                      className="mr-1 hidden items-center gap-2 rounded-full bg-white/15 px-3.5 py-2 text-[12px] font-semibold text-white ring-1 ring-white/30 backdrop-blur-md lg:flex"
+                    >
+                      <Plane className="h-3.5 w-3.5 rotate-45" aria-hidden="true" /> Plan with Travenso
+                    </m.span>
+                  </div>
+
+                  <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                    <m.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="font-display text-[1.7rem] leading-[1.1]">
+                      Your journey,<br /><span className="italic text-white/80">thoughtfully planned.</span>
+                    </m.p>
+                    <ul className="mt-4 flex flex-wrap gap-2 text-[12px]">
                       {[
-                        [ShieldCheck, 'Trusted travel planning, 25+ years'],
-                        [BadgeIndianRupee, 'Transparent pricing, no hidden charges'],
-                        [Headphones, '24x7 travel assistance'],
+                        [Route, 'Customised itineraries'],
+                        [Stamp, 'Visa & documentation help'],
+                        [MessageCircle, 'Reply on WhatsApp or email'],
                       ].map(([I, t], k) => (
-                        <m.li key={t} initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35 + k * 0.1 }} className="flex items-center gap-3 rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 ring-1 ring-white/15 backdrop-blur-md">
-                          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-navy">
-                            <I className="h-4 w-4" aria-hidden="true" />
+                        <m.li key={t} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 + k * 0.08 }} className="flex items-center gap-2 rounded-full bg-white/15 py-1 pl-1 pr-3 ring-1 ring-white/20 backdrop-blur-md">
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-navy">
+                            <I className="h-3.5 w-3.5" aria-hidden="true" />
                           </span>
                           {t}
                         </m.li>
                       ))}
                     </ul>
                   </div>
+                </m.div>
+              </div>
+
+              {/* ===== Phones: compact navy header ===== */}
+              <div className="relative isolate flex items-center gap-4 overflow-hidden bg-navy px-5 pb-5 pt-6 pr-16 text-white md:hidden">
+                <span className="absolute left-1/2 top-2 h-1 w-10 -translate-x-1/2 rounded-full bg-white/30" aria-hidden="true" />
+                <span className="pointer-events-none absolute -right-10 -top-10 -z-10 h-40 w-40 rounded-full border-2 border-dashed border-white/10" aria-hidden="true" />
+                <div className="relative h-24 w-28 shrink-0 rounded-2xl bg-white/20 p-1 ring-1 ring-white/25">
+                  <div className="relative h-full w-full overflow-hidden rounded-xl">
+                    <Img id={cfg.image || PHOTOS.heroMaldives} alt="" animate={false} sizes="160px" maxW={480} q={90} width={160} height={200} ratio={1.25} className="h-full w-full object-cover" />
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-white/60">Quick enquiry</p>
+                  <p className="mt-1 font-display text-[1.35rem] leading-tight">Your journey, <span className="italic text-white/75">planned.</span></p>
                 </div>
               </div>
 
-              {/* Form side */}
+              {/* ===== Form side ===== */}
               <div className="min-h-0 overflow-y-auto overscroll-contain bg-white">
-                {/* phones: slim photo banner instead of the side panel */}
-                <div className="relative h-28 overflow-hidden md:hidden">
-                  <Img id={cfg.image || PHOTOS.heroMaldives} alt="" animate={false} sizes="100vw" maxW={960} width={800} height={240} ratio={0.3} className="h-full w-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-white via-white/10 to-transparent" />
-                </div>
-                <div className="p-4 sm:p-7">
-                  <div className="px-2 pb-4 pt-1 pr-12">
-                    <h2 id="enquiry-modal-title" className="font-display text-[1.7rem] font-medium leading-[1.05] text-navy sm:text-[2.05rem]">
+                <div className="p-5 sm:p-8">
+                  <div className="pb-5 md:pr-12">
+                    <p className="hidden text-[11px] font-semibold uppercase tracking-[0.22em] text-navy/50 md:block">Quick enquiry</p>
+                    <h2 id="enquiry-modal-title" className="font-display text-[1.6rem] leading-[1.1] text-navy sm:text-[2.1rem] md:mt-1">
                       {cfg.title || 'Send an enquiry'}
                     </h2>
-                    {cfg.intro && <p className="mt-3 text-sm leading-6 text-charcoal/65">{cfg.intro}</p>}
-                    <div className="mt-4 flex flex-wrap gap-2 text-[11.5px] font-medium text-navy/75">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1.5"><Clock className="h-3.5 w-3.5" aria-hidden="true" /> We reply on WhatsApp or email</span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1.5">Customised to your trip</span>
-                    </div>
+                    {cfg.intro && <p className="mt-2.5 text-[14px] leading-6 text-charcoal/65">{cfg.intro}</p>}
+                    <m.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.3 }}
+                      className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-dashed border-navy/15 bg-navy-50/50 p-3"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-white">
+                        <Plane className="h-4 w-4 rotate-45" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[10.5px] font-semibold uppercase tracking-[0.18em] text-navy/50">{cfg.subtitle || 'Enquiring about'}</span>
+                        <span className="block truncate text-[14.5px] font-semibold text-navy">{cfg.productName}</span>
+                      </span>
+                    </m.div>
                   </div>
-                <EnquiryForm
-                  key={cfg.productName}
-                  variant={cfg.variant}
-                  context={{ productName: cfg.productName, category: cfg.category }}
-                  extraFields={cfg.extraFields || []}
-                  defaults={cfg.defaults || {}}
-                  subtitle={cfg.subtitle || 'Enquiring about'}
-                  compact
-                  autoFocus
-                />
+                  <div className="border-t border-navy/10 pt-5 [&_.field-label]:!text-[11px] [&_.field-label]:!tracking-[0.12em] [&_.field-label]:!text-navy/60 [&_.field]:!rounded-2xl [&_.field]:!border-transparent [&_.field]:!bg-soft [&_.field]:!py-3.5 [&_.field:focus]:!border-navy [&_.field:focus]:!bg-white">
+                    <EnquiryForm
+                      key={cfg.productName}
+                      bare
+                      variant={cfg.variant}
+                      context={{ productName: cfg.productName, category: cfg.category }}
+                      extraFields={cfg.extraFields || []}
+                      defaults={cfg.defaults || {}}
+                      places={cfg.places || []}
+                      autoFocus
+                    />
+                  </div>
                 </div>
               </div>
             </m.div>

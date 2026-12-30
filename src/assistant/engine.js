@@ -16,21 +16,61 @@ import { tours } from '../data/tours';
 import { visas } from '../data/visas';
 import { services } from '../data/services';
 
-export const STEPS = ['destination', 'budget', 'travellers', 'dates', 'preferences', 'summary'];
+// Basic details, in the order of the client's Dubai / Vietnam questionnaires (generic, not destination-specific).
+export const STEPS = ['name', 'city', 'destination', 'places', 'departure', 'departureOther', 'dates', 'duration', 'adults', 'children', 'childrenAges', 'hotel', 'budget', 'visa', 'visaCount', 'preferences', 'summary'];
 
-const PREFS = ['Beaches', 'Mountains', 'Culture & heritage', 'Adventure', 'Honeymoon', 'Family-friendly', 'Need visa help'];
+const PREFS = ['Sightseeing', 'Adventure', 'Shopping', 'Beaches', 'Cruise', 'Nightlife', 'Family Activities', 'Honeymoon', 'Other'];
+
+/** Places to explore, for destinations whose questionnaire lists them (e.g. Vietnam). */
+const placesFor = (dest) => {
+  const d = norm(dest || '');
+  if (!d) return [];
+  const t = tours.find((x) => x.places?.length && (d.includes(norm(x.destination)) || norm(x.destination).includes(d)));
+  return t ? t.places : [];
+};
+
+/** Number of children from the children answer ("2", "4+"). */
+const childCount = (text) => {
+  const m = norm(String(text || '')).match(/\d+/);
+  return m ? Number(m[0]) : 0;
+};
+
+/** Conditional steps are skipped when they don't apply. */
+const applies = (step, p) => {
+  if (step === 'places') return placesFor(p.destination).length > 0;
+  if (step === 'childrenAges') return childCount(p.children) > 0;
+  if (step === 'visaCount') return /^yes/i.test(p.visa || '');
+  if (step === 'departureOther') return /^other$/i.test(p.departure || '');
+  return true;
+};
+const nextStep = (step, p) => {
+  let i = STEPS.indexOf(step) + 1;
+  while (i < STEPS.length && !applies(STEPS[i], p)) i += 1;
+  return STEPS[i] || 'summary';
+};
 
 const PROMPTS = {
+  name: { text: 'First, may I have your name?', chips: [] },
+  city: { text: 'Which city do you live in?', chips: ['Pune', 'Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad'] },
+  places: { text: 'Which places would you like to explore? Choose one or more, then tap “Done”.', chips: [], multi: true },
+  childrenAges: { text: 'How old are the children? (e.g. “4 and 9”)', chips: [] },
+  visaCount: { text: 'How many visas will you need?', chips: ['1', '2', '3', '4', '5+'] },
   destination: {
     text: 'Where would you like to go? Pick a destination or type your own.',
-    chips: [...DESTINATIONS.map((d) => d.name), 'Varanasi & spiritual tours', 'Not sure yet'],
+    chips: [...new Set([...DESTINATIONS.map((d) => d.name), 'Thailand', 'Vietnam', 'Bali']), 'Not sure yet'],
   },
+  departure: { text: 'Which city will you be travelling from?', chips: ['Pune', 'Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Other'] },
+  departureOther: { text: 'Please type your departure city.', chips: [] },
+  dates: { text: 'What is your preferred travel date?', chips: ['This month', 'Next 1–3 months', 'In 3–6 months', 'Dates are flexible'] },
+  duration: { text: 'Trip duration — how many days?', chips: ['3–4 days', '5–6 days', '7–9 days', '10+ days', 'Not sure yet'] },
+  adults: { text: 'How many adults are travelling?', chips: ['1', '2', '3', '4', '5', '6+'] },
+  children: { text: 'How many children (below 12 years)?', chips: ['0', '1', '2', '3', '4+'] },
+  hotel: { text: 'What is your preferred hotel category?', chips: ['3 Star', '4 Star', '5 Star', 'Luxury', 'Not sure yet'] },
   budget: {
-    text: 'Great choice! What budget range are you considering per person? (This just helps us plan — it isn’t a quote.)',
-    chips: ['Under ₹25,000', '₹25,000 – ₹75,000', '₹75,000 – ₹1,50,000', 'Above ₹1,50,000', 'Flexible'],
+    text: 'What is your approximate budget per person? Type an amount or pick one. (It only helps us plan — we’ll send you a customised quote.)',
+    chips: ['₹25,000', '₹40,000', '₹50,000', '₹75,000', '₹1,00,000', '₹1,50,000', '₹2,00,000+', 'Not sure yet'],
   },
-  travellers: { text: 'How many people are travelling?', chips: ['Just me', '2 (couple)', 'Family (3–5)', 'Group (6+)', 'Corporate team'] },
-  dates: { text: 'When are you planning to travel?', chips: ['This month', 'Next 1–3 months', 'In 3–6 months', 'Dates are flexible'] },
+  visa: { text: 'Do you need help with the visa?', chips: ['Yes, please', 'No, I have it', 'Not sure'] },
   preferences: { text: 'What kind of experience are you after? Choose one or more, then tap “Done”.', chips: [...PREFS, 'Done'], multi: true },
 };
 
@@ -61,13 +101,23 @@ export function findSuggestions(profile) {
 function summaryText(p) {
   return [
     'Here’s your trip brief:',
+    `• Name: ${p.name || '—'}`,
+    `• City: ${p.city || '—'}`,
     `• Destination: ${p.destination || '—'}`,
-    `• Budget: ${p.budget || '—'}`,
-    `• Travellers: ${p.travellers || '—'}`,
-    `• Dates: ${p.dates || '—'}`,
-    `• Preferences: ${(p.preferences || []).join(', ') || '—'}`,
+    ...((p.places || []).length ? [`• Places to explore: ${p.places.join(', ')}`] : []),
+    `• Travelling from: ${p.departure || '—'}`,
+    `• Preferred travel date: ${p.dates || '—'}`,
+    `• Trip duration (days): ${p.duration || '—'}`,
+    `• Adults: ${p.adults || '—'}`,
+    `• Children (below 12): ${p.children || '0'}`,
+    ...(p.childrenAges ? [`• Children's ages: ${p.childrenAges}`] : []),
+    `• Preferred hotel category: ${p.hotel || '—'}`,
+    `• Approx. budget per person: ${p.budget || '—'}`,
+    `• Visa assistance: ${p.visa || '—'}`,
+    ...(p.visaCount ? [`• Number of visas: ${p.visaCount}`] : []),
+    `• Holiday preferences: ${(p.preferences || []).join(', ') || '—'}`,
     '',
-    'A Travenso travel expert can turn this into a personalised plan. Send it on WhatsApp or email below.',
+    'A Travenso travel expert will send you a customised itinerary and quote. Send it on WhatsApp below.',
   ].join('\n');
 }
 
@@ -75,7 +125,7 @@ function summaryText(p) {
 function faq(text) {
   const t = norm(text);
   if (/\b(price|cost|how much|fee|fees)\b/.test(t))
-    return 'Prices depend on dates, hotels and group size, so our team shares an exact quote after understanding your plan. Listed package prices are shown on each tour page.';
+    return 'We don’t publish fixed prices — they depend on dates, hotels, group size and exchange rates. Share your plan and our team will send you a customised quote.';
   if (/\bvisa\b/.test(t)) return `We assist with visas for ${visas.length}+ countries — checklists, documentation and application support. Approval is always decided by the authorities.`;
   if (/\b(human|agent|call|talk|contact)\b/.test(t)) return 'Of course — use the WhatsApp or email buttons at the end of this chat, or visit our Contact page.';
   return null;
@@ -86,13 +136,13 @@ export function createLocalEngine() {
     kind: 'local',
     start() {
       return {
-        step: 'destination',
+        step: 'name',
         messages: [
-          { role: 'bot', text: 'Hi! I’m the Travenso Travel Assistant 👋 I’ll ask a few quick questions to shape your trip brief.' },
-          { role: 'bot', text: PROMPTS.destination.text },
+          { role: 'bot', text: 'Hi! I’m the Travenso Travel Assistant 👋 A few quick questions and your trip brief goes straight to our team on WhatsApp.' },
+          { role: 'bot', text: PROMPTS.name.text },
         ],
-        chips: PROMPTS.destination.chips,
-        profile: { preferences: [] },
+        chips: PROMPTS.name.chips,
+        profile: { preferences: [], places: [] },
       };
     },
     async reply(state, input) {
@@ -111,26 +161,31 @@ export function createLocalEngine() {
         };
       }
 
-      if (step === 'preferences') {
+      if (step === 'preferences' || step === 'places') {
+        const listKey = step;
+        const all = step === 'places' ? [...placesFor(profile.destination), 'Open to suggestions', 'Done'] : PROMPTS.preferences.chips;
         if (input !== 'Done') {
-          if (!profile.preferences.includes(input)) profile.preferences = [...profile.preferences, input];
+          const cur = profile[listKey] || [];
+          if (!cur.includes(input)) profile[listKey] = [...cur, input];
           return {
             step,
             profile,
             messages: [{ role: 'bot', text: `Added “${input}”. Pick more or tap Done.` }],
-            chips: PROMPTS.preferences.chips.filter((c) => !profile.preferences.includes(c)),
+            chips: all.filter((c) => !profile[listKey].includes(c)),
           };
         }
       } else if (step !== 'summary') {
-        if (answer && !['destination'].includes(step)) extra.push({ role: 'bot', text: answer });
-        profile[step] = input;
+        if (answer && !['destination', 'name'].includes(step)) extra.push({ role: 'bot', text: answer });
+        if (step === 'name') extra.push({ role: 'bot', text: `Nice to meet you, ${input.split(' ')[0]}!` });
+        if (step === 'departureOther') profile.departure = input;
+        else profile[step] = input;
         if (step === 'destination') {
           const d = DESTINATIONS.find((x) => norm(input).includes(norm(x.name)));
           extra.push({ role: 'bot', text: d ? `${d.name} — ${d.tagline.toLowerCase()}. Lovely!` : answer || 'Noted!' });
         }
       }
 
-      const next = STEPS[STEPS.indexOf(step) + 1] || 'summary';
+      const next = nextStep(step, profile);
       if (next === 'summary' || step === 'summary') {
         return {
           step: 'summary',
@@ -140,7 +195,8 @@ export function createLocalEngine() {
           suggestions: findSuggestions(profile),
         };
       }
-      return { step: next, profile, messages: [...extra, { role: 'bot', text: PROMPTS[next].text }], chips: PROMPTS[next].chips };
+      const chips = next === 'places' ? [...placesFor(profile.destination), 'Open to suggestions', 'Done'] : PROMPTS[next].chips;
+      return { step: next, profile, messages: [...extra, { role: 'bot', text: PROMPTS[next].text }], chips };
     },
   };
 }

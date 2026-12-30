@@ -13,7 +13,7 @@ import { displayPhone, displayEmail, whatsappHref, emailHref, BUSINESS_TAGLINE }
 /** Slow ticker in the top bar — what we do, not offers or claims. */
 const TICKER = ['International holidays', 'Visa assistance', 'Flights', 'Hotels', 'Cruises', 'Corporate travel & MICE', 'Travel insurance', 'Forex'];
 
-const GLASS_ROUTES = /^\/($|tours\/?$|about-us\/?$|our-services\/?$|blog\/?$|contact\/?$|tours\/[^/]+\/?$|visa\/[^/]+\/?$|our-services\/[^/]+\/?$|blog\/[^/]+\/?$|privacy-policy|terms-and-conditions)/;
+const GLASS_ROUTES = /^\/($|tours\/?$|about-us\/?$|our-services\/?$|contact\/?$|tours\/[^/]+\/?$|visa\/[^/]+\/?$|our-services\/[^/]+\/?$|blog\/[^/]+\/?$|privacy-policy|terms-and-conditions)/;
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -100,7 +100,7 @@ export default function Navbar() {
               <Logo className={`w-auto transition-all duration-500 ${scrolled ? 'h-9 sm:h-10' : 'h-10 sm:h-12'}`} />
             </Link>
 
-            <ul className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setHover(null)}>
+            <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1" onMouseLeave={() => setHover(null)}>
               {NAV_LINKS.map((l) => {
                 const active = l.to === '/' ? pathname === '/' : pathname.startsWith(l.to);
                 const lit = hover ? hover === l.to : active;
@@ -112,7 +112,7 @@ export default function Navbar() {
                     <NavLink
                       to={l.to}
                       end={l.to === '/'}
-                      className={`relative z-10 block rounded-full px-4 py-2.5 text-[14px] font-medium transition-colors duration-300 xl:px-5 ${
+                      className={`relative z-10 block whitespace-nowrap rounded-full px-2.5 py-2.5 text-[13.5px] font-medium transition-colors duration-300 xl:px-4 xl:text-[14px] 2xl:px-5 ${
                         lit ? (glass ? 'text-navy' : 'text-white') : glass ? 'text-white/85' : 'text-navy/70'
                       }`}
                     >
@@ -125,7 +125,7 @@ export default function Navbar() {
 
             <div className="flex items-center gap-2">
               <Magnetic strength={0.25} className="hidden sm:inline-flex">
-                <button type="button" onClick={plan} className={`group btn !min-h-[50px] gap-3 py-1.5 pl-5 pr-1.5 font-semibold ${glass ? 'bg-white text-navy' : 'bg-navy text-white'}`} aria-haspopup="dialog">
+                <button type="button" onClick={plan} className={`group btn !min-h-[50px] gap-3 whitespace-nowrap py-1.5 pl-4 pr-1.5 font-semibold xl:pl-5 ${glass ? 'bg-white text-navy' : 'bg-navy text-white'}`} aria-haspopup="dialog">
                   Plan Your Trip
                   <span className={`flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-45 ${glass ? 'bg-navy text-white' : 'bg-white text-navy'}`}>
                     <Plane className="h-4 w-4" />

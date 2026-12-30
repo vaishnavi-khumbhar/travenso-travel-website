@@ -32,6 +32,7 @@ export function getRoutes() {
     { path: paths.about, priority: 0.7, changefreq: 'monthly' },
     { path: paths.blog, priority: 0.7, changefreq: 'weekly' },
     { path: paths.contact, priority: 0.7, changefreq: 'yearly' },
+    { path: paths.careers, priority: 0.5, changefreq: 'monthly' },
     { path: paths.privacy, priority: 0.3, changefreq: 'yearly' },
     { path: paths.terms, priority: 0.3, changefreq: 'yearly' },
   ];
@@ -47,7 +48,7 @@ export function getRoutes() {
 /** Old WordPress URLs → new URLs (301), generated into _redirects / vercel.json. */
 export function getLegacyRedirects() {
   return [
-    ...tours.map((t) => [`/product/${t.legacySlug}/`, paths.tour(t.slug)]),
+    ...tours.filter((t) => t.legacySlug).map((t) => [`/product/${t.legacySlug}/`, paths.tour(t.slug)]),
     ...REMOVED_TOUR_SLUGS.flatMap((slug) => [[`/product/${slug}/`, paths.tours], [`/tours/${slug}/`, paths.tours]]),
     ...visas.map((v) => [`/${v.legacySlug}/`, paths.visaCountry(v.slug)]),
     ...posts.map((p) => [`/${p.legacySlug}/`, paths.post(p.slug)]),
