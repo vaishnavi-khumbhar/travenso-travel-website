@@ -30,7 +30,10 @@ export default function AssistantWidget() {
 
   useEffect(() => {
     const t = setTimeout(() => setTeaser(true), 6000);
-    return () => clearTimeout(t);
+    // The WhatsApp chat card takes this corner later on — hide the teaser then so they never overlap.
+    const hide = () => setTeaser(false);
+    window.addEventListener('travenso:wa-bubble', hide);
+    return () => { clearTimeout(t); window.removeEventListener('travenso:wa-bubble', hide); };
   }, []);
 
   useEffect(() => {
@@ -73,11 +76,16 @@ export default function AssistantWidget() {
       ? [
           `Hello ${BUSINESS_NAME}, I'd like help planning a trip. Here is my trip brief:`,
           '',
+          `*Name:* ${p.name || '-'}`,
           `*Destination:* ${p.destination || '-'}`,
-          `*Budget (per person):* ${p.budget || '-'}`,
-          `*Travellers:* ${p.travellers || '-'}`,
+          `*Travelling from:* ${p.departure || '-'}`,
           `*Travel dates:* ${p.dates || '-'}`,
-          `*Preferences:* ${(p.preferences || []).join(', ') || '-'}`,
+          `*Trip duration:* ${p.duration || '-'}`,
+          `*Travellers:* ${p.travellers || '-'}`,
+          `*Hotel category:* ${p.hotel || '-'}`,
+          `*Budget (per person):* ${p.budget || '-'}`,
+          `*Visa assistance:* ${p.visa || '-'}`,
+          `*Holiday style:* ${(p.preferences || []).join(', ') || '-'}`,
           '',
           `Sent from the Travel Assistant on ${typeof window !== 'undefined' ? window.location.href : 'travensotravel.com'}`,
         ].join('\n')
@@ -95,10 +103,13 @@ export default function AssistantWidget() {
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10 }}
-            className="fixed bottom-[6.75rem] right-[5.5rem] z-40 hidden max-w-[240px] rounded-2xl rounded-br-sm bg-white p-4 text-left text-sm shadow-card ring-1 ring-navy/5 md:block"
+            className="fixed bottom-[2.05rem] right-[14.25rem] z-40 hidden items-center gap-2 whitespace-nowrap rounded-full bg-white py-2 pl-3 pr-4 text-[12.5px] shadow-card ring-1 ring-navy/10 md:inline-flex"
           >
+            {/* small chip beside the Travel Assistant button, so it never covers the WhatsApp button above */}
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-navy text-[10px] text-white" aria-hidden="true">✦</span>
             <span className="font-semibold text-navy">Need trip ideas?</span>
-            <span className="mt-1 block text-charcoal/70">Answer 5 quick questions and get a trip brief.</span>
+            <span className="text-charcoal/60">Ask me</span>
+            <span className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 bg-white ring-1 ring-navy/10 [clip-path:polygon(0_0,100%_0,100%_100%)]" aria-hidden="true" />
           </m.button>
         )}
       </AnimatePresence>

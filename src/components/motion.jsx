@@ -45,8 +45,27 @@ function useIsMobile(query = '(max-width: 767px)') {
  *
  * clips: [{ src, poster, label }]
  */
+const srcList = (c) => (Array.isArray(c.src) ? c.src : [c.src]);
+const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+/**
+ * Raw HTML for the first hero clip, so the <video> is already in the prerendered page and the
+ * browser starts downloading it while the HTML is still parsing — before any JavaScript runs.
+ * Written as an HTML string because React does not print the `muted` attribute on the server,
+ * and browsers only autoplay muted videos.
+ * Phones pick the portrait file through <source media>, desktops the landscape file.
+ */
+function heroVideoHtml(desk, mob) {
+  const sources = [
+    ...(mob ? srcList(mob).map((s) => `<source src="${esc(s)}" type="video/mp4" media="(max-width: 767px)">`) : []),
+    ...srcList(desk).map((s) => `<source src="${esc(s)}" type="video/mp4">`),
+  ].join('');
+  return `<video class="absolute inset-0 h-full w-full object-cover" style="opacity:0;transition:opacity 1s ease-out" muted autoplay playsinline preload="auto" disablepictureinpicture>${sources}</video>`;
+}
+
 export function VideoBackground({ clips, mobileClips, clipSeconds = 9, className = '', overlay = 'navy', priority = false, children }) {
   const wrap = useRef(null);
+  const heroBox = useRef(null);
   const lite = useLitePreference();
   const mobile = useIsMobile();
   const list = mobile && mobileClips?.length ? mobileClips : clips;
@@ -55,22 +74,10 @@ export function VideoBackground({ clips, mobileClips, clipSeconds = 9, className
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState({});
   const vids = useRef([]);
+  // the first hero clip is rendered as static HTML; keep that markup identical on every render
+  const [heroHtml] = useState(() => (priority ? heroVideoHtml(clips[0], mobileClips?.[0]) : ''));
 
   useEffect(() => { if (near && !lite) setArmed(true); }, [near, lite]);
-  useEffect(() => { setActive(0); setReady({}); }, [mobile]);
-
-  // play the active clip while on screen, pause the rest
-  useEffect(() => {
-    vids.current.forEach((v, i) => {
-      if (!v) return;
-      if (i === active && near) {
-        const p = v.play();
-        if (p && p.catch) p.catch(() => {});
-      } else {
-        v.pause();
-      }
-    });
-  }, [active, near, armed, list]);
 
   const next = () => {
     if (list.length < 2) return;
@@ -81,6 +88,58 @@ export function VideoBackground({ clips, mobileClips, clipSeconds = 9, className
       return n;
     });
   };
+  const nextRef = useRef(next);
+  nextRef.current = next;
+  const activeRef = useRef(active);
+  activeRef.current = active;
+
+  // wire up the prerendered hero <video> (it may already be playing before React hydrates)
+  useEffect(() => {
+    if (!priority || !heroBox.current) return undefined;
+    const v = heroBox.current.querySelector('video');
+    if (!v) return undefined;
+    vids.current[0] = v;
+    v.muted = true;
+    const markReady = () => setReady((r) => (r[0] ? r : { ...r, 0: true }));
+    const onTime = () => {
+      if (activeRef.current !== 0 || list.length < 2) return;
+      const limit = Math.min(clipSeconds, (v.duration || clipSeconds) - 0.8);
+      if (v.currentTime >= limit) nextRef.current();
+    };
+    const onEnded = () => { if (activeRef.current === 0) nextRef.current(); };
+    if (v.readyState >= 3) markReady();
+    v.addEventListener('canplay', markReady);
+    v.addEventListener('playing', markReady);
+    v.addEventListener('timeupdate', onTime);
+    v.addEventListener('ended', onEnded);
+    v.loop = list.length < 2;
+    return () => {
+      v.removeEventListener('canplay', markReady);
+      v.removeEventListener('playing', markReady);
+      v.removeEventListener('timeupdate', onTime);
+      v.removeEventListener('ended', onEnded);
+    };
+  }, [priority, list.length, clipSeconds]);
+
+  // show/hide the prerendered hero video
+  useEffect(() => {
+    const v = priority && vids.current[0];
+    if (!v) return;
+    v.style.opacity = active === 0 && ready[0] && !lite ? '1' : '0';
+  }, [priority, active, ready, lite]);
+
+  // play the active clip while on screen, pause the rest (and everything for reduced motion / data saver)
+  useEffect(() => {
+    vids.current.forEach((v, i) => {
+      if (!v) return;
+      if (i === active && near && !lite) {
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+  }, [active, near, armed, list, lite]);
 
   const onTime = (i) => (e) => {
     if (i !== active || list.length < 2) return;
@@ -110,10 +169,11 @@ export function VideoBackground({ clips, mobileClips, clipSeconds = 9, className
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ${i === active ? 'opacity-100' : 'opacity-0'}`}
         />
       ))}
+      {priority && <div ref={heroBox} className="absolute inset-0" dangerouslySetInnerHTML={{ __html: heroHtml }} />}
       {armed &&
-        list.map((c, i) => (
+        list.map((c, i) => (priority && i === 0 ? null : (
           <video
-            key={c.src}
+            key={srcList(c)[0]}
             ref={(el) => { vids.current[i] = el; }}
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1400ms] ease-out ${i === active && ready[i] ? 'opacity-100' : 'opacity-0'}`}
             muted
@@ -127,9 +187,9 @@ export function VideoBackground({ clips, mobileClips, clipSeconds = 9, className
             onEnded={i === active ? next : undefined}
             disablePictureInPicture
           >
-            {(Array.isArray(c.src) ? c.src : [c.src]).map((s) => <source key={s} src={s} type="video/mp4" />)}
+            {srcList(c).map((s) => <source key={s} src={s} type="video/mp4" />)}
           </video>
-        ))}
+        )))}
       {overlay !== 'none' && <div className={`absolute inset-0 ${overlays[overlay] || overlay}`} />}
       {children}
     </div>

@@ -7,7 +7,7 @@ export const COMPANY = {
   intro:
     'Travenso Travel LLP is a Pune-based travel company that designs personalised journeys for leisure, business and education. With 25+ years of experience, we create seamless and memorable trips.',
   story: [
-    'Travenso is a team of travel experts creating handcrafted travel plans for individuals, families, corporates and colleges — across the globe and within India.',
+    'Travenso is a team of travel experts creating handcrafted travel plans for individuals, families, corporates and colleges — across the globe.',
     'Whether it is a holiday, a business trip or an educational tour, we aim to make travel safe, creative and good value, without breaking the bank.',
     'We are dedicated to redefining modern travel: we do not just plan trips, we craft experiences for a lifetime.',
   ],
@@ -52,7 +52,7 @@ export const LEADERSHIP = [
 
 export const WHY_CHOOSE = [
   { title: 'Customized Travel', icon: 'Route', text: 'Tailor-made itineraries that fit your budget, interests, goals and pace.' },
-  { title: 'Global Reach', icon: 'Globe', text: 'Domestic and international travel planning, from short getaways to multi-country tours.' },
+  { title: 'Global Reach', icon: 'Globe', text: 'International holidays planned end to end, from short getaways to multi-country tours.' },
   { title: 'Transparent Pricing', icon: 'BadgeIndianRupee', text: 'Detailed inclusions and no hidden charges.' },
   { title: '24x7 Assistance', icon: 'Headphones', text: 'Round-the-clock travel concierge support while you are on the move.' },
   { title: 'Technology-Driven Services', icon: 'Cpu', text: 'Fast booking, real-time confirmations and automated document handling.' },
@@ -61,12 +61,13 @@ export const WHY_CHOOSE = [
 
 /** Destination tiles shown on the current homepage. Explore → enquiry with destination prefilled. */
 export const DESTINATIONS = [
+  // International only, most-booked first (Dubai, Singapore, Malaysia, Maldives…). Order = order on the site.
+  { name: 'Dubai', tagline: 'Skyline, desert safaris & shopping', image: PHOTOS.dubai, alt: 'Burj Khalifa and the Dubai skyline at sunrise' },
   { name: 'Singapore', tagline: 'City lights & island escapes', image: PHOTOS.singapore, alt: 'Marina Bay Sands lit up at sunset over the water in Singapore' },
-  { name: 'Greece', tagline: 'Islands, sunsets & ancient wonders', image: PHOTOS.greece, alt: 'Sunset over the caldera seen from a terrace in Santorini, Greece' },
-  { name: 'Bhutan', tagline: 'Monasteries in the Himalayas', image: PHOTOS.bhutan, alt: 'Paro Taktsang (Tiger’s Nest) monastery on a cliff in Bhutan' },
-  { name: 'India', tagline: 'Heritage, hills & coastlines', image: PHOTOS.india, alt: 'The Taj Mahal in Agra, India' },
   { name: 'Malaysia', tagline: 'Skylines, rainforests & beaches', image: PHOTOS.malaysia, alt: 'The Petronas Towers illuminated at night in Kuala Lumpur, Malaysia' },
-  { name: 'Serbia', tagline: 'Historic cities on the Danube', image: PHOTOS.serbia, alt: 'Aerial view of Belgrade, Serbia' },
+  { name: 'Maldives', tagline: 'Overwater villas & turquoise lagoons', image: PHOTOS.overwaterVillas, alt: 'Overwater bungalows above a turquoise lagoon' },
+  { name: 'Bhutan', tagline: 'Monasteries in the Himalayas', image: PHOTOS.bhutan, alt: 'Paro Taktsang (Tiger’s Nest) monastery on a cliff in Bhutan' },
+  { name: 'Greece', tagline: 'Islands, sunsets & ancient wonders', image: PHOTOS.greece, alt: 'Sunset over the caldera seen from a terrace in Santorini, Greece' },
 ];
 
 /**

@@ -1,25 +1,28 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, m, useScroll, useSpring } from 'framer-motion';
-import { ArrowRight, Mail, Phone, X } from 'lucide-react';
+import { ArrowRight, Mail, Plane, X } from 'lucide-react';
 import { Logo, SocialIcon } from './ui';
 import SocialLinks from './SocialLinks';
 import { useEnquiry } from './EnquiryModal';
 import { Magnetic } from './motion';
 import { NAV_LINKS } from '../config/site';
-import { displayPhone, displayEmail, whatsappHref, emailHref, phoneHref, BUSINESS_TAGLINE } from '../config/business';
+import { displayPhone, displayEmail, whatsappHref, emailHref, BUSINESS_TAGLINE } from '../config/business';
 
 /** Pages whose hero is a full-bleed video/photo: the bar starts as see-through glass there. */
+/** Slow ticker in the top bar — what we do, not offers or claims. */
+const TICKER = ['International holidays', 'Visa assistance', 'Flights', 'Hotels', 'Cruises', 'Corporate travel & MICE', 'Travel insurance', 'Forex'];
+
 const GLASS_ROUTES = /^\/($|tours\/?$|visa\/?$|about-us\/?$|our-services\/?$|blog\/?$|contact\/?$|tours\/[^/]+\/?$|visa\/[^/]+\/?$|our-services\/[^/]+\/?$|blog\/[^/]+\/?$|privacy-policy|terms-and-conditions)/;
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hover, setHover] = useState(null);
   const { pathname } = useLocation();
   const { openEnquiry } = useEnquiry();
   const wa = whatsappHref('Hello Travenso Travel, I would like to plan a trip.');
   const mail = emailHref();
-  const tel = phoneHref();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -42,31 +45,39 @@ export default function Navbar() {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 });
 
-  const linkCls = ({ isActive }) =>
-    `group relative py-2 text-[14.5px] font-medium tracking-wide transition-colors duration-300 ${
-      glass ? (isActive ? 'text-white' : 'text-white/80 hover:text-white') : isActive ? 'text-navy' : 'text-navy/65 hover:text-navy'
-    }`;
-
   return (
     <header className={`fixed inset-x-0 top-0 ${open ? 'z-[80]' : 'z-50'}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-navy">
         Skip to content
       </a>
 
-      {/* Slim contact strip — folds away on scroll */}
-      <div className={`overflow-hidden text-[12.5px] transition-all duration-500 ${scrolled ? 'max-h-0 opacity-0' : 'max-h-10 opacity-100'} ${glass ? 'bg-transparent text-white/80' : 'bg-navy text-white/80'}`}>
-        <div className={`container-site flex h-9 items-center justify-between gap-3 border-b ${glass ? 'border-white/15' : 'border-transparent'}`}>
-          <div className="flex min-w-0 items-center gap-6">
+      {/* Top bar — WhatsApp chip, a slow service ticker and socials; folds away on scroll */}
+      <div className={`overflow-hidden text-[12.5px] transition-all duration-500 ${scrolled ? 'max-h-0 opacity-0' : 'max-h-12 opacity-100'} ${glass ? 'bg-transparent' : 'bg-navy'} text-white/85`}>
+        <div className="container-site flex h-11 items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-3">
             {wa ? (
-              <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 whitespace-nowrap transition hover:text-white">
-                <SocialIcon name="whatsapp" className="h-3.5 w-3.5" />
-                <span className="font-medium text-white">{displayPhone()}</span>
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 whitespace-nowrap rounded-full bg-white/10 py-1 pl-1 pr-3 ring-1 ring-white/20 backdrop-blur transition hover:bg-[#25D366] hover:ring-[#25D366]">
+                <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-[#25D366] text-white">
+                  <SocialIcon name="whatsapp" className="h-3.5 w-3.5" />
+                </span>
+                <span className="font-semibold text-white">{displayPhone()}</span>
               </a>
             ) : null}
             {mail ? (
-              <a href={mail} className="hidden items-center gap-2 whitespace-nowrap transition hover:text-white md:flex"><Mail className="h-3.5 w-3.5" aria-hidden="true" />{displayEmail()}</a>
+              <a href={mail} className="hidden items-center gap-2 whitespace-nowrap rounded-full py-1 pl-1 pr-3 transition hover:bg-white/10 md:flex">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20"><Mail className="h-3 w-3" aria-hidden="true" /></span>
+                {displayEmail()}
+              </a>
             ) : null}
-            <span className="hidden tracking-[0.25em] uppercase text-white/60 lg:inline">{BUSINESS_TAGLINE}</span>
+          </div>
+          <div className="relative hidden min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)] lg:block" aria-hidden="true">
+            <div className="flex w-max animate-marquee gap-8 whitespace-nowrap text-[11.5px] uppercase tracking-[0.22em] text-white/60 [animation-duration:40s]">
+              {[0, 1].map((n) => (
+                <span key={n} className="flex gap-8">
+                  {TICKER.map((t) => <span key={t} className="flex items-center gap-8">{t}<Plane className="h-3 w-3 rotate-45 text-white/40" /></span>)}
+                </span>
+              ))}
+            </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <SocialLinks size="mini" />
@@ -74,64 +85,70 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main bar */}
-      <div
-        className={`relative transition-all duration-500 ${
-          glass ? 'bg-gradient-to-b from-navy-950/35 to-transparent' : 'bg-white/95 shadow-[0_10px_30px_-18px_rgba(16,35,67,0.45)] backdrop-blur-xl'
-        } ${scrolled ? 'py-2' : 'py-3.5'}`}
-      >
-        <m.span aria-hidden="true" style={{ scaleX: progress }} className={`absolute inset-x-0 bottom-0 h-[2px] origin-left ${glass ? 'bg-white/70' : 'bg-navy'}`} />
-        <nav className="container-site flex items-center justify-between gap-4" aria-label="Main navigation">
-          <Link
-            to="/"
-            aria-label="Travenso Travel — Home"
-            className={`relative z-20 shrink-0 rounded-2xl bg-white transition-all duration-500 ${scrolled ? 'px-1.5 py-1' : 'px-3 py-2 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]'}`}
+      {/* Main bar — a floating capsule: glass over hero videos, solid white once you scroll */}
+      <div className={`relative transition-all duration-500 ${scrolled ? 'pt-2' : 'pt-1'}`}>
+        <nav className="container-site" aria-label="Main navigation">
+          <div
+            className={`relative flex items-center justify-between gap-4 rounded-full py-1.5 pl-1.5 pr-1.5 transition-all duration-500 ${
+              glass ? 'bg-white/10 ring-1 ring-white/25 backdrop-blur-xl' : 'bg-white/95 shadow-[0_18px_40px_-20px_rgba(16,35,67,0.45)] ring-1 ring-navy/10 backdrop-blur-xl'
+            }`}
           >
-            <Logo className={`w-auto transition-all duration-500 ${scrolled ? 'h-10 sm:h-11' : 'h-12 sm:h-14'}`} />
-          </Link>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-8 -bottom-px h-[2px] overflow-hidden rounded-full">
+              <m.span style={{ scaleX: progress }} className={`absolute inset-0 origin-left ${glass ? 'bg-white/80' : 'bg-navy'}`} />
+            </span>
+            <Link to="/" aria-label="Travenso Travel — Home" className="relative z-20 shrink-0 rounded-full bg-white px-4 py-1.5 shadow-sm transition-all duration-500">
+              <Logo className={`w-auto transition-all duration-500 ${scrolled ? 'h-9 sm:h-10' : 'h-10 sm:h-12'}`} />
+            </Link>
 
-          <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
-            {NAV_LINKS.map((l) => (
-              <li key={l.to}>
-                <NavLink to={l.to} end={l.to === '/'} className={linkCls}>
-                  {({ isActive }) => (
-                    <>
+            <ul className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setHover(null)}>
+              {NAV_LINKS.map((l) => {
+                const active = l.to === '/' ? pathname === '/' : pathname.startsWith(l.to);
+                const lit = hover ? hover === l.to : active;
+                return (
+                  <li key={l.to} className="relative" onMouseEnter={() => setHover(l.to)}>
+                    {lit && (
+                      <m.span layoutId="nav-pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} className={`absolute inset-0 rounded-full ${glass ? 'bg-white' : 'bg-navy'}`} aria-hidden="true" />
+                    )}
+                    <NavLink
+                      to={l.to}
+                      end={l.to === '/'}
+                      className={`relative z-10 block rounded-full px-4 py-2.5 text-[14px] font-medium transition-colors duration-300 xl:px-5 ${
+                        lit ? (glass ? 'text-navy' : 'text-white') : glass ? 'text-white/85' : 'text-navy/70'
+                      }`}
+                    >
                       {l.label}
-                      <span
-                        className={`absolute -bottom-0.5 left-0 h-px w-full origin-left transition-transform duration-500 ${glass ? 'bg-white' : 'bg-navy'} ${
-                          isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </>
-                  )}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
+                    </NavLink>
+                  </li>
+                );
+              })}
+            </ul>
 
-          <div className="flex items-center gap-2">
-            <Magnetic strength={0.25} className="hidden sm:inline-flex">
-              <button type="button" onClick={plan} className={`${glass ? 'btn-white' : 'btn-primary'} group !min-h-[44px] !px-6`} aria-haspopup="dialog">
-                Plan Your Trip <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <div className="flex items-center gap-2">
+              <Magnetic strength={0.25} className="hidden sm:inline-flex">
+                <button type="button" onClick={plan} className={`group btn !min-h-[50px] gap-3 py-1.5 pl-5 pr-1.5 font-semibold ${glass ? 'bg-white text-navy' : 'bg-navy text-white'}`} aria-haspopup="dialog">
+                  Plan Your Trip
+                  <span className={`flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-45 ${glass ? 'bg-navy text-white' : 'bg-white text-navy'}`}>
+                    <Plane className="h-4 w-4" />
+                  </span>
+                </button>
+              </Magnetic>
+              <button
+                type="button"
+                onClick={() => setOpen((o) => !o)}
+                className={`relative inline-flex h-12 w-12 items-center justify-center rounded-full transition lg:hidden ${
+                  open ? 'bg-white text-navy' : glass ? 'bg-white text-navy' : 'bg-navy text-white'
+                }`}
+                aria-label={open ? 'Close menu' : 'Open menu'}
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+              >
+                <span className="relative block h-3.5 w-5" aria-hidden="true">
+                  <span className={`absolute left-0 h-[1.5px] w-5 rounded bg-current transition-all duration-500 ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
+                  <span className={`absolute left-0 top-1.5 h-[1.5px] rounded bg-current transition-all duration-300 ${open ? 'w-0 opacity-0' : 'w-3.5'}`} />
+                  <span className={`absolute left-0 h-[1.5px] w-5 rounded bg-current transition-all duration-500 ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
+                </span>
               </button>
-            </Magnetic>
-            <button
-              type="button"
-              onClick={() => setOpen((o) => !o)}
-              className={`relative inline-flex h-12 w-12 items-center justify-center rounded-full transition lg:hidden ${
-                open ? 'bg-white text-navy' : glass ? 'bg-white/15 text-white ring-1 ring-white/30 backdrop-blur' : 'bg-navy text-white'
-              }`}
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-            >
-              <span className="relative block h-3.5 w-5" aria-hidden="true">
-                <span className={`absolute left-0 h-[1.5px] w-5 rounded bg-current transition-all duration-500 ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
-                <span className={`absolute left-0 top-1.5 h-[1.5px] rounded bg-current transition-all duration-300 ${open ? 'w-0 opacity-0' : 'w-3.5'}`} />
-                <span className={`absolute left-0 h-[1.5px] w-5 rounded bg-current transition-all duration-500 ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
-              </span>
-            </button>
+            </div>
           </div>
         </nav>
       </div>
@@ -178,8 +195,8 @@ export default function Navbar() {
                 {wa && (
                   <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-ghost-light w-full"><SocialIcon name="whatsapp" className="h-4 w-4" /> WhatsApp</a>
                 )}
-                {tel && (
-                  <a href={tel} className="btn-ghost-light w-full"><Phone className="h-4 w-4" /> Call us</a>
+                {mail && (
+                  <a href={mail} className="btn-ghost-light w-full"><Mail className="h-4 w-4" /> Email us</a>
                 )}
               </div>
               <p className="pt-2 text-center text-xs uppercase tracking-[0.3em] text-white/50">{BUSINESS_TAGLINE}</p>

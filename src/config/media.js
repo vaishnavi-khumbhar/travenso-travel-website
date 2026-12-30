@@ -15,7 +15,8 @@ const poster = (id, slug) => `https://images.pexels.com/videos/${id}/${slug}.jpe
 export const VIDEOS = {
   /* ---- landscape 16:9 ---- */
   islands: {
-    src: 'https://videos.pexels.com/video-files/6983517/6983517-hd_1920_1080_24fps.mp4',
+    // 1280px file first: about half the download, so the hero starts sooner (falls back to the 1920px file)
+    src: ['https://videos.pexels.com/video-files/6983517/6983517-hd_1280_720_24fps.mp4', 'https://videos.pexels.com/video-files/6983517/6983517-hd_1920_1080_24fps.mp4'],
     poster: poster(6983517, 'beach-beach-background-beach-island-drone-6983517'),
     label: 'Aerial view of tropical islands with beach huts',
     page: 'https://www.pexels.com/video/tropical-islands-with-huts-6983517/',
@@ -194,7 +195,8 @@ export const VIDEOS = {
   },
 
   maldivesVertical: {
-    src: 'https://videos.pexels.com/video-files/28156618/12312367_1080_1920_50fps.mp4',
+    // 720px file first for phones (falls back to the 1080px file)
+    src: ['https://videos.pexels.com/video-files/28156618/12312367_720_1280_50fps.mp4', 'https://videos.pexels.com/video-files/28156618/12312367_1080_1920_50fps.mp4'],
     poster: poster(28156618, 'adventure-travel-beach-resort-beautiful-sky-black-sky-28156618'),
     label: 'Maldives resort',
     page: 'https://www.pexels.com/video/maldives-resort-28156618/',

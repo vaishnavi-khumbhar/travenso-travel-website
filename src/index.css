@@ -1,9 +1,6 @@
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-500.css';
 @import '@fontsource/inter/latin-600.css';
-@import '@fontsource/cormorant-garamond/latin-500.css';
-@import '@fontsource/cormorant-garamond/latin-600.css';
-@import '@fontsource/cormorant-garamond/latin-500-italic.css';
 
 @tailwind base;
 @tailwind components;
@@ -37,10 +34,12 @@
   .eyebrow { @apply inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.32em] text-navy/70; }
   .eyebrow::before { content: ''; @apply block h-px w-8 bg-current; }
   .eyebrow-dark { @apply text-white/80; }
-  .display { @apply font-display font-medium tracking-[-0.01em]; }
-  .heading-xl { @apply font-display text-[2.7rem] font-medium leading-[1.02] tracking-[-0.015em] sm:text-[3.6rem] lg:text-[4.6rem]; }
-  .heading-lg { @apply font-display text-[2.35rem] font-medium leading-[1.06] tracking-[-0.01em] sm:text-[2.9rem] lg:text-[3.5rem]; }
-  .heading-md { @apply font-display text-[1.75rem] font-medium leading-tight sm:text-[2rem]; }
+  .display { @apply font-display font-semibold tracking-[-0.02em]; }
+  .heading-xl { @apply font-display text-[2.3rem] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[3rem] lg:text-[3.8rem]; }
+  .heading-lg { @apply font-display text-[1.9rem] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[2.35rem] lg:text-[2.75rem]; }
+  .heading-md { @apply font-display text-[1.45rem] font-semibold leading-snug tracking-[-0.01em] sm:text-[1.65rem]; }
+  /* Emphasised words in headings stay upright (colour does the emphasis) — keeps the font plain and easy to read. */
+  h1 .italic, h2 .italic, h3 .italic, .font-display .italic, .font-display.italic { font-style: normal; }
   .lead { @apply text-base leading-relaxed text-charcoal/70 sm:text-[1.1rem] sm:leading-8; }
   .italic-accent { @apply font-display italic text-navy-500; }
 
@@ -50,6 +49,13 @@
   .btn-outline { @apply btn border border-navy/20 bg-white text-navy hover:border-navy hover:bg-navy hover:text-white; }
   .btn-ghost-light { @apply btn border border-white/45 bg-white/10 text-white backdrop-blur-md hover:bg-white hover:text-navy; }
   .btn-white { @apply btn bg-white text-navy shadow-lg hover:-translate-y-0.5 hover:bg-navy-50; }
+  /* Signature CTA: pill with an icon disc that turns on hover, plus a light sweep over every button. */
+  .btn-cta { @apply btn min-h-[50px] gap-3 bg-white py-1.5 pl-6 pr-1.5 text-[14px] font-semibold text-navy shadow-[0_20px_40px_-18px_rgba(0,0,0,0.55)] hover:-translate-y-0.5; }
+  .btn-cta-glass { @apply btn min-h-[50px] gap-3 border border-white/35 bg-white/10 py-1.5 pl-1.5 pr-6 text-[14px] font-semibold text-white backdrop-blur-md hover:border-white hover:bg-white/20; }
+  .btn-cta-dot { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-white transition-transform duration-500 group-hover:rotate-45; }
+  .btn::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.35) 50%, transparent 65%); transform: translateX(-130%); transition: transform 0.9s ease; }
+  .btn:hover::before { transform: translateX(130%); }
+  .btn-white::before, .btn-cta::before, .btn-outline::before { background: linear-gradient(115deg, transparent 35%, rgba(20,43,80,0.12) 50%, transparent 65%); }
   .btn-whatsapp { @apply btn bg-navy text-white hover:-translate-y-0.5 hover:bg-navy-900; }
   /* sliding fill for premium buttons */
   .btn-fill::after { content: ''; @apply absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-navy-700 transition-transform duration-500; }
@@ -101,3 +107,12 @@
 @keyframes preloader-bar { to { transform: translateX(0); } }
 @keyframes preloader-out { to { transform: translateY(-100%); visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .preloader { display: none; } }
+
+/* WhatsApp icon wiggle (floating button) */
+@keyframes wiggle {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  75% { transform: rotate(-14deg); }
+  80% { transform: rotate(12deg); }
+  85% { transform: rotate(-8deg); }
+  90% { transform: rotate(5deg); }
+}
