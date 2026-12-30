@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, m } from 'framer-motion';
-import { CircleCheck, CircleAlert, Mail, Loader2, Info, RotateCcw } from 'lucide-react';
+import { CircleCheck, CircleAlert, Mail, Loader2, Info, RotateCcw, UserRound, Compass, BedDouble } from 'lucide-react';
 import { SocialIcon } from './ui';
 import { validate, openChannel, channelAvailable, postToEndpoint, buildMessage } from '../utils/enquiry';
 import { absoluteUrl } from '../config/site';
@@ -27,7 +27,7 @@ const TRIP_VARIANTS = ['general', 'tour'];
  * props.variant = 'tour' | 'visa' | 'service' | 'general' | 'contact' (simple, generic contact form)
  * props.extraFields = [{ name, label, placeholder }]  (service-specific inputs)
  */
-export default function EnquiryForm({ context, variant = 'general', extraFields = [], defaults = {}, places = [], title, subtitle, compact = false, autoFocus = false, bare = false }) {
+export default function EnquiryForm({ context, variant = 'general', extraFields = [], defaults = {}, places = [], title, subtitle, compact = false, autoFocus = false, bare = false, sectioned = false }) {
   const uid = useId();
   const location = useLocation();
   const [values, setValues] = useState(() => ({
@@ -157,6 +157,17 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
 
   const message = buildMessage(values, ctx);
 
+  // Optional group headings (used in the enquiry popup) for long trip forms.
+  const sectionHead = (Icon, title) => (sectioned && TRIP_VARIANTS.includes(variant) ? (
+    <div className={`${compact ? '' : 'sm:col-span-2'} mt-3 flex items-center gap-3 first:mt-0`}>
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-navy text-white shadow-[0_8px_18px_-10px_rgba(16,35,67,0.9)]">
+        <Icon className="h-4 w-4" aria-hidden="true" />
+      </span>
+      <span className="font-display text-[1.1rem] text-navy">{title}</span>
+      <span className="h-px flex-1 border-t-2 border-dashed border-navy/10" aria-hidden="true" />
+    </div>
+  ) : null);
+
   return (
     <div className={bare ? 'relative' : `card relative overflow-hidden ${compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'}`}>
       {!bare && <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-gold-dark to-navy" aria-hidden="true" />}
@@ -225,10 +236,11 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
             )}
 
             <div className={`grid gap-4 ${compact ? '' : 'sm:grid-cols-2'}`}>
+              {sectionHead(UserRound, 'About you')}
               {field('name', 'Full name', { required: true, autoComplete: 'name', placeholder: 'Your name', wrapperClass: compact ? '' : 'sm:col-span-2' })}
               {field('phone', 'Mobile / WhatsApp', { required: true, type: 'tel', inputMode: 'tel', autoComplete: 'tel', placeholder: '+91 98XXX XXXXX' })}
               {field('email', 'Email', { type: 'email', autoComplete: 'email', placeholder: 'you@example.com' })}
-              {TRIP_VARIANTS.includes(variant) && field('city', 'City of residence', { autoComplete: 'address-level2', placeholder: 'e.g. Pune' })}
+              {TRIP_VARIANTS.includes(variant) && field('city', 'City of residence', { autoComplete: 'address-level2', placeholder: 'e.g. Pune', wrapperClass: sectioned && !compact ? 'sm:col-span-2' : '' })}
 
               {variant === 'contact' &&
                 field(
@@ -249,6 +261,7 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
                   },
                   'select',
                 )}
+              {variant === 'general' && sectionHead(Compass, 'Your trip')}
               {variant === 'general' &&
                 field(
                   'travelType',
@@ -288,6 +301,7 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
                   'select',
                 )}
 
+              {variant === 'tour' && sectionHead(Compass, 'Your trip')}
               {variant !== 'contact' && field('date', variant === 'visa' ? 'Intended travel date' : variant === 'service' ? 'Date required' : TRIP_VARIANTS.includes(variant) ? 'Preferred travel date' : 'Travel date', { type: 'date', min: minDate })}
               {variant !== 'visa' && variant !== 'contact' && field('travellers', variant === 'service' ? 'No. of people' : TRIP_VARIANTS.includes(variant) ? 'Number of adults' : 'Travellers', { type: 'number', inputMode: 'numeric', min: 1, max: 500, placeholder: '2' })}
 
@@ -297,6 +311,7 @@ export default function EnquiryForm({ context, variant = 'general', extraFields 
                   {Number(values.children) > 0 && field('childrenAges', "Children's ages", { placeholder: 'e.g. 4, 9' })}
                   {field('departureCity', 'Departure city', { placeholder: 'e.g. Pune, Mumbai' })}
                   {field('duration', 'Trip duration (no. of days)', { type: 'number', inputMode: 'numeric', min: 1, max: 60, placeholder: 'e.g. 5' })}
+                  {sectionHead(BedDouble, 'Stay & preferences')}
                   {field('hotel', 'Preferred hotel category', { children: [<option key="none" value="">Select hotel category</option>, ...HOTEL_CATEGORIES.map((h) => <option key={h} value={h}>{h}</option>)] }, 'select')}
                   <div>
                     {field('budget', 'Approximate budget per person', { list: `${uid}-budgets`, inputMode: 'text', placeholder: 'Type an amount or pick one' })}

@@ -163,7 +163,7 @@ export function EnquiryProvider({ children }) {
               {/* ===== Form side ===== */}
               <div className="min-h-0 overflow-y-auto overscroll-contain bg-white">
                 <div className="p-5 sm:p-8">
-                  <div className="pb-5 md:pr-12">
+                  <div className="relative pb-5 md:pr-12">
                     <p className="hidden text-[11px] font-semibold uppercase tracking-[0.22em] text-navy/50 md:block">Quick enquiry</p>
                     <h2 id="enquiry-modal-title" className="font-display text-[1.6rem] leading-[1.1] text-navy sm:text-[2.1rem] md:mt-1">
                       {cfg.title || 'Send an enquiry'}
@@ -184,7 +184,7 @@ export function EnquiryProvider({ children }) {
                       </span>
                     </m.div>
                   </div>
-                  <div className="border-t border-navy/10 pt-5 [&_.field-label]:!text-[11px] [&_.field-label]:!tracking-[0.12em] [&_.field-label]:!text-navy/60 [&_.field]:!rounded-2xl [&_.field]:!border-transparent [&_.field]:!bg-soft [&_.field]:!py-3.5 [&_.field:focus]:!border-navy [&_.field:focus]:!bg-white">
+                  <div className="border-t border-navy/10 pt-5 [&_.field-label]:!text-[11px] [&_.field-label]:!tracking-[0.12em] [&_.field-label]:!text-navy/60 [&_.field]:!rounded-2xl [&_.field]:!border-transparent [&_.field]:!bg-soft [&_.field]:!py-3.5 [&_.field:focus]:!border-navy [&_.field:focus]:!bg-white [&_.field:hover]:!bg-navy-50/60 [&_button[type=submit]]:!bg-[#25D366] [&_button[type=submit]]:!min-h-[54px] [&_button[type=submit]]:!rounded-2xl [&_button[type=submit]]:!shadow-[0_16px_30px_-14px_rgba(37,211,102,0.8)] [&_.btn-navy]:!min-h-[54px] [&_.btn-navy]:!rounded-2xl [&_.btn-navy]:!shadow-[0_16px_30px_-14px_rgba(16,35,67,0.8)] [&_fieldset_button]:!rounded-full [&_fieldset_button]:!px-3.5 [&_fieldset_button]:!py-2">
                     <EnquiryForm
                       key={cfg.productName}
                       bare
@@ -193,6 +193,7 @@ export function EnquiryProvider({ children }) {
                       extraFields={cfg.extraFields || []}
                       defaults={cfg.defaults || {}}
                       places={cfg.places || []}
+                      sectioned
                       autoFocus
                     />
                   </div>
