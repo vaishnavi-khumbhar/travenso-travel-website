@@ -108,7 +108,7 @@ export function EnquiryProvider({ children }) {
                     <Logo className="h-9 w-auto" eager={false} />
                   </span>
                   <div className="text-white">
-                    <p className="font-display text-[2.4rem] font-medium leading-[1.02]">Your journey,<br /><span className="italic text-white/75">thoughtfully planned.</span></p>
+                    <p className="font-display text-[1.95rem] font-medium leading-[1.02]">Your journey,<br /><span className="italic text-white/75">thoughtfully planned.</span></p>
                     <p className="mt-3 text-[11px] uppercase tracking-[0.3em] text-white/70">{BUSINESS_TAGLINE}</p>
                     <ul className="mt-7 space-y-2.5 text-sm">
                       {[
@@ -137,7 +137,7 @@ export function EnquiryProvider({ children }) {
                 </div>
                 <div className="p-4 sm:p-7">
                   <div className="px-2 pb-4 pt-1 pr-12">
-                    <h2 id="enquiry-modal-title" className="font-display text-[2.1rem] font-medium leading-[1.05] text-navy sm:text-[2.5rem]">
+                    <h2 id="enquiry-modal-title" className="font-display text-[1.7rem] font-medium leading-[1.05] text-navy sm:text-[2.05rem]">
                       {cfg.title || 'Send an enquiry'}
                     </h2>
                     {cfg.intro && <p className="mt-3 text-sm leading-6 text-charcoal/65">{cfg.intro}</p>}

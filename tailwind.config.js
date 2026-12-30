@@ -25,11 +25,11 @@ export default {
         soft: '#F7F8FA',
       },
       fontFamily: {
-        // Elegant editorial serif for headings, clean Inter for body copy.
+        // Classic Georgia serif for headings (client pick, Dec 2026), clean Inter for body copy.
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        script: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        display: ['Georgia', '"Noto Serif"', 'Cambria', '"Times New Roman"', 'serif'],
+        serif: ['Georgia', '"Noto Serif"', 'Cambria', '"Times New Roman"', 'serif'],
+        script: ['Georgia', '"Noto Serif"', 'Cambria', '"Times New Roman"', 'serif'],
       },
       backgroundImage: {
         sunset: 'linear-gradient(135deg, #102343 0%, #1B3157 100%)',
@@ -50,6 +50,7 @@ export default {
         floaty: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-12px)' } },
         marquee: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
         shine: { '0%': { transform: 'translateX(-120%) skewX(-20deg)' }, '100%': { transform: 'translateX(220%) skewX(-20deg)' } },
+        wablink: { '0%, 100%': { boxShadow: '0 0 0 0 rgba(37,211,102,.7)', transform: 'scale(1)' }, '50%': { boxShadow: '0 0 0 14px rgba(37,211,102,0)', transform: 'scale(1.08)' } },
         pulsering: { '0%': { boxShadow: '0 0 0 0 rgba(20,43,80,.45)' }, '100%': { boxShadow: '0 0 0 18px rgba(20,43,80,0)' } },
         pulseRing: { '0%': { transform: 'scale(1)', opacity: '0.6' }, '100%': { transform: 'scale(1.7)', opacity: '0' } },
         sweep: { '0%': { transform: 'translateX(-100%) skewX(-20deg)' }, '60%,100%': { transform: 'translateX(500%) skewX(-20deg)' } },
@@ -64,6 +65,7 @@ export default {
         marquee: 'marquee 40s linear infinite',
         shine: 'shine 1.1s ease',
         pulsering: 'pulsering 1.8s ease-out infinite',
+        wablink: 'wablink 1.4s ease-in-out infinite',
         pulseRing: 'pulseRing 1.8s ease-out infinite',
         sweep: 'sweep 7s ease-in-out infinite',
         scrollcue: 'scrollcue 2s cubic-bezier(0.65,0,0.35,1) infinite',

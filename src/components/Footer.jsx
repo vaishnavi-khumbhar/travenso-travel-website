@@ -40,7 +40,7 @@ export default function Footer() {
               <Link to="/" className="inline-block rounded-2xl bg-white px-4 py-3 shadow-lg transition duration-500 hover:-rotate-2 hover:scale-105" aria-label="Travenso Travel — Home">
                 <Logo className="h-11 w-auto" eager={false} />
               </Link>
-              <p className="font-display text-[1.39rem] italic leading-tight text-white/85">{BUSINESS_TAGLINE}</p>
+              <p className="font-display text-[1.4rem] italic leading-tight text-white/85">{BUSINESS_TAGLINE}</p>
             </div>
             <SocialLinks
               size="icon"
@@ -52,7 +52,7 @@ export default function Footer() {
           {/* columns */}
           <div className="container-site grid gap-12 py-14 text-center md:grid-cols-2 md:text-left lg:grid-cols-12 lg:py-16">
             <Reveal className="flex flex-col items-center md:items-start lg:col-span-4">
-              <h3 className="font-display text-[1.31rem] font-medium !text-white">About Travenso</h3>
+              <h3 className="font-display text-[1.3rem] font-medium !text-white">About Travenso</h3>
               <p className="mx-auto mt-4 max-w-sm leading-7 md:mx-0">{COMPANY.intro}</p>
               <ul className="mx-auto mt-7 flex w-full max-w-xs flex-col items-start gap-4 md:mx-0 md:max-w-none">
                 <ContactRow icon={<MapPin className="h-[18px] w-[18px]" aria-hidden="true" />} label="Office">
@@ -100,7 +100,7 @@ export default function Footer() {
               viewport={{ once: true }}
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
               style={{ color: 'transparent', WebkitTextStroke: '1.5px rgba(255,255,255,0.28)' }}
-              className="-mb-[0.18em] text-center font-display text-[24vw] font-medium leading-none lg:text-[13.94rem]"
+              className="-mb-[0.18em] text-center font-display text-[24vw] font-medium leading-none lg:text-[13.95rem]"
             >
               Travenso
             </m.p>
@@ -140,7 +140,7 @@ function FooterCta({ wa, mail }) {
   return (
     <section className="relative bg-white pb-10 pt-4" aria-labelledby="footer-cta-heading">
       <div className="container-site">
-        <Reveal from="zoom" className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#EEF3FA] via-white to-[#E4ECF8] px-6 py-9 ring-1 ring-navy/10 sm:px-10 sm:py-10">
+        <Reveal from="zoom" className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#EEF3FA] via-white to-[#E4ECF8] px-6 py-9 border-2 border-[#102343] shadow-[0_24px_50px_-30px_rgba(16,35,67,0.55)] sm:px-10 sm:py-10">
           {/* animated dotted route with a plane */}
           <svg className="pointer-events-none absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1200 260" preserveAspectRatio="none" fill="none" aria-hidden="true">
             <path id="cta-route" d="M-20 220 C 260 40, 520 260, 760 110 S 1100 40, 1240 90" stroke="rgba(20,43,80,0.18)" strokeWidth="2" strokeDasharray="6 10" />
@@ -222,7 +222,7 @@ function ContactRow({ icon, label, children }) {
 function FooterCol({ title, children, className = '', delay = 0 }) {
   return (
     <Reveal className={className} delay={delay}>
-      <h3 className="font-display text-[1.31rem] font-medium !text-white">{title}</h3>
+      <h3 className="font-display text-[1.3rem] font-medium !text-white">{title}</h3>
       <span className="mx-auto mt-3 block h-px w-10 bg-white/30 md:mx-0" aria-hidden="true" />
       <ul className="mt-5 space-y-2.5">{children}</ul>
     </Reveal>

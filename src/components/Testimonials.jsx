@@ -32,7 +32,7 @@ export default function Testimonials({ className = '' }) {
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-lift">
             <Img id={PHOTOS.lakesidePier} alt="Travellers watching the sunset from a lakeside pier" ratio={1.25} sizes="480px" maxW={1280} width={800} height={1000} className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 to-transparent" />
-            <p className="absolute bottom-8 left-8 right-8 font-display text-[2rem] italic leading-tight text-white">“Crafting memories beyond borders.”</p>
+            <p className="absolute bottom-8 left-8 right-8 font-display text-[1.65rem] italic leading-tight text-white">“Crafting memories beyond borders.”</p>
           </div>
           <div className="absolute -right-8 -top-8 flex h-32 w-32 animate-spinslow items-center justify-center rounded-full border border-navy/15" aria-hidden="true">
             <svg viewBox="0 0 100 100" className="h-full w-full">
@@ -45,10 +45,10 @@ export default function Testimonials({ className = '' }) {
         <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <SectionHeading align="left" eyebrow="Testimonials" id="testimonials-heading" title="What Our Travellers Say" />
           <div className="relative mt-10 min-h-[17rem] sm:min-h-[15rem]" aria-live="polite">
-            <span className="pointer-events-none absolute -left-2 -top-10 font-display text-[9rem] leading-none text-navy/[0.07]" aria-hidden="true">“</span>
+            <span className="pointer-events-none absolute -left-2 -top-10 font-display text-[7.4rem] leading-none text-navy/[0.07]" aria-hidden="true">“</span>
             <AnimatePresence mode="wait" initial={false}>
               <m.figure key={t.name} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.6, ease }} className="relative">
-                <blockquote className="font-display text-[1.65rem] font-medium leading-[1.3] text-navy sm:text-[2rem]">“{t.text}”</blockquote>
+                <blockquote className="font-display text-[1.35rem] font-medium leading-[1.3] text-navy sm:text-[1.65rem]">“{t.text}”</blockquote>
                 <figcaption className="mt-8 flex items-center gap-4">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-navy font-display text-xl text-white" aria-hidden="true">{initial(t.name)}</span>
                   <span>

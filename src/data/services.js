@@ -8,13 +8,13 @@ import { PHOTOS } from '../utils/images';
 export const services = [
   {
     slug: 'holiday-tour-packages',
-    title: 'International & Domestic Tours',
-    short: 'Handcrafted holidays across India and around the world, planned around you.',
+    title: 'International Holidays',
+    short: 'Handcrafted holidays around the world, planned around you.',
     icon: 'Compass',
     image: PHOTOS.mountainLake,
     imageAlt: 'Lake and mountains at sunrise',
     intro:
-      'From honeymoons and family holidays to group tours and short getaways, our team designs itineraries around your budget, interests and pace — across India and abroad.',
+      'From honeymoons and family holidays to group tours and short getaways, our team designs itineraries around your budget, interests and pace — to the destinations you dream about.',
     helpWith: ['Custom itineraries', 'Honeymoon and family holidays', 'Group and educational tours', 'Short getaways and weekend breaks'],
     extraFields: [{ name: 'destination', label: 'Destination(s)', placeholder: 'e.g. Bhutan, Greece' }],
     related: ['visa-assistance', 'flight-booking', 'hotel-reservations'],

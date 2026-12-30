@@ -61,13 +61,13 @@ export const WHY_CHOOSE = [
 
 /** Destination tiles shown on the current homepage. Explore → enquiry with destination prefilled. */
 export const DESTINATIONS = [
-  // International only, most-booked first (Dubai, Singapore, Malaysia, Maldives…). Order = order on the site.
-  { name: 'Dubai', tagline: 'Skyline, desert safaris & shopping', image: PHOTOS.dubai, alt: 'Burj Khalifa and the Dubai skyline at sunrise' },
-  { name: 'Singapore', tagline: 'City lights & island escapes', image: PHOTOS.singapore, alt: 'Marina Bay Sands lit up at sunset over the water in Singapore' },
-  { name: 'Malaysia', tagline: 'Skylines, rainforests & beaches', image: PHOTOS.malaysia, alt: 'The Petronas Towers illuminated at night in Kuala Lumpur, Malaysia' },
-  { name: 'Maldives', tagline: 'Overwater villas & turquoise lagoons', image: PHOTOS.overwaterVillas, alt: 'Overwater bungalows above a turquoise lagoon' },
-  { name: 'Bhutan', tagline: 'Monasteries in the Himalayas', image: PHOTOS.bhutan, alt: 'Paro Taktsang (Tiger’s Nest) monastery on a cliff in Bhutan' },
-  { name: 'Greece', tagline: 'Islands, sunsets & ancient wonders', image: PHOTOS.greece, alt: 'Sunset over the caldera seen from a terrace in Santorini, Greece' },
+  // Home "Where will you go next?" — client's top 5 (Dec 30, 2026), in this order.
+  // `tour` = destination of the sample itinerary to open; without one, the card opens an enquiry.
+  { name: 'France', iso: 'fr', tour: 'Europe', tagline: 'Paris, the Riviera & wine country', image: 'px:1308940', alt: 'Aerial view of Paris with the Eiffel Tower' },
+  { name: 'Spain', iso: 'es', tagline: 'Barcelona, Madrid & sunny coasts', image: 'px:29957183', alt: 'La Sagrada Familia in Barcelona against a clear blue sky' },
+  { name: 'Italy', iso: 'it', tour: 'Europe', tagline: 'Rome, Venice & the Amalfi Coast', image: 'px:532263', alt: 'The Colosseum in Rome on a sunny day' },
+  { name: 'United Arab Emirates', short: 'UAE', iso: 'ae', tour: 'Dubai', tagline: 'Dubai skyline, desert safaris & Abu Dhabi', image: PHOTOS.dubai, alt: 'Burj Khalifa and the Dubai skyline at sunrise' },
+  { name: 'Switzerland', iso: 'ch', tour: 'Switzerland', tagline: 'Alps, lakes & scenic train journeys', image: 'px:14699769', alt: 'Snow-capped Swiss Alps above a mountain village' },
 ];
 
 /**

@@ -23,7 +23,7 @@ export function TourCard({ tour, headingLevel: H = 'h3' }) {
       <Link to={to} className="relative block aspect-[4/3.4] overflow-hidden" tabIndex={-1} aria-hidden="true">
         <Img id={tour.image} alt="" ratio={0.85} sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw" maxW={1280} width={800} height={680} className="img-zoom h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent" />
-        <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-navy backdrop-blur">{tour.type}</span>
+        {tour.region !== tour.destination && <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-navy backdrop-blur">{tour.region}</span>}
         <span className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-white/40 backdrop-blur transition duration-500 group-hover:rotate-45 group-hover:bg-white group-hover:text-navy">
           <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
         </span>
@@ -45,20 +45,13 @@ export function TourCard({ tour, headingLevel: H = 'h3' }) {
         </div>
       </Link>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <H className="font-display text-[1.7rem] font-medium leading-[1.12]">
+        <H className="font-display text-[1.4rem] font-medium leading-[1.12]">
           <Link to={to} className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">
             {tour.title}
           </Link>
         </H>
         <p className="mt-3 line-clamp-2 text-sm leading-6 text-charcoal/70">{tour.summary}</p>
-        {tour.inclusions?.length ? (
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Highlights">
-            {tour.inclusions.slice(0, 3).map((x) => (
-              <li key={x} className="rounded-full bg-navy-50 px-3 py-1 text-[11.5px] font-medium text-navy/80">{x}</li>
-            ))}
-          </ul>
-        ) : null}
-        {!(SHOW_LISTED_PRICES && tour.listedPrice) && <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-navy/50">Customised pricing · price on request</p>}
+        {!(SHOW_LISTED_PRICES && tour.listedPrice) && <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-navy/50">Sample itinerary · price on request</p>}
         <div className="mt-auto grid grid-cols-2 gap-2 pt-6">
           <Link to={to} className="btn-outline !min-h-[46px] !px-3 !text-xs" aria-label={`View details: ${tour.title}`}>
             View Details
@@ -128,7 +121,7 @@ export function ServiceCard({ service, index = 0, withImage = true }) {
         <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-navy text-white shadow-gold transition duration-500 group-hover:rotate-[8deg] ${withImage ? 'absolute -top-6 right-6 ring-4 ring-white' : ''}`}>
           <Icon name={service.icon} className="h-5 w-5" />
         </span>
-        <h3 className={`font-display text-[1.55rem] font-medium leading-tight ${withImage ? '' : 'mt-5'}`}>{service.title}</h3>
+        <h3 className={`font-display text-[1.25rem] font-medium leading-tight ${withImage ? '' : 'mt-5'}`}>{service.title}</h3>
         <p className="mt-2 flex-1 text-sm leading-6 text-charcoal/70">{service.short}</p>
         <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy">
           Explore & enquire <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1.5" aria-hidden="true" />
@@ -151,10 +144,10 @@ export function PostCard({ post, featured = false }) {
           <span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" aria-hidden="true" /><time dateTime={post.date}>{formatDate(post.date)}</time></span>
           <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" aria-hidden="true" />{readingTime(post)} min read</span>
         </div>
-        <h3 className={`mt-4 font-display font-medium leading-[1.12] ${featured ? 'text-[2rem] sm:text-[2.6rem]' : 'text-[1.6rem]'}`}>
+        <h3 className={`mt-4 font-display font-medium leading-[1.12] ${featured ? 'text-[1.65rem] sm:text-[2.15rem]' : 'text-[1.3rem]'}`}>
           <Link to={to} className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">{post.title}</Link>
         </h3>
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-charcoal/70">{post.excerpt}</p>
+        <p className="mt-3 line-clamp-2 text-sm leading-6 text-charcoal/70">{post.excerpt}</p>
         <Link to={to} className="mt-auto inline-flex items-center gap-2 pt-6 text-xs font-semibold uppercase tracking-[0.18em] text-navy" aria-label={`Read: ${post.title}`}>
           Read article <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden="true" />
         </Link>

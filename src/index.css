@@ -34,12 +34,10 @@
   .eyebrow { @apply inline-flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.32em] text-navy/70; }
   .eyebrow::before { content: ''; @apply block h-px w-8 bg-current; }
   .eyebrow-dark { @apply text-white/80; }
-  .display { @apply font-display font-semibold tracking-[-0.02em]; }
-  .heading-xl { @apply font-display text-[2.3rem] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[3rem] lg:text-[3.8rem]; }
-  .heading-lg { @apply font-display text-[1.9rem] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[2.35rem] lg:text-[2.75rem]; }
-  .heading-md { @apply font-display text-[1.45rem] font-semibold leading-snug tracking-[-0.01em] sm:text-[1.65rem]; }
-  /* Emphasised words in headings stay upright (colour does the emphasis) — keeps the font plain and easy to read. */
-  h1 .italic, h2 .italic, h3 .italic, .font-display .italic, .font-display.italic { font-style: normal; }
+  .display { @apply font-display font-medium tracking-[-0.01em]; }
+  .heading-xl { @apply font-display text-[2.4rem] font-normal leading-[1.08] tracking-[-0.02em] sm:text-[3.2rem] lg:text-[4rem]; }
+  .heading-lg { @apply font-display text-[2rem] font-normal leading-[1.12] tracking-[-0.015em] sm:text-[2.5rem] lg:text-[3rem]; }
+  .heading-md { @apply font-display text-[1.5rem] font-normal leading-tight sm:text-[1.75rem]; }
   .lead { @apply text-base leading-relaxed text-charcoal/70 sm:text-[1.1rem] sm:leading-8; }
   .italic-accent { @apply font-display italic text-navy-500; }
 
@@ -116,3 +114,5 @@
   85% { transform: rotate(-8deg); }
   90% { transform: rotate(5deg); }
 }
+
+@keyframes hero-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }

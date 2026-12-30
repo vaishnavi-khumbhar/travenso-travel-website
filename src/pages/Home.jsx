@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, m, useScroll, useTransform } from 'framer-motion';
-import { MapPin, Calendar, Users, Compass, Search, ArrowRight, ArrowUpRight, Award, Plane, Heart, Briefcase, GraduationCap, Mountain, Globe, Play } from 'lucide-react';
+import { MapPin, Calendar, Users, Compass, Search, ArrowRight, ArrowUpRight, Award, Plane, Heart, Briefcase, GraduationCap, Mountain, Globe, Play, Baby, User, Palmtree, Landmark, ChevronLeft, ChevronRight, Mail } from 'lucide-react';
 import Seo from '../components/Seo';
 import Testimonials from '../components/Testimonials';
 import { Img, Icon, Reveal, SectionHeading, SocialIcon } from '../components/ui';
@@ -11,13 +11,13 @@ import { useEnquiry } from '../components/EnquiryModal';
 import { VideoBackground, WordReveal, MaskReveal, ScrollFloat, Magnetic, CountUp, FlightPath, ease } from '../components/motion';
 import { paths } from '../config/site';
 import { BUSINESS_TAGLINE } from '../config/business';
-import { PHOTOS } from '../utils/images';
+import { PHOTOS, flagUrl } from '../utils/images';
 import { VIDEOS, HERO_DESKTOP, HERO_MOBILE } from '../config/media';
 import { DESTINATIONS, WHY_CHOOSE, COMPANY } from '../data/company';
 import { services } from '../data/services';
 import { tours, TOUR_CATEGORIES } from '../data/tours';
 import { visas, featuredVisas } from '../data/visas';
-import { posts } from '../data/blog';
+import { posts, formatDate, readingTime } from '../data/blog';
 import { itemListSchema } from '../utils/schema';
 
 export default function Home() {
@@ -162,19 +162,30 @@ function CinematicHero() {
             {BUSINESS_TAGLINE}
           </m.span>
 
-          <h2 className="mt-5 text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-[2.8rem] lg:text-[3.3rem]">
+          <h2 className="mt-5 font-display text-[2.4rem] font-normal leading-[1.1] tracking-[-0.02em] text-white sm:text-[3.1rem] lg:text-[3.6rem]">
             <WordReveal text="Explore more." delay={0.6} stagger={0.08} />
-            <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-3 md:flex-nowrap md:whitespace-nowrap">
               <WordReveal text="Experience" delay={0.85} stagger={0.08} />
-              <span className="relative inline-flex h-[1.2em] items-center overflow-hidden rounded-full bg-white pl-1.5 pr-5 text-navy shadow-[0_20px_40px_-20px_rgba(0,0,0,0.6)]" aria-live="polite">
-                <AnimatePresence mode="wait">
-                  <m.span key={trip.slug} initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }} transition={{ duration: 0.5, ease }} className="inline-flex items-center gap-3">
-                    <span className="h-[0.95em] w-[0.95em] overflow-hidden rounded-full">
-                      <Img id={trip.image} alt="" animate={false} ratio={1} sizes="80px" maxW={160} width={80} height={80} className="h-full w-full object-cover" />
-                    </span>
-                    {trip.destination}
-                  </m.span>
-                </AnimatePresence>
+              {/* Destination chip: photo in a spinning logo-gold ring, name in gold italic, timer line for the next destination */}
+              <span className="relative inline-flex shrink-0 items-center gap-2.5 overflow-hidden rounded-2xl border border-white/25 bg-white/10 py-1 pl-1 pr-4 text-[0.82em] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.8)] backdrop-blur-md" aria-live="polite">
+                <span className="relative flex h-[1.05em] w-[1.05em] shrink-0 items-center justify-center overflow-hidden rounded-xl">
+                  <span className="absolute -inset-1/2 animate-[spin_3.5s_linear_infinite] bg-[conic-gradient(from_0deg,#FBB72D,transparent_35%,#FBB72D_60%,transparent_85%)]" aria-hidden="true" />
+                  <span className="relative h-[calc(100%-4px)] w-[calc(100%-4px)] overflow-hidden rounded-[10px] bg-navy">
+                    <AnimatePresence mode="wait">
+                      <m.span key={trip.slug} initial={{ scale: 1.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease }} className="block h-full w-full">
+                        <Img id={trip.image} alt="" animate={false} ratio={1} sizes="80px" maxW={160} width={80} height={80} className="h-full w-full object-cover" />
+                      </m.span>
+                    </AnimatePresence>
+                  </span>
+                </span>
+                <span className="relative inline-flex h-[1.1em] items-center overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <m.span key={trip.slug} initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }} transition={{ duration: 0.5, ease }} className="whitespace-nowrap italic text-[#FBB72D]">
+                      {trip.destination}
+                    </m.span>
+                  </AnimatePresence>
+                </span>
+                <span key={`t-${trip.slug}`} className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[#FBB72D]/80 animate-[hero-timer_4.5s_linear_forwards]" aria-hidden="true" />
               </span>
             </span>
           </h2>
@@ -275,7 +286,7 @@ function EnquiryBar() {
         <m.div initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease }} className="rounded-[2rem] bg-white p-5 shadow-lift ring-1 ring-navy/[0.06] sm:p-7">
           <form onSubmit={onSubmit} noValidate>
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <h2 id="quick-enquiry" className="font-display text-[1.56rem] font-medium leading-none text-navy sm:text-[1.8rem]">
+              <h2 id="quick-enquiry" className="font-display text-[1.55rem] font-medium leading-none text-navy sm:text-[1.8rem]">
                 Plan your <span className="italic text-navy-500">journey</span>
               </h2>
               <div className="scrollbar-none -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" role="radiogroup" aria-label="Type of trip">
@@ -396,7 +407,7 @@ function Intro() {
             <div className="flex items-center gap-4 rounded-2xl bg-white p-4 pr-7 shadow-lift ring-1 ring-navy/5">
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-navy text-white"><Award className="h-6 w-6" aria-hidden="true" /></span>
               <div>
-                <p className="font-display text-[1.97rem] leading-none text-navy">{COMPANY.yearsExperience}</p>
+                <p className="font-display text-[1.95rem] leading-none text-navy">{COMPANY.yearsExperience}</p>
                 <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-charcoal/60">Years of experience</p>
               </div>
             </div>
@@ -410,7 +421,7 @@ function Intro() {
             <WordReveal text="Welcome to Travenso Travel" inView />
           </h2>
           <Reveal delay={0.1}>
-            <p className="mt-6 font-display text-[1.27rem] italic leading-snug text-navy-500">{COMPANY.theme}</p>
+            <p className="mt-6 font-display text-[1.25rem] italic leading-snug text-navy-500">{COMPANY.theme}</p>
             <p className="lead mt-6">{COMPANY.intro}</p>
           </Reveal>
           <Reveal delay={0.2} className="mt-9 flex flex-wrap items-center gap-6">
@@ -428,7 +439,7 @@ function Intro() {
         <div className="grid grid-cols-2 gap-y-10 border-y border-navy/10 py-10 md:grid-cols-4 md:divide-x md:divide-navy/10">
           {STATS.map((st, k) => (
             <Reveal key={st.label} delay={k * 0.1} className="px-4 text-center md:px-6">
-              <p className="font-display text-[2.95rem] font-medium leading-none text-navy sm:text-[3.61rem]">
+              <p className="font-display text-[2.95rem] font-medium leading-none text-navy sm:text-[3.6rem]">
                 <CountUp to={st.to} suffix={st.suffix} delay={k * 0.12} />
               </p>
               <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/55">{st.label}</p>
@@ -444,20 +455,28 @@ function Intro() {
 /*  4. Destinations — asymmetric editorial grid                        */
 /* ================================================================== */
 
-const DEST_LAYOUT = [
-  'md:col-span-7 md:row-span-2 h-[24rem] md:h-auto',
-  'md:col-span-5 h-[19rem]',
-  'md:col-span-5 h-[19rem]',
-  'md:col-span-4 h-[22rem]',
-  'md:col-span-4 h-[22rem]',
-  'md:col-span-4 h-[22rem]',
-];
-
 function Destinations() {
   const { openEnquiry } = useEnquiry();
   const navigate = useNavigate();
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = DESTINATIONS.length;
+
+  // Auto-advance like a slideshow; pauses while the visitor is hovering or focused inside.
+  useEffect(() => {
+    if (paused || n < 2) return undefined;
+    const t = setTimeout(() => setActive((x) => (x + 1) % n), 5000);
+    return () => clearTimeout(t);
+  }, [active, paused, n]);
+
+  const go = (d) => {
+    const t = d.tour && tours.find((x) => x.destination === d.tour);
+    if (t) navigate(paths.tour(t.slug));
+    else openEnquiry({ productName: `${d.name} trip`, category: 'Destination enquiry', title: `Plan your ${d.name} trip`, defaults: { destination: d.name }, image: d.image });
+  };
+
   return (
-    <section className="section py-14 sm:py-16 lg:py-20 bg-soft" aria-labelledby="destinations-heading">
+    <section className="section-tight bg-soft" aria-labelledby="destinations-heading">
       <div className="container-site">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading align="left" eyebrow="Destinations" id="destinations-heading" title="Where Will You Go Next?" text="Hand-picked places our travellers love — tell us which one is calling you." />
@@ -468,37 +487,74 @@ function Destinations() {
           </Reveal>
         </div>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-12 md:gap-5">
-          {DESTINATIONS.map((d, k) => (
-            <m.div
-              key={d.name}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '0px 0px -60px 0px' }}
-              transition={{ duration: 0.9, delay: (k % 3) * 0.1, ease }}
-              className={`group relative overflow-hidden rounded-[2rem] shadow-card ${DEST_LAYOUT[k] || 'md:col-span-4 h-[22rem]'}`}
-            >
-              <Img id={d.image} alt={d.alt} sizes={k === 0 ? '(min-width: 768px) 700px, 100vw' : '(min-width: 768px) 420px, 100vw'} maxW={k === 0 ? 1920 : 1280} width={900} height={700} className="img-zoom absolute inset-0 h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent transition duration-700 group-hover:from-navy-950/95" />
-              <span className="absolute left-6 top-6 font-display text-lg text-white/80">0{k + 1}</span>
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                <h3 className={`font-display font-medium leading-none !text-white ${k === 0 ? 'text-[2.46rem] sm:text-[3.28rem]' : 'text-[1.89rem]'}`}>{d.name}</h3>
-                <p className="mt-2 text-sm text-white/80">{d.tagline}</p>
+        <m.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '0px 0px -80px 0px' }}
+          transition={{ duration: 0.9, ease }}
+          className="mt-10 flex flex-col gap-2.5 md:h-[32rem] md:flex-row md:gap-3"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+          {DESTINATIONS.map((d, k) => {
+            const on = k === active;
+            return (
+              <div
+                key={d.name}
+                className={`group relative min-h-0 min-w-0 overflow-hidden rounded-[1.75rem] shadow-card transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${on ? 'flex-[5] max-md:flex-none max-md:bg-[#0B1A33]' : 'flex-[1] max-md:h-16 max-md:flex-none'}`}
+                onMouseEnter={() => setActive(k)}
+              >
+                <Img id={d.image} alt={d.alt} sizes="(min-width: 768px) 800px, 100vw" maxW={1600} width={1200} height={800} className={`absolute inset-0 h-full w-full object-cover transition duration-[1.6s] ${on ? 'scale-105 max-md:h-56 max-md:scale-100' : 'scale-125'}`} />
+                {/* Navy shade only behind the text: photo stays clear on top, content stays readable at the bottom */}
+                <div className={`absolute inset-0 transition duration-700 ${on ? 'bg-transparent' : 'bg-[#102343]/45 group-hover:bg-[#102343]/30 md:bg-[#102343]/15 md:group-hover:bg-transparent'}`} aria-hidden="true" />
+                <div className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1A33] via-[#102343]/80 to-transparent transition-all duration-700 ${on ? 'h-[62%] opacity-100 max-md:!bottom-auto max-md:!top-[11.25rem] max-md:!h-[2.8rem] max-md:from-[#0B1A33] max-md:via-[#0B1A33]/40' : 'h-full opacity-0 md:h-[55%] md:opacity-100'}`} aria-hidden="true" />
+
+                {/* Collapsed state: flag + name (vertical on desktop) */}
                 <button
                   type="button"
-                  onClick={() => {
-                    const t = tours.find((x) => x.destination === d.name);
-                    if (t) navigate(paths.tour(t.slug));
-                    else openEnquiry({ productName: `${d.name} trip`, category: 'Destination enquiry', title: `Plan your ${d.name} trip`, defaults: { destination: d.name }, image: d.image });
-                  }}
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/15 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white ring-1 ring-white/40 backdrop-blur transition duration-500 hover:bg-white hover:text-navy md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:focus:translate-y-0 md:focus:opacity-100"
+                  onClick={() => setActive(k)}
+                  aria-label={`Show ${d.name}`}
+                  aria-expanded={on}
+                  className={`absolute inset-0 flex items-center gap-3 px-5 text-left transition duration-500 md:flex-col md:items-center md:justify-end md:gap-2.5 md:px-2 md:pb-8 md:text-center ${on ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
                 >
-                  Explore {d.name} <ArrowUpRight className="h-4 w-4" />
+                  <img src={flagUrl(d.iso, 80)} alt="" width="32" height="24" loading="lazy" className="h-6 w-8 shrink-0 rounded-[4px] object-cover shadow ring-1 ring-white/40 transition duration-500 group-hover:-translate-y-1" />
+                  <span className="font-display text-xl leading-tight text-white md:text-[15px] lg:text-lg">{d.short || d.name}</span>
+                  <span className="hidden h-px w-6 bg-white/50 transition-all duration-500 group-hover:w-10 md:block" aria-hidden="true" />
                 </button>
+
+                {/* Expanded state */}
+                <div className={`absolute inset-x-0 bottom-0 p-6 transition duration-700 sm:p-8 ${on ? 'translate-y-0 opacity-100 delay-200 max-md:relative max-md:!pt-[14.75rem]' : 'pointer-events-none translate-y-6 opacity-0'}`}>
+                  <span className="inline-flex items-center gap-2 rounded-lg bg-white/15 py-1 pl-1 pr-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-white ring-1 ring-white/30 backdrop-blur">
+                    <img src={flagUrl(d.iso, 80)} alt="" width="28" height="20" loading="lazy" className="h-5 w-7 rounded-[4px] object-cover" />
+                    {d.short || d.name}
+                  </span>
+                  <h3 className="mt-3 font-display text-[2.1rem] leading-none !text-white sm:text-[2.8rem] lg:text-[3.2rem]">{d.name}</h3>
+                  <p className="mt-2 max-w-md text-sm text-white/85 sm:text-[15px]">{d.tagline}</p>
+                  <div className="mt-5 flex flex-wrap gap-2.5">
+                    <button type="button" onClick={() => go(d)} tabIndex={on ? 0 : -1} className="btn-cta group/b !min-h-[44px] !text-[13px]">
+                      Explore {d.short || d.name}
+                      <span className="btn-cta-dot !h-8 !w-8"><ArrowUpRight className="h-4 w-4" /></span>
+                    </button>
+                    <button
+                      type="button"
+                      tabIndex={on ? 0 : -1}
+                      onClick={() => openEnquiry({ productName: `${d.name} trip`, category: 'Destination enquiry', title: `Plan your ${d.name} trip`, defaults: { destination: d.name }, image: d.image })}
+                      className="btn !min-h-[44px] border border-white/40 bg-white/10 px-5 text-[13px] font-semibold text-white backdrop-blur hover:bg-white hover:text-navy"
+                    >
+                      Enquire
+                    </button>
+                  </div>
+                  {/* progress line to the next destination */}
+                  <span className="mt-6 block h-[3px] w-full overflow-hidden rounded bg-white/20" aria-hidden="true">
+                    {on && <span key={`p-${active}-${paused}`} className="block h-full origin-left bg-white" style={{ animation: paused ? 'none' : 'hero-timer 5s linear forwards', transform: paused ? 'scaleX(1)' : undefined }} />}
+                  </span>
+                </div>
               </div>
-            </m.div>
-          ))}
-        </div>
+            );
+          })}
+        </m.div>
       </div>
     </section>
   );
@@ -511,17 +567,17 @@ function Destinations() {
 function ExploreBand() {
   const { openEnquiry } = useEnquiry();
   return (
-    <section className="relative isolate flex min-h-[60vh] items-center overflow-hidden bg-navy-950 py-20 lg:min-h-[70vh]" aria-labelledby="explore-heading">
+    <section className="relative isolate mb-4 flex min-h-[60vh] items-center overflow-hidden bg-navy-950 py-24 sm:mb-6 sm:py-28 lg:min-h-[70vh] lg:py-32" aria-labelledby="explore-heading">
       <VideoBackground clips={[VIDEOS.paradiseBeach, VIDEOS.snowMountains]} clipSeconds={9} overlay="deep" />
       <div className="container-site relative text-center">
         <Reveal><span className="eyebrow justify-center !text-white/75">Powered by vision, value & versatility</span></Reveal>
-        <h2 id="explore-heading" className="mx-auto mt-6 max-w-5xl font-display text-[2.46rem] font-medium leading-[0.98] !text-white sm:text-[3.77rem] lg:text-[4.92rem]">
+        <h2 id="explore-heading" className="mx-auto mt-6 max-w-5xl font-display text-[2.45rem] font-medium leading-[0.98] !text-white sm:text-[3.75rem] lg:text-[4.9rem]">
           <WordReveal text="Explore The World With Us" inView stagger={0.09} />
         </h2>
         <Reveal delay={0.2}>
           <p className="mx-auto mt-7 max-w-xl text-base text-white/80 sm:text-lg">International holidays handcrafted around your budget, interests and pace.</p>
         </Reveal>
-        <Reveal delay={0.35} className="mt-10 flex flex-wrap justify-center gap-3">
+        <Reveal delay={0.35} className="mt-10 flex flex-wrap justify-center gap-3 pb-4 sm:pb-8">
           <Magnetic>
             <button type="button" onClick={() => openEnquiry({ productName: 'Trip planning enquiry', category: 'Plan your trip', title: 'Plan your trip' })} className="btn-white group" aria-haspopup="dialog">
               <Play className="h-4 w-4 fill-current" /> Start Planning
@@ -542,7 +598,7 @@ function ServicesShowcase() {
   const [hover, setHover] = useState(0);
   const s = services[hover];
   return (
-    <section className="relative overflow-hidden bg-navy py-16 text-white sm:py-20" aria-labelledby="services-heading">
+    <section className="relative mt-4 overflow-hidden bg-navy py-16 text-white sm:mt-6 sm:py-20" aria-labelledby="services-heading">
       <div className="pointer-events-none absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full border border-white/[0.06]" aria-hidden="true" />
       <div className="pointer-events-none absolute -left-20 top-40 h-[22rem] w-[22rem] rounded-full border border-white/[0.06]" aria-hidden="true" />
       <div className="container-site relative grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
@@ -556,7 +612,7 @@ function ServicesShowcase() {
             </AnimatePresence>
             <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 to-transparent" />
             <div className="absolute bottom-6 left-6 right-6">
-              <p className="font-display text-[1.56rem] leading-tight text-white">{s.title}</p>
+              <p className="font-display text-[1.55rem] leading-tight text-white">{s.title}</p>
               <p className="mt-1 text-sm text-white/75">{s.short}</p>
             </div>
           </div>
@@ -588,7 +644,7 @@ function ServicesShowcase() {
                   <Img id={sv.image} alt="" sizes="56px" maxW={400} width={56} height={56} className="h-full w-full object-cover" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className={`block font-display text-[1.11rem] font-medium leading-tight transition duration-500 sm:text-[1.64rem] ${hover === k ? 'text-white lg:translate-x-3' : 'text-white/70 group-hover:text-white'}`}>{sv.title}</span>
+                  <span className={`block font-display text-[1.1rem] font-medium leading-tight transition duration-500 sm:text-[1.65rem] ${hover === k ? 'text-white lg:translate-x-3' : 'text-white/70 group-hover:text-white'}`}>{sv.title}</span>
                   <span className="mt-1 block text-sm text-white/55 lg:hidden">{sv.short}</span>
                 </span>
                 <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ring-1 transition duration-500 ${hover === k ? 'bg-white text-navy ring-white lg:-rotate-45' : 'text-white ring-white/25'}`}>
@@ -608,55 +664,89 @@ function ServicesShowcase() {
 /* ================================================================== */
 
 const TRIP_TYPES = [
-  { title: 'Honeymoon', icon: Heart, image: PHOTOS.overwaterVillas, alt: 'Overwater villas above a turquoise lagoon', to: `${paths.tours}?category=honeymoon` },
-  { title: 'Adventure & Nature', icon: Mountain, image: PHOTOS.mountainGroup, alt: 'Group of travellers on a mountain trail', to: `${paths.tours}?category=nature` },
-  { title: 'Family Holiday', icon: Users, image: PHOTOS.familyShore, alt: 'Family holding hands on the seashore', to: `${paths.tours}?category=family` },
-  { title: 'Friends & Groups', icon: Compass, image: PHOTOS.friendsWall, alt: 'Group of friends sitting together on a wall', to: paths.service('holiday-tour-packages') },
-  { title: 'Corporate & MICE', icon: Briefcase, image: PHOTOS.conferenceStage, alt: 'Speaker addressing a large conference audience', to: paths.service('corporate-travel-mice') },
-  { title: 'Educational Tours', icon: GraduationCap, image: PHOTOS.studentGroup, alt: 'Students with backpacks walking together on a study trip', to: paths.service('student-educational-travel') },
+  { title: 'Honeymoon Trips', icon: Heart, image: PHOTOS.honeymoonGlow, alt: 'Couple embracing in golden light by the water', text: 'Romantic stays, private moments and slow days for two.', to: `${paths.tours}?category=honeymoon` },
+  { title: 'Family Trips', icon: Baby, image: PHOTOS.familyShore, alt: 'Family holding hands on the seashore', text: 'Easy-paced plans with something for every age.', to: `${paths.tours}?category=family` },
+  { title: 'Group Trips', icon: Users, image: PHOTOS.groupSummit, alt: 'Group of friends on a mountain top', text: 'Friends, clubs and communities — one plan for everyone.', to: paths.service('holiday-tour-packages') },
+  { title: 'Solo Trips', icon: User, image: PHOTOS.mapTraveller, alt: 'Traveller pointing at a map', text: 'Your pace, your route — with our team a message away.' },
+  { title: 'Beach Holidays', icon: Palmtree, image: PHOTOS.tropicalBeach, alt: 'Tropical beach with palms and clear water', text: 'Islands, lagoons and sunsets on the sand.', to: `${paths.tours}?category=beach` },
+  { title: 'Cultural & Heritage Trips', icon: Landmark, image: PHOTOS.parthenon, alt: 'Columns of the Parthenon in Athens', text: 'Old towns, monuments, food and local traditions.', to: `${paths.tours}?category=city` },
+  { title: 'Corporate Trips', icon: Briefcase, image: PHOTOS.conferenceStage, alt: 'Speaker addressing a large conference audience', text: 'Offsites, conferences and incentive travel, handled end to end.', to: paths.service('corporate-travel-mice') },
 ];
 
+/** Trip types — a swipeable card rail (photo + floating white info panel) with arrows and a progress bar. */
 function TripTypes() {
   const { openEnquiry } = useEnquiry();
+  const rail = useRef(null);
+  const [progress, setProgress] = useState(0);
+  const onScroll = () => {
+    const el = rail.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setProgress(max > 0 ? el.scrollLeft / max : 0);
+  };
+  const nudge = (dir) => {
+    const el = rail.current;
+    if (!el) return;
+    const card = el.querySelector('article');
+    el.scrollBy({ left: dir * ((card?.offsetWidth || 320) + 20), behavior: 'smooth' });
+  };
+  const enquire = (t) => openEnquiry({ productName: t.title, category: 'Trip type enquiry', title: `Plan: ${t.title}`, image: t.image });
+
   return (
-    <section className="section py-14 sm:py-16 lg:py-20 overflow-hidden" aria-labelledby="trip-types-heading">
-      <div className="container-site">
-        <SectionHeading eyebrow="What we do" id="trip-types-heading" title="Journeys for Every Traveller" text="Honeymoons, group tours, corporate retreats or a quick getaway — we build every plan around you." />
+    <section className="section-tight overflow-hidden" aria-labelledby="trip-types-heading">
+      <div className="container-site flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <SectionHeading align="left" eyebrow="What we do" id="trip-types-heading" title="Journeys for Every Traveller" text="Honeymoons, family holidays, solo escapes or a company offsite — we build every plan around you." />
+        <div className="flex shrink-0 items-center gap-2">
+          <button type="button" onClick={() => nudge(-1)} aria-label="Previous trip types" className="flex h-12 w-12 items-center justify-center rounded-full border border-navy/15 bg-white text-navy transition hover:bg-navy hover:text-white disabled:opacity-40" disabled={progress <= 0.01}>
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button type="button" onClick={() => nudge(1)} aria-label="Next trip types" className="flex h-12 w-12 items-center justify-center rounded-full bg-navy text-white transition hover:bg-navy-700 disabled:opacity-40" disabled={progress >= 0.99}>
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
       </div>
-      <div className="scrollbar-none mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:px-6 lg:px-[max(2rem,calc((100vw_-_1280px)/2_+_2rem))]">
+
+      <div
+        ref={rail}
+        onScroll={onScroll}
+        className="scrollbar-none mt-8 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-12 pt-6 sm:scroll-px-6 sm:px-6 lg:scroll-px-[max(2rem,calc((100vw_-_1280px)/2_+_2rem))] lg:px-[max(2rem,calc((100vw_-_1280px)/2_+_2rem))]"
+      >
         {TRIP_TYPES.map((t, k) => (
           <m.article
             key={t.title}
-            initial={{ opacity: 0, x: 60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: k * 0.08, ease }}
-            className={`group relative h-[30rem] w-[78vw] shrink-0 snap-start overflow-hidden rounded-[2rem] shadow-card sm:w-[22rem] ${k % 2 ? 'sm:mt-12' : ''}`}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7, delay: Math.min(k, 4) * 0.08, ease }}
+            className="group relative flex w-[78vw] max-w-[20rem] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-card ring-1 ring-navy/[0.06] transition duration-500 hover:-translate-y-2 hover:shadow-lift sm:w-[19rem]"
           >
-            <Img id={t.image} alt={t.alt} ratio={1.4} sizes="360px" maxW={960} width={600} height={840} className="img-zoom h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/10 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-7">
-              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-navy"><t.icon className="h-5 w-5" aria-hidden="true" /></span>
-              <h3 className="font-display text-[1.72rem] font-medium leading-none !text-white">{t.title}</h3>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                {t.to ? (
-                  <Link to={t.to} className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white hover:underline">
-                    View <ArrowRight className="h-4 w-4" />
-                  </Link>
-                ) : null}
-                <button
-                  type="button"
-                  onClick={() => openEnquiry({ productName: `${t.title} trip`, category: 'Trip type enquiry', title: `Plan a ${t.title.toLowerCase()} trip`, image: t.image })}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-white ring-1 ring-white/35 backdrop-blur transition hover:bg-white hover:text-navy"
-                  aria-haspopup="dialog"
-                >
-                  Enquire <ArrowRight className="h-4 w-4" />
+            {/* Photo on top — fully visible, nothing covers it */}
+            <div className="relative h-60 shrink-0 overflow-hidden sm:h-64">
+              <Img id={t.image} alt={t.alt} ratio={1.1} sizes="320px" maxW={960} width={640} height={560} className="img-zoom absolute inset-0 h-full w-full object-cover" />
+              <span className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white text-navy shadow-lg transition duration-500 group-hover:bg-navy group-hover:text-white">
+                <t.icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+            </div>
+            {/* Content below the photo */}
+            <div className="relative flex flex-1 flex-col p-5 sm:p-6">
+              <span className="absolute left-5 top-0 h-[3px] w-10 rounded-b bg-[#FBB72D] transition-all duration-500 group-hover:w-20 sm:left-6" aria-hidden="true" />
+              <h3 className="font-display text-[1.35rem] leading-tight text-navy">{t.title}</h3>
+              <p className="mt-1.5 text-[13.5px] leading-5 text-charcoal/65">{t.text}</p>
+              <div className="mt-auto flex items-center gap-2 pt-5">
+                <button type="button" onClick={() => enquire(t)} aria-haspopup="dialog" className="inline-flex h-10 items-center gap-2 rounded-full bg-navy pl-4 pr-1 text-[12.5px] font-semibold text-white transition hover:bg-navy-700">
+                  Enquire <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-navy transition duration-500 group-hover:rotate-45"><ArrowUpRight className="h-4 w-4" /></span>
                 </button>
+                {t.to && (
+                  <Link to={t.to} className="inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-navy ring-1 ring-navy/15 transition hover:ring-navy">
+                    View <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                )}
               </div>
             </div>
           </m.article>
         ))}
       </div>
+
     </section>
   );
 }
@@ -667,32 +757,39 @@ function TripTypes() {
 
 function WhyChoose() {
   return (
-    <section className="section py-14 sm:py-16 lg:py-20 bg-soft" aria-labelledby="why-heading">
+    <section className="section-tight overflow-hidden bg-soft" aria-labelledby="why-heading">
       <div className="container-site grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <SectionHeading align="left" eyebrow="Why Travenso" id="why-heading" title="Travel Planning You Can Trust" text={COMPANY.mission} />
-          <MaskReveal from="center" className="relative mt-10 aspect-[4/5] rounded-[2rem] shadow-lift">
+          <MaskReveal from="center" className="relative mt-10 aspect-[4/3] rounded-[2rem] shadow-lift lg:aspect-[4/5]">
             <div className="relative h-full w-full bg-navy-900">
               <VideoBackground clips={[VIDEOS.baliBeachVertical]} overlay="light" />
             </div>
           </MaskReveal>
         </div>
-        <div className="grid gap-px self-center overflow-hidden rounded-[2rem] bg-navy/10 sm:grid-cols-2">
+        <div className="grid gap-4 self-center sm:grid-cols-2 sm:gap-5 sm:pb-8">
           {WHY_CHOOSE.map((w, k) => (
             <m.div
               key={w.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: (k % 2) * 0.1, ease }}
-              className="group relative bg-white p-8 transition duration-500 hover:bg-navy sm:p-10"
+              initial={{ opacity: 0, y: 40, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+              transition={{ duration: 0.7, delay: (k % 2) * 0.12 + Math.floor(k / 2) * 0.05, ease }}
+              className={k % 2 ? 'sm:translate-y-8' : ''}
             >
-              <span className="absolute right-8 top-8 font-display text-[2.13rem] leading-none text-navy/10 transition group-hover:text-white/15" aria-hidden="true">0{k + 1}</span>
-              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-navy/15 text-navy transition duration-500 group-hover:border-white/30 group-hover:text-white">
-                <Icon name={w.icon} className="h-6 w-6" />
-              </span>
-              <h3 className="mt-7 font-display text-[1.39rem] font-medium leading-tight transition group-hover:!text-white">{w.title}</h3>
-              <p className="mt-3 text-[15px] leading-7 text-charcoal/70 transition group-hover:text-white/75">{w.text}</p>
+              <div className="group relative h-full overflow-hidden rounded-[1.5rem] bg-white p-7 shadow-soft ring-1 ring-navy/[0.06] transition duration-500 hover:-translate-y-1.5 hover:shadow-lift sm:p-8">
+                {/* navy fill rises from the bottom on hover */}
+                <span className="absolute inset-0 origin-bottom scale-y-0 bg-navy transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" aria-hidden="true" />
+                {/* logo-gold accent */}
+                <span className="absolute left-7 top-0 h-1 w-10 rounded-b bg-[#FBB72D] transition-all duration-500 group-hover:w-20 sm:left-8" aria-hidden="true" />
+                <div className="relative">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-50 text-navy ring-1 ring-navy/10 transition duration-500 group-hover:rotate-[-8deg] group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/25">
+                    <Icon name={w.icon} className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-6 font-display text-[1.35rem] leading-tight text-navy transition duration-500 group-hover:!text-white">{w.title}</h3>
+                  <p className="mt-2.5 text-[14.5px] leading-6 text-charcoal/70 transition duration-500 group-hover:text-white/80">{w.text}</p>
+                </div>
+              </div>
             </m.div>
           ))}
         </div>
@@ -705,52 +802,74 @@ function WhyChoose() {
 /*  10. Visa — video backdrop + live country search                    */
 /* ================================================================== */
 
+/** Home visa teaser — only the five countries the client wants to promote. */
+const VISA_PICKS = [
+  { name: 'France', iso: 'fr', tag: 'Schengen visa', city: 'Paris' },
+  { name: 'Spain', iso: 'es', tag: 'Schengen visa', city: 'Madrid' },
+  { name: 'Italy', iso: 'it', tag: 'Schengen visa', city: 'Rome' },
+  { name: 'United Arab Emirates', iso: 'ae', tag: 'UAE visa', city: 'Dubai', slug: 'uae-visa' },
+  { name: 'Switzerland', iso: 'ch', tag: 'Schengen visa', city: 'Zurich' },
+];
+
 function VisaSection() {
-  const [q, setQ] = useState('');
   const { openEnquiry } = useEnquiry();
-  const results = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    if (!s) return featuredVisas.slice(0, 4);
-    return visas.filter((v) => v.country.toLowerCase().includes(s)).slice(0, 4);
-  }, [q]);
+  const navigate = useNavigate();
+  const ask = (c) => openEnquiry({ productName: `${c.name} visa`, category: 'Visa assistance', variant: 'visa', title: `Ask about a ${c.name} visa`, defaults: { destination: c.name } });
+  const open = (c) => {
+    const v = c.slug && visas.find((x) => x.slug === c.slug);
+    if (v) navigate(paths.visaCountry(v.slug));
+    else ask(c);
+  };
   return (
     <section className="relative isolate overflow-hidden bg-navy-950 py-16 sm:py-20" aria-labelledby="visa-heading">
       <VideoBackground clips={[VIDEOS.planeLanding]} overlay="deep" />
-      <div className="container-site relative grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div className="container-site relative grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-14">
         <div>
           <SectionHeading light align="left" eyebrow="Visa assistance" id="visa-heading" title={`Visa Support for ${visas.length}+ Countries`} text="Clear checklists, careful documentation and guided applications — so your paperwork is ready before you are." />
-          <Reveal delay={0.2} className="relative mt-9">
-            <label htmlFor="visa-search" className="sr-only">Search a country</label>
-            <Search className="pointer-events-none absolute left-6 top-1/2 h-5 w-5 -translate-y-1/2 text-navy/45" aria-hidden="true" />
-            <input id="visa-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a country, e.g. Thailand" className="h-16 w-full rounded-full bg-white pl-16 pr-6 text-[15px] text-charcoal shadow-lift outline-none ring-4 ring-white/10 placeholder:text-charcoal/40 focus:ring-white/40" />
-          </Reveal>
-          <Reveal delay={0.3} className="mt-6 flex flex-wrap gap-3">
-            <Link to={paths.visa} className="btn-white group">All Countries <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></Link>
-            <button type="button" className="btn-ghost-light" aria-haspopup="dialog" onClick={() => openEnquiry({ productName: 'Visa assistance', category: 'Visa assistance', variant: 'visa', title: 'Ask our visa team' })}>
-              Ask Our Visa Team
+          <Reveal delay={0.2} className="mt-8 flex flex-wrap gap-3">
+            <Link to={paths.visa} className="btn-cta group">
+              All Countries <span className="btn-cta-dot"><ArrowRight className="h-4 w-4" /></span>
+            </Link>
+            <button type="button" className="btn-cta-glass group" aria-haspopup="dialog" onClick={() => openEnquiry({ productName: 'Visa assistance', category: 'Visa assistance', variant: 'visa', title: 'Ask our visa team' })}>
+              <span className="btn-cta-dot !bg-white !text-navy"><Mail className="h-4 w-4" /></span> Ask Our Visa Team
             </button>
           </Reveal>
-          <p className="mt-6 text-xs leading-5 text-white/55">Visa decisions are made by the destination’s authorities; we help you prepare a complete, correct application.</p>
+          <p className="mt-6 max-w-md text-xs leading-5 text-white/55">Visa decisions are made by the destination’s authorities; we help you prepare a complete, correct application.</p>
         </div>
-        <div>
-          <div className="grid gap-3 sm:grid-cols-2" aria-live="polite">
-            <AnimatePresence mode="popLayout" initial={false}>
-              {results.map((v, k) => (
-                <m.div key={v.slug} layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.45, delay: k * 0.03 }}>
-                  <VisaCard visa={v} dark />
-                </m.div>
-              ))}
-            </AnimatePresence>
-          </div>
-          {results.length === 0 && (
-            <div className="rounded-3xl bg-white/10 p-6 text-white/90 ring-1 ring-white/15 backdrop-blur">
-              <p>We couldn’t find “{q}” in our list — our visa team may still be able to help.</p>
-              <button type="button" className="btn-white mt-4 !min-h-[44px]" onClick={() => openEnquiry({ productName: `${q} visa`, category: 'Visa assistance', variant: 'visa', title: `Ask about a ${q} visa` })}>
-                Ask about {q}
+
+        <ul className="mx-auto grid w-full max-w-xl gap-2.5 sm:grid-cols-2 lg:mr-0" aria-label="Popular visa destinations">
+          {VISA_PICKS.map((c, k) => (
+            <m.li
+              key={c.iso}
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: k * 0.09, ease }}
+              className={k === VISA_PICKS.length - 1 ? 'sm:col-span-2' : ''}
+            >
+              <button
+                type="button"
+                onClick={() => open(c)}
+                aria-haspopup={c.slug ? undefined : 'dialog'}
+                className="group relative flex w-full items-center gap-3 overflow-hidden rounded-xl bg-white p-2 pr-3 text-left shadow-[0_16px_32px_-20px_rgba(0,0,0,0.7)] transition duration-500 hover:-translate-y-1"
+              >
+                {/* perforated ticket edge */}
+                <span className="pointer-events-none absolute inset-y-2 left-[4.35rem] border-l-2 border-dashed border-navy/10" aria-hidden="true" />
+                <span className="relative h-10 w-[3.5rem] shrink-0 overflow-hidden rounded-lg ring-1 ring-navy/10">
+                  <img src={flagUrl(c.iso, 160)} alt="" width="56" height="40" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                  <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent transition duration-1000 group-hover:translate-x-full" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 flex-1 pl-2">
+                  <span className="block font-display text-[1rem] leading-tight text-navy">{c.name}</span>
+                  <span className="mt-0.5 inline-flex items-center rounded bg-navy-50 px-1.5 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.14em] text-navy-600">{c.tag}</span>
+                </span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-white transition duration-500 group-hover:rotate-[-45deg]">
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
               </button>
-            </div>
-          )}
-        </div>
+            </m.li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -762,8 +881,10 @@ function VisaSection() {
 
 function Stories() {
   const latest = [...posts].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3);
+  const [lead, ...rest] = latest;
+  if (!lead) return null;
   return (
-    <section className="section py-14 sm:py-16 lg:py-20" aria-labelledby="stories-heading">
+    <section className="section-tight overflow-hidden bg-soft" aria-labelledby="stories-heading">
       <div className="container-site">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading align="left" eyebrow="Travel stories" id="stories-heading" title="Guides & Inspiration" text="Visa guides, travel tips and destination ideas from the Travenso team." />
@@ -771,12 +892,62 @@ function Stories() {
             <Link to={paths.blog} className="btn-outline group shrink-0">Read the Blog <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></Link>
           </Reveal>
         </div>
-        <div className="mt-10 grid gap-7 md:grid-cols-3">
-          {latest.map((p, k) => (
-            <Reveal key={p.slug} delay={k * 0.1} className={k === 1 ? 'md:mt-12' : ''}>
-              <PostCard post={p} />
-            </Reveal>
-          ))}
+
+        <div className="mt-10 grid gap-5 lg:grid-cols-[1.25fr_1fr]">
+          {/* Lead story: full image with the title on a navy shade */}
+          <m.article
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease }}
+            className="group relative min-h-[24rem] overflow-hidden rounded-[1.75rem] bg-navy shadow-card lg:min-h-[32rem]"
+          >
+            <Link to={paths.post(lead.slug)} className="absolute inset-0" aria-label={`Read: ${lead.title}`}>
+              <Img id={lead.image} alt="" sizes="(min-width: 1024px) 700px, 100vw" maxW={1600} width={1200} height={900} className="img-zoom absolute inset-0 h-full w-full object-cover" />
+              <span className="absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-[#0B1A33] via-[#102343]/75 to-transparent" aria-hidden="true" />
+            </Link>
+            <span className="absolute left-5 top-5 rounded-lg bg-white/90 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-navy backdrop-blur">{lead.category}</span>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-6 sm:p-9">
+              <p className="flex flex-wrap items-center gap-4 text-[11px] uppercase tracking-[0.16em] text-white/70">
+                <span className="inline-flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" aria-hidden="true" /><time dateTime={lead.date}>{formatDate(lead.date)}</time></span>
+                <span>{readingTime(lead)} min read</span>
+              </p>
+              <h3 className="mt-3 max-w-xl font-display text-[1.6rem] leading-[1.15] !text-white sm:text-[2.1rem]">{lead.title}</h3>
+              <p className="mt-3 line-clamp-2 max-w-lg text-sm leading-6 text-white/75">{lead.excerpt}</p>
+              <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-navy transition duration-500 group-hover:gap-3">
+                Read article <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </div>
+          </m.article>
+
+          {/* Two side stories */}
+          <div className="grid gap-5">
+            {rest.map((p, k) => (
+              <m.article
+                key={p.slug}
+                initial={{ opacity: 0, x: 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: 0.15 + k * 0.12, ease }}
+                className="group relative flex overflow-hidden rounded-[1.5rem] bg-white shadow-soft ring-1 ring-navy/[0.07] transition duration-500 hover:-translate-y-1 hover:shadow-lift max-sm:flex-col"
+              >
+                <Link to={paths.post(p.slug)} tabIndex={-1} aria-hidden="true" className="relative block shrink-0 overflow-hidden max-sm:aspect-[16/9] sm:w-[42%]">
+                  <Img id={p.image} alt="" sizes="(min-width: 640px) 260px, 100vw" maxW={800} width={600} height={500} className="img-zoom absolute inset-0 h-full w-full object-cover" />
+                </Link>
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <span className="w-fit rounded-md bg-navy-50 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-navy-600">{p.category}</span>
+                  <h3 className="mt-3 font-display text-[1.2rem] leading-snug text-navy">
+                    <Link to={paths.post(p.slug)} className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">{p.title}</Link>
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-[13px] leading-5 text-charcoal/65">{p.excerpt}</p>
+                  <p className="mt-auto flex items-center justify-between gap-3 pt-4 text-[11px] uppercase tracking-[0.14em] text-charcoal/50">
+                    <time dateTime={p.date}>{formatDate(p.date)}</time>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-white transition duration-500 group-hover:rotate-[-45deg]"><ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+                  </p>
+                </div>
+              </m.article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -787,16 +958,37 @@ function Stories() {
 /*  12. Destination marquee                                            */
 /* ================================================================== */
 
+/** Two crossed ribbons drifting in opposite directions — a navy one with photos, a light one with outlined names. */
 function Marquee() {
-  const words = tours.slice(0, 12).map((t) => t.destination);
+  const items = tours.slice(0, 12);
+  const names = items.map((t) => t.destination);
   return (
-    <div className="overflow-hidden border-y border-navy/10 bg-white py-6" aria-hidden="true">
-      <div className="flex w-max animate-marquee gap-12 whitespace-nowrap">
-        {[...words, ...words].map((w, k) => (
-          <span key={k} className={`flex items-center gap-12 font-display text-[2.62rem] font-medium leading-none sm:text-[3.44rem] ${k % 2 ? 'text-outline text-navy' : 'text-navy'}`}>
-            {w} <Globe className="h-6 w-6 text-navy/30" />
-          </span>
-        ))}
+    <div className="relative overflow-hidden bg-white py-16 sm:py-20" aria-hidden="true">
+      {/* back ribbon: light, outlined names, moves right */}
+      <div className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[3.5deg] border-y border-navy/15 bg-[#EEF1F6] py-2.5">
+        <div className="flex w-max animate-marquee gap-10 whitespace-nowrap [animation-direction:reverse] [animation-duration:55s]">
+          {[...names, ...names].map((w, k) => (
+            <span key={k} className="flex items-center gap-10 text-[13px] font-semibold uppercase leading-none tracking-[0.3em] text-navy/70 sm:text-[15px]">
+              {w}<span className="h-1.5 w-1.5 rotate-45 bg-[#FBB72D]" />
+            </span>
+          ))}
+        </div>
+      </div>
+      {/* front ribbon: navy, photo chips, moves left */}
+      <div className="relative -mx-[5%] -rotate-[2.5deg] bg-navy py-3.5 shadow-[0_24px_50px_-28px_rgba(11,26,51,0.9)]">
+        <div className="flex w-max animate-marquee gap-8 whitespace-nowrap">
+          {[...items, ...items].map((t, k) => (
+            <span key={k} className="flex items-center gap-8">
+              <span className="flex items-center gap-3">
+                <span className="h-9 w-12 overflow-hidden rounded-lg ring-1 ring-white/30">
+                  <Img id={t.image} alt="" animate={false} sizes="60px" maxW={160} width={96} height={72} className="h-full w-full object-cover" />
+                </span>
+                <span className="font-display text-[1.6rem] leading-none text-white sm:text-[2rem]">{t.destination}</span>
+              </span>
+              <Plane className="h-5 w-5 rotate-45 text-[#FBB72D]" />
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );

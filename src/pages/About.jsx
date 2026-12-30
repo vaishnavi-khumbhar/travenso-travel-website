@@ -5,7 +5,6 @@ import { Target, Eye, ArrowRight, Quote, Award } from 'lucide-react';
 import Seo from '../components/Seo';
 import { VIDEOS } from '../config/media';
 import { PageHero } from '../components/PageParts';
-import Testimonials from '../components/Testimonials';
 import { Img, Icon, Reveal, SectionHeading, RevealGrid, imgReveal, Stagger, StaggerItem } from '../components/ui';
 import { WordReveal, VideoBackground } from '../components/motion';
 import { COMPANY, LEADERSHIP, WHY_CHOOSE } from '../data/company';
@@ -119,7 +118,7 @@ export default function About() {
                     <b.icon className="h-7 w-7" aria-hidden="true" />
                   </span>
                 </div>
-                <h3 className="relative mt-6 font-display text-[2rem] font-medium text-navy sm:text-[2.3rem]"><WordReveal text={b.title} inView /></h3>
+                <h3 className="relative mt-6 font-display text-[1.65rem] font-medium text-navy sm:text-[1.9rem]"><WordReveal text={b.title} inView /></h3>
                 <m.span
                   className="relative mt-3 block h-0.5 rounded-full bg-navy transition-all duration-500 group-hover:!w-24"
                   initial={{ width: 0 }}
@@ -137,7 +136,7 @@ export default function About() {
               <VideoBackground clips={[VIDEOS.riceFields]} overlay="deep" className="-z-10" />
               <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full animate-sweep bg-gradient-to-r from-transparent via-white/10 to-transparent" aria-hidden="true" />
               <Quote className="mx-auto h-7 w-7 text-white/50" aria-hidden="true" />
-              <p className="relative mx-auto mt-4 max-w-3xl font-display text-[1.9rem] italic leading-tight !text-white sm:text-[2.8rem]"><WordReveal text={COMPANY.theme} inView stagger={0.05} /></p>
+              <p className="relative mx-auto mt-4 max-w-3xl font-display text-[1.55rem] italic leading-tight !text-white sm:text-[2.3rem]"><WordReveal text={COMPANY.theme} inView stagger={0.05} /></p>
             </div>
           </Reveal>
         </div>
@@ -196,7 +195,7 @@ export default function About() {
                 <div className="flex flex-col px-6 pb-7 pt-4 sm:px-9 sm:pb-9 lg:p-10">
                   <div className="hidden lg:block">
                     <p className="text-xs font-medium uppercase tracking-[0.2em] text-navy/60">{p.role}</p>
-                    <h3 className="mt-2 font-display text-[2.3rem] font-medium text-navy"><WordReveal text={p.name} inView /></h3>
+                    <h3 className="mt-2 font-display text-[1.9rem] font-medium text-navy"><WordReveal text={p.name} inView /></h3>
                     <m.span
                       className="mt-4 block h-0.5 rounded-full bg-navy"
                       initial={{ width: 0 }}
@@ -247,38 +246,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* Why choose us */}
-      <section className="section-tight bg-soft" aria-labelledby="why-about-heading">
-        <div className="container-site">
-          <SectionHeading eyebrow="Why choose us" id="why-about-heading" title="Why travellers choose Travenso" />
-          <RevealGrid className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" cols={3}>
-            {WHY_CHOOSE.map((w, i) => (
-              <div key={w.title} className="group relative h-full overflow-hidden rounded-3xl bg-white p-8 shadow-card ring-1 ring-navy/10 transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:ring-navy/30">
-                <span className="absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-0 bg-sunset transition duration-500 group-hover:scale-x-100" aria-hidden="true" />
-                <span className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-navy text-gold-soft shadow-lg transition duration-500 group-hover:bg-sunset group-hover:text-white">
-                  <Icon name={w.icon} className="h-7 w-7" />
-                </span>
-                <h3 className="relative mt-6 font-display text-[1.6rem] font-medium text-navy">{w.title}</h3>
-                <p className="relative mt-2 text-[15px] leading-7 text-charcoal/70">{w.text}</p>
-              </div>
-            ))}
-          </RevealGrid>
-          <Reveal className="mt-12 rounded-[2rem] bg-white p-8 shadow-card ring-1 ring-navy/10">
-            <h3 className="font-display text-[1.8rem] font-medium">What we offer</h3>
-            <Stagger as="ul" className="mt-4 flex flex-wrap gap-2">
-              {services.map((s) => (
-                <StaggerItem as="li" key={s.slug}>
-                  <Link to={paths.service(s.slug)} className="inline-flex items-center gap-1 rounded-full bg-soft px-4 py-2 text-sm font-medium text-navy ring-1 ring-navy/10 transition hover:bg-navy hover:text-white">
-                    {s.title} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </Reveal>
-        </div>
-      </section>
-
-      <Testimonials className="!py-12 sm:!py-14 lg:!py-16" />
+      {/* Why-choose cards, the service list and reviews live on the Home / Services pages (no repetition). */}
     </>
   );
 }

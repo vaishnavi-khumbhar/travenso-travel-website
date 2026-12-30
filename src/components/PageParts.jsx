@@ -60,7 +60,7 @@ export function PageHero({ title, subtitle, image, imageAlt, crumbs, eyebrow, ch
               {eyebrow}
             </m.span>
           )}
-          <h1 className="mt-4 font-display text-[2.7rem] font-medium leading-[1.02] tracking-[-0.015em] !text-white text-balance sm:text-[3.6rem] lg:text-[4.5rem]">
+          <h1 className="mt-4 font-display text-[2.2rem] font-medium leading-[1.02] tracking-[-0.015em] !text-white text-balance sm:text-[2.95rem] lg:text-[3.7rem]">
             {typeof title === 'string' ? <WordReveal text={title} delay={0.15} /> : title}
           </h1>
           {subtitle && (
@@ -104,7 +104,7 @@ export function CtaBand({
         <Reveal>
           <span className="eyebrow justify-center !text-white/75">Start planning</span>
         </Reveal>
-        <h2 className="mx-auto mt-5 max-w-4xl font-display text-[2.6rem] font-medium leading-[1.04] !text-white text-balance sm:text-[3.6rem] lg:text-[4.2rem]">
+        <h2 className="mx-auto mt-5 max-w-4xl font-display text-[2.15rem] font-medium leading-[1.04] !text-white text-balance sm:text-[2.95rem] lg:text-[3.45rem]">
           <WordReveal text={title} inView />
         </h2>
         <Reveal delay={0.2}>
