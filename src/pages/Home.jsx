@@ -125,13 +125,11 @@ function BoardingPass({ trip, onPlan }) {
 function CinematicHero() {
   const [i, setI] = useState(0);
   const { openEnquiry } = useEnquiry();
-  const navigate = useNavigate();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
   const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-  const passY = useTransform(scrollYProgress, [0, 1], [0, -120]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -141,7 +139,6 @@ function CinematicHero() {
 
   const trip = HERO_TRIPS[i % Math.max(HERO_TRIPS.length, 1)];
   if (!trip) return null;
-  const planTrip = () => openEnquiry({ productName: trip.title, category: 'Tour enquiry', title: `Plan your ${trip.destination} trip`, defaults: { destination: trip.destination }, image: trip.image });
 
   return (
     <section ref={ref} className="relative isolate flex min-h-[78svh] items-center overflow-hidden bg-navy-950 lg:min-h-[86svh]" aria-label="Welcome to Travenso Travel">
@@ -152,17 +149,15 @@ function CinematicHero() {
       </m.div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950/85 via-navy-950/45 to-navy-950/10" aria-hidden="true" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy-950/60 via-transparent to-navy-950/85" aria-hidden="true" />
-      {/* soft world-grid glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 opacity-40 [background-image:radial-gradient(rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(ellipse_at_70%_50%,black,transparent_65%)]" aria-hidden="true" />
 
-      <m.div style={{ opacity: fade }} className="container-site relative grid items-center gap-10 pb-28 pt-36 lg:grid-cols-[1fr_auto] lg:gap-16 lg:pb-28 lg:pr-24">
+      <m.div style={{ opacity: fade }} className="container-site relative pb-28 pt-36 lg:pb-32">
         <div className="max-w-2xl">
-          <m.span initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4, ease }} className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 py-1.5 pl-1.5 pr-4 text-[12px] font-medium text-white backdrop-blur-md">
-            <span className="rounded-full bg-white px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.18em] text-navy">25+ yrs</span>
+          <m.p initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.4, ease }} className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.28em] text-white/80">
+            <span className="h-px w-10 bg-white/60" aria-hidden="true" />
             {BUSINESS_TAGLINE}
-          </m.span>
+          </m.p>
 
-          <h2 className="mt-5 font-display text-[2.4rem] font-normal leading-[1.1] tracking-[-0.02em] text-white sm:text-[3.1rem] lg:text-[3.6rem]">
+          <h2 className="mt-4 font-display text-[2.5rem] font-normal leading-[1.08] tracking-[-0.02em] text-white sm:text-[3.3rem] lg:text-[4.2rem]">
             <WordReveal text="Explore more." delay={0.6} stagger={0.08} />
             <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-3 md:flex-nowrap md:whitespace-nowrap">
               <WordReveal text="Experience" delay={0.85} stagger={0.08} />
@@ -209,22 +204,21 @@ function CinematicHero() {
             </Magnetic>
           </m.div>
 
-          <m.ul initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.7 }} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-white/80">
-            {[[`${tours.length}`, 'destinations'], [`${visas.length}+`, 'visa countries'], ['24×7', 'travel support']].map(([v, l], k) => (
-              <li key={l} className="flex items-center gap-2">
-                {k > 0 && <span className="mr-4 hidden h-4 w-px bg-white/25 sm:block" aria-hidden="true" />}
-                <span className="text-base font-semibold text-white">{v}</span> {l}
-              </li>
+          {/* destination indicator: thin bars, active one fills */}
+          <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 1.7 }} className="mt-10 flex items-center gap-2" aria-hidden="true">
+            {HERO_TRIPS.map((t, k) => (
+              <button
+                key={t.slug}
+                type="button"
+                tabIndex={-1}
+                onClick={() => setI(k)}
+                className={`relative h-1 overflow-hidden rounded-full transition-all duration-500 ${k === i % HERO_TRIPS.length ? 'w-12 bg-white/30' : 'w-5 bg-white/25 hover:bg-white/50'}`}
+              >
+                {k === i % HERO_TRIPS.length && <span key={`bar-${t.slug}`} className="absolute inset-0 origin-left bg-white animate-[hero-timer_4.5s_linear_forwards]" />}
+              </button>
             ))}
-          </m.ul>
+          </m.div>
         </div>
-
-        {/* boarding pass (large screens) */}
-        <m.div style={{ y: passY }} initial={{ opacity: 0, x: 60, rotate: 6 }} animate={{ opacity: 1, x: 0, rotate: 3 }} transition={{ duration: 1.1, delay: 0.9, ease }} className="hidden lg:block">
-          <div className="animate-drift">
-            <BoardingPass trip={trip} onPlan={() => (trip.missing ? planTrip() : navigate(paths.tour(trip.slug)))} />
-          </div>
-        </m.div>
       </m.div>
 
       {/* scroll cue */}
