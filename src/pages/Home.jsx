@@ -940,40 +940,45 @@ function TripTypes() {
 function WhyChoose() {
   return (
     <section className="section-tight overflow-hidden bg-soft" aria-labelledby="why-heading">
-      <div className="container-site grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div className="container-site grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-14">
+        {/* Left: heading + cards */}
         <div>
           <SectionHeading align="left" eyebrow="Why Travenso" id="why-heading" title="Travel Planning You Can Trust" text={COMPANY.mission} />
-          <MaskReveal from="center" className="relative mt-10 aspect-[4/3] rounded-[2rem] shadow-lift lg:aspect-[4/5]">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5">
+            {WHY_CHOOSE.map((w, k) => (
+              <m.div
+                key={w.title}
+                initial={{ opacity: 0, y: 40, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: '0px 0px -40px 0px' }}
+                transition={{ duration: 0.7, delay: (k % 2) * 0.12 + Math.floor(k / 2) * 0.05, ease }}
+              >
+                <div className="group relative h-full overflow-hidden rounded-[1.5rem] bg-white p-6 shadow-soft ring-1 ring-navy/[0.06] transition duration-500 hover:-translate-y-1.5 hover:shadow-lift sm:p-7">
+                  {/* navy fill rises from the bottom on hover */}
+                  <span className="absolute inset-0 origin-bottom scale-y-0 bg-navy transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" aria-hidden="true" />
+                  <span className="absolute left-6 top-0 h-1 w-10 rounded-b bg-navy transition-all duration-500 group-hover:w-20 sm:left-7" aria-hidden="true" />
+                  <div className="relative flex items-start gap-4">
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-50 text-navy ring-1 ring-navy/10 transition duration-500 group-hover:rotate-[-8deg] group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/25">
+                      <Icon name={w.icon} className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-[1.25rem] leading-tight text-navy transition duration-500 group-hover:!text-white">{w.title}</h3>
+                      <p className="mt-2 text-[14px] leading-6 text-charcoal/70 transition duration-500 group-hover:text-white/80">{w.text}</p>
+                    </div>
+                  </div>
+                </div>
+              </m.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right: sea video (shorter), stays in view while scrolling */}
+        <div className="lg:sticky lg:top-28 lg:mt-14">
+          <MaskReveal from="center" className="relative aspect-[16/10] rounded-[2rem] shadow-lift sm:aspect-[16/9] lg:aspect-auto lg:h-[30rem]">
             <div className="relative h-full w-full bg-navy-900">
               <VideoBackground clips={[VIDEOS.baliBeachVertical]} overlay="light" />
             </div>
           </MaskReveal>
-        </div>
-        <div className="grid gap-4 self-center sm:grid-cols-2 sm:gap-5 sm:pb-8">
-          {WHY_CHOOSE.map((w, k) => (
-            <m.div
-              key={w.title}
-              initial={{ opacity: 0, y: 40, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: '0px 0px -40px 0px' }}
-              transition={{ duration: 0.7, delay: (k % 2) * 0.12 + Math.floor(k / 2) * 0.05, ease }}
-              className={k % 2 ? 'sm:translate-y-8' : ''}
-            >
-              <div className="group relative h-full overflow-hidden rounded-[1.5rem] bg-white p-7 shadow-soft ring-1 ring-navy/[0.06] transition duration-500 hover:-translate-y-1.5 hover:shadow-lift sm:p-8">
-                {/* navy fill rises from the bottom on hover */}
-                <span className="absolute inset-0 origin-bottom scale-y-0 bg-navy transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" aria-hidden="true" />
-                {/* logo-gold accent */}
-                <span className="absolute left-7 top-0 h-1 w-10 rounded-b bg-navy transition-all duration-500 group-hover:w-20 sm:left-8" aria-hidden="true" />
-                <div className="relative">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-50 text-navy ring-1 ring-navy/10 transition duration-500 group-hover:rotate-[-8deg] group-hover:bg-white/10 group-hover:text-white group-hover:ring-white/25">
-                    <Icon name={w.icon} className="h-6 w-6" />
-                  </span>
-                  <h3 className="mt-6 font-display text-[1.35rem] leading-tight text-navy transition duration-500 group-hover:!text-white">{w.title}</h3>
-                  <p className="mt-2.5 text-[14.5px] leading-6 text-charcoal/70 transition duration-500 group-hover:text-white/80">{w.text}</p>
-                </div>
-              </div>
-            </m.div>
-          ))}
         </div>
       </div>
     </section>
