@@ -1145,24 +1145,12 @@ function Stories() {
 /*  12. Destination marquee                                            */
 /* ================================================================== */
 
-/** Two crossed ribbons drifting in opposite directions — a navy one with photos, a light one with outlined names. */
+/** One straight navy ribbon of destinations with photo chips, drifting left. */
 function Marquee() {
   const items = tours.slice(0, 12);
-  const names = items.map((t) => t.destination);
   return (
-    <div className="relative overflow-hidden bg-white py-16 sm:py-20" aria-hidden="true">
-      {/* back ribbon: light, outlined names, moves right */}
-      <div className="absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[3.5deg] border-y border-navy/15 bg-[#EEF1F6] py-2.5">
-        <div className="flex w-max animate-marquee gap-10 whitespace-nowrap [animation-direction:reverse] [animation-duration:55s]">
-          {[...names, ...names].map((w, k) => (
-            <span key={k} className="flex items-center gap-10 text-[13px] font-semibold uppercase leading-none tracking-[0.3em] text-navy/70 sm:text-[15px]">
-              {w}<span className="h-1.5 w-1.5 rotate-45 bg-navy/40" />
-            </span>
-          ))}
-        </div>
-      </div>
-      {/* front ribbon: navy, photo chips, moves left */}
-      <div className="relative -mx-[5%] -rotate-[2.5deg] bg-navy py-3.5 shadow-[0_24px_50px_-28px_rgba(11,26,51,0.9)]">
+    <div className="relative overflow-hidden bg-white py-10 sm:py-12" aria-hidden="true">
+      <div className="relative bg-navy py-3.5 shadow-[0_24px_50px_-28px_rgba(11,26,51,0.9)]">
         <div className="flex w-max animate-marquee gap-8 whitespace-nowrap">
           {[...items, ...items].map((t, k) => (
             <span key={k} className="flex items-center gap-8">
