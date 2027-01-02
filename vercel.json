@@ -5,31 +5,6 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/product/best-of-varanasi/",
-      "destination": "/tours/best-of-varanasi/",
-      "permanent": true
-    },
-    {
-      "source": "/product/classic-varanasi-spiritual-experience/",
-      "destination": "/tours/classic-varanasi-spiritual-experience/",
-      "permanent": true
-    },
-    {
-      "source": "/product/budget-day-trip-varanasi-experience/",
-      "destination": "/tours/budget-day-trip-varanasi-experience/",
-      "permanent": true
-    },
-    {
-      "source": "/product/luxury-varanasi-retreat/",
-      "destination": "/tours/luxury-varanasi-retreat/",
-      "permanent": true
-    },
-    {
-      "source": "/product/varanasi-ayodhya-prayagraj-cultural-yatra/",
-      "destination": "/tours/varanasi-ayodhya-prayagraj-cultural-yatra/",
-      "permanent": true
-    },
-    {
       "source": "/product/mahabaleshwar-classic-tour/",
       "destination": "/tours/",
       "permanent": true
@@ -106,6 +81,56 @@
     },
     {
       "source": "/tours/weekend-escape-to-lonavala/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/best-of-varanasi/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/best-of-varanasi/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/classic-varanasi-spiritual-experience/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/classic-varanasi-spiritual-experience/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/budget-day-trip-varanasi-experience/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/budget-day-trip-varanasi-experience/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/luxury-varanasi-retreat/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/luxury-varanasi-retreat/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/product/varanasi-ayodhya-prayagraj-cultural-yatra/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/varanasi-ayodhya-prayagraj-cultural-yatra/",
       "destination": "/tours/",
       "permanent": true
     },

@@ -1,6 +1,8 @@
-@import '@fontsource/inter/latin-400.css';
-@import '@fontsource/inter/latin-500.css';
-@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/jost/latin-400.css';
+@import '@fontsource/jost/latin-500.css';
+@import '@fontsource/jost/latin-600.css';
+@import '@fontsource/jost/latin-700.css';
+@import '@fontsource/sora/latin-700.css';
 
 @tailwind base;
 @tailwind components;
@@ -35,9 +37,9 @@
   .eyebrow::before { content: ''; @apply block h-px w-8 bg-current; }
   .eyebrow-dark { @apply text-white/80; }
   .display { @apply font-display font-medium tracking-[-0.01em]; }
-  .heading-xl { @apply font-display text-[2.4rem] font-normal leading-[1.08] tracking-[-0.02em] sm:text-[3.2rem] lg:text-[4rem]; }
-  .heading-lg { @apply font-display text-[2rem] font-normal leading-[1.12] tracking-[-0.015em] sm:text-[2.5rem] lg:text-[3rem]; }
-  .heading-md { @apply font-display text-[1.5rem] font-normal leading-tight sm:text-[1.75rem]; }
+  .heading-xl { @apply font-display text-[2.1rem] font-bold leading-[1.1] tracking-[-0.03em] sm:text-[2.75rem] lg:text-[3.4rem]; }
+  .heading-lg { @apply font-display text-[1.75rem] font-bold leading-[1.15] tracking-[-0.025em] sm:text-[2.15rem] lg:text-[2.55rem]; }
+  .heading-md { @apply font-display text-[1.3rem] font-bold leading-tight tracking-[-0.02em] sm:text-[1.5rem]; }
   .lead { @apply text-base leading-relaxed text-charcoal/70 sm:text-[1.1rem] sm:leading-8; }
   .italic-accent { @apply font-display italic text-navy-500; }
 
@@ -116,3 +118,11 @@
 }
 
 @keyframes hero-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Paragraphs & buttons: Jost has a small x-height, so it looked tiny at the same px sizes.
+   font-size-adjust enlarges the Jost letters (about 15%) everywhere without changing the layout. */
+body, button, input, select, textarea { font-size-adjust: 0.53; }
+
+/* Headings: Sora Bold (700) everywhere — client pick, Jan 2027.
+   Placed after the utilities so it wins over older font-normal / font-medium classes. */
+.font-display, h1, h2, h3 { font-family: theme('fontFamily.display'); font-weight: 700; letter-spacing: -0.02em; font-size-adjust: none; }

@@ -25,11 +25,11 @@ export default {
         soft: '#F7F8FA',
       },
       fontFamily: {
-        // Classic Georgia serif for headings (client pick, Dec 2026), clean Inter for body copy.
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['Georgia', '"Noto Serif"', 'Cambria', '"Times New Roman"', 'serif'],
-        serif: ['Georgia', '"Noto Serif"', 'Cambria', '"Times New Roman"', 'serif'],
-        script: ['Georgia', '"Noto Serif"', 'Cambria', '"Times New Roman"', 'serif'],
+        // Sora Bold for headings, Jost for paragraphs and buttons (client pick, Jan 2027).
+        sans: ['Jost', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Sora', 'Jost', 'system-ui', 'sans-serif'],
+        serif: ['Sora', 'Jost', 'system-ui', 'sans-serif'],
+        script: ['Sora', 'Jost', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
         sunset: 'linear-gradient(135deg, #102343 0%, #1B3157 100%)',
