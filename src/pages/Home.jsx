@@ -162,7 +162,7 @@ function CinematicHero() {
             <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-3 md:flex-nowrap md:whitespace-nowrap">
               <WordReveal text="Experience" delay={0.85} stagger={0.08} />
               {/* Destination chip: photo in a spinning logo-gold ring, name in gold italic, timer line for the next destination */}
-              <span className="relative inline-flex shrink-0 items-center gap-2.5 overflow-hidden rounded-2xl border border-white/25 bg-white/10 py-1 pl-1 pr-4 text-[0.82em] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.8)] backdrop-blur-md" aria-live="polite">
+              <span className="relative inline-flex shrink-0 items-center gap-2.5 overflow-hidden rounded-2xl border border-white/25 bg-white/10 py-1 pl-1 pr-5 text-[0.82em] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.8)] sm:pr-6 backdrop-blur-md" aria-live="polite">
                 <span className="relative flex h-[1.05em] w-[1.05em] shrink-0 items-center justify-center overflow-hidden rounded-xl">
                   <span className="absolute -inset-1/2 animate-[spin_3.5s_linear_infinite] bg-[conic-gradient(from_0deg,#FFFFFF,transparent_35%,#FFFFFF_60%,transparent_85%)]" aria-hidden="true" />
                   <span className="relative h-[calc(100%-4px)] w-[calc(100%-4px)] overflow-hidden rounded-[10px] bg-navy">
@@ -173,7 +173,7 @@ function CinematicHero() {
                     </AnimatePresence>
                   </span>
                 </span>
-                <span className="relative inline-flex h-[1.1em] items-center overflow-hidden">
+                <span className="relative inline-flex h-[1.15em] items-center overflow-hidden pr-[0.18em]">
                   <AnimatePresence mode="wait">
                     <m.span key={trip.slug} initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-100%', opacity: 0 }} transition={{ duration: 0.5, ease }} className="whitespace-nowrap italic text-white">
                       {trip.destination}
